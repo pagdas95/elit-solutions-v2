@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return ogImage({ eyebrow: "LAB · WORK AND EXPERIMENTS", line1: "The Lab.", line2: "What we're building." });
+  return ogImage({ lang: "en", eyebrow: "LAB · WORK AND EXPERIMENTS", line1: "The Lab.", line2: "What we're building." });
 }

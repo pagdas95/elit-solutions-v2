@@ -5,19 +5,85 @@ import Link from "next/link";
 import { Arrow } from "../icons";
 import { EMAIL_RE, submitEnquiry } from "@/lib/enquiry";
 import { track } from "@/lib/track";
+import { lhref, type Lang, type T } from "@/lib/i18n";
 
-const NEEDS = [
-  ["web", "Website", "#38E8FF"],
-  ["book", "Booking system", "#3B82F6"],
-  ["auto", "Automation", "#8B5CF6"],
-  ["ai", "AI assistant", "#8B5CF6"],
-  ["unsure", "Not sure yet", "var(--color-mute2)"],
+const NEED_KEYS = [
+  ["web", "#38E8FF"],
+  ["book", "#3B82F6"],
+  ["auto", "#8B5CF6"],
+  ["ai", "#8B5CF6"],
+  ["unsure", "var(--color-mute2)"],
 ] as const;
-const TIMES = [
-  ["asap", "As soon as possible"],
-  ["soon", "In 1–3 months"],
-  ["explore", "Just exploring"],
-] as const;
+const TIME_KEYS = ["asap", "soon", "explore"] as const;
+
+const TX = {
+  en: {
+    needs: { web: "Website", book: "Booking system", auto: "Automation", ai: "AI assistant", unsure: "Not sure yet" },
+    times: { asap: "As soon as possible", soon: "In 1–3 months", explore: "Just exploring" },
+    thanks: "Thanks",
+    there: "there",
+    touch: "We'll be in touch.",
+    hear: (email: string) => `You'll hear from us within one business day at ${email}.`,
+    another: "Send another enquiry",
+    form: "Project enquiry",
+    empty: "Leave this empty:",
+    head: "PROJECT ENQUIRY",
+    takes: "TAKES ABOUT 2 MINUTES",
+    name: "Name",
+    namePh: "Your name",
+    nameErr: "Please add your name.",
+    email: "Email",
+    emailPh: "you@company.com",
+    emailErr: "Please add an email we can reply to.",
+    company: "Company",
+    optional: "(optional)",
+    companyPh: "Business name",
+    need: "What do you need?",
+    pickAny: "Pick any",
+    pickErr: "Pick at least one, or choose “Not sure yet”.",
+    when: "When would you like to start?",
+    more: "Tell us a little more",
+    morePh: "What is slowing you down? Which tools do you use today?",
+    sending: "Sending…",
+    send: "Send enquiry",
+    error: "Something went wrong sending your enquiry. Please try again, or email us directly.",
+    privacy1: "We only use your details to reply. See our",
+    privacy2: "privacy policy",
+  },
+  el: {
+    needs: { web: "Ιστοσελίδα", book: "Σύστημα κρατήσεων", auto: "Αυτοματισμός", ai: "AI βοηθός", unsure: "Δεν είμαι σίγουρος/η" },
+    times: { asap: "Το συντομότερο", soon: "Σε 1–3 μήνες", explore: "Απλώς ψάχνω" },
+    thanks: "Ευχαριστούμε",
+    there: "",
+    touch: "Θα επικοινωνήσουμε σύντομα.",
+    hear: (email: string) => `Θα σας απαντήσουμε μέσα σε μία εργάσιμη μέρα στο ${email}.`,
+    another: "Στείλτε νέο αίτημα",
+    form: "Αίτημα για έργο",
+    empty: "Αφήστε το κενό:",
+    head: "ΑΙΤΗΜΑ ΓΙΑ ΕΡΓΟ",
+    takes: "ΠΕΡΙΠΟΥ 2 ΛΕΠΤΑ",
+    name: "Όνομα",
+    namePh: "Το όνομά σας",
+    nameErr: "Παρακαλούμε γράψτε το όνομά σας.",
+    email: "Email",
+    emailPh: "eseis@etaireia.com",
+    emailErr: "Παρακαλούμε γράψτε ένα email για να σας απαντήσουμε.",
+    company: "Επιχείρηση",
+    optional: "(προαιρετικό)",
+    companyPh: "Όνομα επιχείρησης",
+    need: "Τι χρειάζεστε;",
+    pickAny: "Επιλέξτε όσα θέλετε",
+    pickErr: "Επιλέξτε τουλάχιστον ένα ή το «Δεν είμαι σίγουρος/η».",
+    when: "Πότε θα θέλατε να ξεκινήσουμε;",
+    more: "Πείτε μας λίγα περισσότερα",
+    morePh: "Τι σας καθυστερεί; Ποια εργαλεία χρησιμοποιείτε σήμερα;",
+    sending: "Αποστολή…",
+    send: "Αποστολή αιτήματος",
+    error: "Κάτι πήγε στραβά με την αποστολή. Δοκιμάστε ξανά ή στείλτε μας email απευθείας.",
+    privacy1: "Χρησιμοποιούμε τα στοιχεία σας μόνο για να σας απαντήσουμε. Δείτε την",
+    privacy2: "πολιτική απορρήτου",
+  },
+} satisfies T<object>;
 
 type Form = { name: string; email: string; company: string; msg: string };
 const EMPTY: Form = { name: "", email: "", company: "", msg: "" };
@@ -41,7 +107,10 @@ function Chip({ on, dot, label, onClick }: { on: boolean; dot: string; label: st
   );
 }
 
-export function EnquiryForm() {
+export function EnquiryForm({ lang }: { lang: Lang }) {
+  const tx = TX[lang];
+  const NEEDS = NEED_KEYS.map(([k, dot]) => [k, tx.needs[k], dot] as const);
+  const TIMES = TIME_KEYS.map((k) => [k, tx.times[k]] as const);
   const [form, setForm] = useState<Form>(EMPTY);
   const [needs, setNeeds] = useState<string[]>([]);
   const [time, setTime] = useState("");
@@ -84,6 +153,7 @@ export function EnquiryForm() {
     try {
       await submitEnquiry({
         source: "contact",
+        lang,
         name: form.name.trim(),
         email: form.email.trim(),
         company: form.company.trim(),
@@ -92,7 +162,7 @@ export function EnquiryForm() {
         message: form.msg,
         "bot-field": bot.current?.value ?? "",
       });
-      track("Enquiry sent", { source: "contact" });
+      track("Enquiry sent", { source: "contact", lang });
       setState("sent");
     } catch {
       setState("error");
@@ -117,17 +187,17 @@ export function EnquiryForm() {
           </svg>
         </span>
         <h2 className="display m-0 text-[clamp(48px,5vw,72px)] leading-[0.9]">
-          Thanks, {form.name.trim().split(" ")[0] || "there"}.
+          {[tx.thanks, form.name.trim().split(" ")[0] || tx.there].filter(Boolean).join(", ")}.
           <br />
-          <span className="text-mute2">We&apos;ll be in touch.</span>
+          <span className="text-mute2">{tx.touch}</span>
         </h2>
         <p className="m-0 max-w-[420px] text-[17px] leading-[27px] text-mute">
-          You&apos;ll hear from us within one business day at {form.email.trim()}.
+          {tx.hear(form.email.trim())}
         </p>
         <div className="flex flex-wrap gap-2">
           {summary.map((t) => (
             <span key={t} className="mono rounded-full border border-line2 px-3 py-1.5 text-[11px] tracking-[0.06em] text-fg2">
-              {t.toUpperCase()}
+              <span className="uppercase">{t}</span>
             </span>
           ))}
         </div>
@@ -136,49 +206,49 @@ export function EnquiryForm() {
           onClick={reset}
           className="el-btn-dark min-h-[46px] cursor-pointer self-start rounded-full border border-line2 bg-midnight px-[18px] text-sm font-semibold text-ice"
         >
-          Send another enquiry
+          {tx.another}
         </button>
       </div>
     );
   }
 
   return (
-    <form aria-label="Project enquiry" noValidate onSubmit={submit} className="flex flex-col gap-[22px]">
+    <form aria-label={tx.form} noValidate onSubmit={submit} className="flex flex-col gap-[22px]">
       <p className="hidden">
         <label>
-          Leave this empty: <input ref={bot} name="bot-field" tabIndex={-1} autoComplete="off" />
+          {tx.empty} <input ref={bot} name="bot-field" tabIndex={-1} autoComplete="off" />
         </label>
       </p>
       <div className="mono flex justify-between gap-3 text-[11px] tracking-[0.1em] text-mute">
-        <span>PROJECT ENQUIRY</span>
-        <span>TAKES ABOUT 2 MINUTES</span>
+        <span>{tx.head}</span>
+        <span>{tx.takes}</span>
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label htmlFor="f-name" className="text-sm font-medium text-ice">Name</label>
+          <label htmlFor="f-name" className="text-sm font-medium text-ice">{tx.name}</label>
           <input
             ref={nameRef}
             id="f-name"
             type="text"
             autoComplete="name"
-            placeholder="Your name"
+            placeholder={tx.namePh}
             value={form.name}
             onChange={set("name")}
             aria-invalid={errs.name || undefined}
             aria-describedby={errs.name ? "f-name-err" : undefined}
             className={`${input} ${errs.name ? "border-error" : "border-line2"}`}
           />
-          {errs.name && <p id="f-name-err" role="alert" className="m-0 text-[13px] text-error">Please add your name.</p>}
+          {errs.name && <p id="f-name-err" role="alert" className="m-0 text-[13px] text-error">{tx.nameErr}</p>}
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="f-email" className="text-sm font-medium text-ice">Email</label>
+          <label htmlFor="f-email" className="text-sm font-medium text-ice">{tx.email}</label>
           <input
             ref={emailRef}
             id="f-email"
             type="email"
             inputMode="email"
             autoComplete="email"
-            placeholder="you@company.com"
+            placeholder={tx.emailPh}
             value={form.email}
             onChange={set("email")}
             aria-invalid={errs.email || undefined}
@@ -186,20 +256,20 @@ export function EnquiryForm() {
             className={`${input} ${errs.email ? "border-error" : "border-line2"}`}
           />
           {errs.email && (
-            <p id="f-email-err" role="alert" className="m-0 text-[13px] text-error">Please add an email we can reply to.</p>
+            <p id="f-email-err" role="alert" className="m-0 text-[13px] text-error">{tx.emailErr}</p>
           )}
         </div>
       </div>
       <div className="flex flex-col gap-2">
         <label htmlFor="f-company" className="text-sm font-medium text-ice">
-          Company <span className="font-normal text-mute2">(optional)</span>
+          {tx.company} <span className="font-normal text-mute2">{tx.optional}</span>
         </label>
-        <input id="f-company" type="text" autoComplete="organization" placeholder="Business name" value={form.company} onChange={set("company")} className={`${input} border-line2`} />
+        <input id="f-company" type="text" autoComplete="organization" placeholder={tx.companyPh} value={form.company} onChange={set("company")} className={`${input} border-line2`} />
       </div>
 
       <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
         <legend className="mb-3 p-0 text-sm font-medium text-ice">
-          What do you need? <span className="font-normal text-mute2">Pick any</span>
+          {tx.need} <span className="font-normal text-mute2">{tx.pickAny}</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {NEEDS.map(([k, label, dot]) => (
@@ -207,11 +277,11 @@ export function EnquiryForm() {
           ))}
         </div>
         {errs.need && (
-          <p role="alert" className="m-0 text-[13px] text-error">Pick at least one, or choose “Not sure yet”.</p>
+          <p role="alert" className="m-0 text-[13px] text-error">{tx.pickErr}</p>
         )}
       </fieldset>
       <fieldset className="m-0 flex flex-col border-0 p-0">
-        <legend className="mb-3 p-0 text-sm font-medium text-ice">When would you like to start?</legend>
+        <legend className="mb-3 p-0 text-sm font-medium text-ice">{tx.when}</legend>
         <div className="flex flex-wrap gap-2">
           {TIMES.map(([k, label]) => (
             <Chip key={k} on={time === k} dot="var(--color-accent)" label={label} onClick={() => setTime(time === k ? "" : k)} />
@@ -220,12 +290,12 @@ export function EnquiryForm() {
       </fieldset>
       <div className="flex flex-col gap-2">
         <label htmlFor="f-msg" className="text-sm font-medium text-ice">
-          Tell us a little more <span className="font-normal text-mute2">(optional)</span>
+          {tx.more} <span className="font-normal text-mute2">{tx.optional}</span>
         </label>
         <textarea
           id="f-msg"
           rows={4}
-          placeholder="What is slowing you down? Which tools do you use today?"
+          placeholder={tx.morePh}
           value={form.msg}
           onChange={set("msg")}
           className={`${input} resize-y border-line2 py-3.5 leading-[23px]`}
@@ -236,16 +306,19 @@ export function EnquiryForm() {
         disabled={state === "sending"}
         className="el-btn inline-flex min-h-14 cursor-pointer items-center justify-center gap-3 rounded-lg border-0 bg-accent text-base font-semibold text-midnight disabled:cursor-wait disabled:opacity-70"
       >
-        {state === "sending" ? "Sending…" : <>Send enquiry <Arrow /></>}
+        {state === "sending" ? tx.sending : <>{tx.send} <Arrow /></>}
       </button>
       {state === "error" && (
         <p role="alert" className="m-0 text-[13px] leading-5 text-error">
-          Something went wrong sending your enquiry. Please try again, or email us directly.
+          {tx.error}
         </p>
       )}
       <p className="m-0 text-[13px] leading-5 text-mute2">
-        We only use your details to reply. See our{" "}
-        <Link href="/privacy" className="text-fg2 underline underline-offset-2 hover:text-ice">privacy policy</Link>.
+        {tx.privacy1}{" "}
+        <Link href={lhref(lang, "/privacy")} className="text-fg2 underline underline-offset-2 hover:text-ice">
+          {tx.privacy2}
+        </Link>
+        .
       </p>
     </form>
   );

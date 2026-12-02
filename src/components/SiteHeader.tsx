@@ -5,7 +5,82 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 import { Chevron } from "./icons";
-import { mainNav, serviceMenu } from "@/lib/site";
+import { langFromPath, lhref, switchPath, type T } from "@/lib/i18n";
+
+const TX: T<{
+  services: string;
+  serviceMenu: { label: string; key: string; hash: string }[];
+  main: { label: string; href: string }[];
+  mobile: { label: string; href: string }[];
+  cta: string;
+  menu: string;
+  openMenu: string;
+  close: string;
+  closeMenu: string;
+  home: string;
+  mainLabel: string;
+  switchTo: string;
+  switchLabel: string;
+}> = {
+  en: {
+    services: "Services",
+    serviceMenu: [
+      { label: "Websites", key: "L1", hash: "l1" },
+      { label: "Booking and custom software", key: "L2", hash: "l2" },
+      { label: "Automation and AI", key: "L3", hash: "l3" },
+      { label: "Cloud and integrations", key: "F", hash: "f" },
+    ],
+    main: [
+      { label: "Approach", href: "/#approach" },
+      { label: "Lab", href: "/lab" },
+      { label: "Contact", href: "/contact" },
+    ],
+    mobile: [
+      { label: "Home", href: "/" },
+      { label: "Services", href: "/services" },
+      { label: "Lab", href: "/lab" },
+      { label: "Contact", href: "/contact" },
+    ],
+    cta: "Start a project",
+    menu: "Menu",
+    openMenu: "Open menu",
+    close: "Close",
+    closeMenu: "Close menu",
+    home: "ElIT Solutions home",
+    mainLabel: "Main",
+    switchTo: "EL",
+    switchLabel: "Ελληνικά",
+  },
+  el: {
+    services: "Υπηρεσίες",
+    serviceMenu: [
+      { label: "Ιστοσελίδες", key: "L1", hash: "l1" },
+      { label: "Κρατήσεις και λογισμικό", key: "L2", hash: "l2" },
+      { label: "Αυτοματισμοί και AI", key: "L3", hash: "l3" },
+      { label: "Cloud και διασυνδέσεις", key: "F", hash: "f" },
+    ],
+    main: [
+      { label: "Προσέγγιση", href: "/#approach" },
+      { label: "Lab", href: "/lab" },
+      { label: "Επικοινωνία", href: "/contact" },
+    ],
+    mobile: [
+      { label: "Αρχική", href: "/" },
+      { label: "Υπηρεσίες", href: "/services" },
+      { label: "Lab", href: "/lab" },
+      { label: "Επικοινωνία", href: "/contact" },
+    ],
+    cta: "Ξεκινήστε ένα έργο",
+    menu: "Μενού",
+    openMenu: "Άνοιγμα μενού",
+    close: "Κλείσιμο",
+    closeMenu: "Κλείσιμο μενού",
+    home: "ElIT Solutions, αρχική σελίδα",
+    mainLabel: "Κύρια πλοήγηση",
+    switchTo: "EN",
+    switchLabel: "English",
+  },
+};
 
 /**
  * Nav: logo, centred pill with a Services dropdown, CTA.
@@ -73,8 +148,13 @@ export function SiteHeader() {
     setMenuOpen(false);
   }
 
-  const isHome = pathname === "/";
-  const ctaHref = isHome ? "#contact" : "/contact";
+  const lang = langFromPath(pathname);
+  const tx = TX[lang];
+  const L = (p: string) => lhref(lang, p);
+  const home = L("/");
+  const isHome = pathname === home;
+  const ctaHref = isHome ? "#contact" : L("/contact");
+  const other = lang === "en" ? "el" : "en";
 
   const t = light
     ? {
@@ -94,39 +174,55 @@ export function SiteHeader() {
         menuBtn: "bg-high text-ice",
       };
 
-  const isActive = (href: string) =>
-    href.startsWith("/#") ? false : pathname === href || pathname.startsWith(href + "/");
+  const isActive = (href: string) => {
+    if (href.startsWith("/#")) return false;
+    const h = L(href);
+    return pathname === h || pathname.startsWith(h + "/");
+  };
+
+  const langSwitch = (extra: string) => (
+    <Link
+      href={switchPath(pathname, other)}
+      hrefLang={other}
+      lang={other}
+      aria-label={tx.switchLabel}
+      title={tx.switchLabel}
+      className={`mono inline-flex min-h-[46px] min-w-[46px] items-center justify-center rounded-lg px-3 text-[13px] tracking-[0.08em] transition-colors duration-300 ${extra}`}
+    >
+      {tx.switchTo}
+    </Link>
+  );
 
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30">
         <div className="flex items-center justify-between gap-4 px-[clamp(16px,3vw,40px)] py-4">
           <Link
-            href="/"
-            aria-label="ElIT Solutions home"
+            href={home}
+            aria-label={tx.home}
             className={`pointer-events-auto flex min-h-11 items-center rounded-lg py-1.5 pr-3.5 pl-2.5 backdrop-blur-[14px] transition-colors duration-300 ${t.pill}`}
           >
             <Logo tone={light ? "onLight" : "onDark"} />
           </Link>
 
           <nav
-            aria-label="Main"
-            className={`pointer-events-auto absolute top-4 left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-full p-[5px] text-[15px] backdrop-blur-[14px] transition-colors duration-300 md:flex ${t.pill}`}
+            aria-label={tx.mainLabel}
+            className={`pointer-events-auto hidden items-center gap-0.5 rounded-full p-[5px] text-[15px] backdrop-blur-[14px] transition-colors duration-300 md:flex lg:absolute lg:top-4 lg:left-1/2 lg:-translate-x-1/2 ${t.pill}`}
           >
             <div className="el-dd">
               <Link
-                href="/services"
+                href={L("/services")}
                 aria-haspopup="true"
-                className={`el-navlink inline-flex items-center gap-1.5 rounded-full px-[18px] py-2.5 ${
+                className={`el-navlink inline-flex items-center gap-1.5 rounded-full px-3 py-2.5 lg:px-[18px] ${
                   isActive("/services") ? t.active : t.link
                 }`}
               >
-                Services <Chevron />
+                {tx.services} <Chevron />
               </Link>
               <div className="el-ddmenu">
                 <div className="rounded-xl border border-line bg-panel p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]">
-                  {serviceMenu.map((s) => (
-                    <Link key={s.key} href={s.href}>
+                  {tx.serviceMenu.map((s) => (
+                    <Link key={s.key} href={L(`/services#${s.hash}`)}>
                       {s.label}
                       <span className="mono text-[10.5px] text-mute2">{s.key}</span>
                     </Link>
@@ -134,12 +230,12 @@ export function SiteHeader() {
                 </div>
               </div>
             </div>
-            {mainNav.map((n) => (
+            {tx.main.map((n) => (
               <Link
                 key={n.href}
-                href={n.href}
+                href={L(n.href)}
                 aria-current={isActive(n.href) ? "page" : undefined}
-                className={`el-navlink rounded-full px-[18px] py-2.5 ${
+                className={`el-navlink rounded-full px-3 py-2.5 lg:px-[18px] ${
                   isActive(n.href) ? t.active : t.link
                 }`}
               >
@@ -149,22 +245,23 @@ export function SiteHeader() {
           </nav>
 
           <div className="pointer-events-auto flex items-center gap-2">
+            {langSwitch(`backdrop-blur-[14px] ${t.menuBtn}`)}
             <Link
               href={ctaHref}
               style={{ ["--cta-hover" as string]: t.ctaHover }}
               className={`el-cta hidden min-h-[46px] items-center rounded-lg px-5 text-[15px] font-semibold md:inline-flex ${t.cta}`}
             >
-              Start a project
+              {tx.cta}
             </Link>
             <button
               ref={menuBtn}
               type="button"
               onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
+              aria-label={tx.openMenu}
               aria-expanded={menuOpen}
               className={`inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-lg px-[18px] text-[15px] font-semibold transition-colors duration-300 md:hidden ${t.menuBtn}`}
             >
-              Menu
+              {tx.menu}
             </button>
           </div>
         </div>
@@ -174,36 +271,31 @@ export function SiteHeader() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Menu"
+          aria-label={tx.menu}
           data-lenis-prevent
           className="el-fade fixed inset-0 z-40 flex flex-col gap-6 overflow-y-auto bg-midnight px-5 pt-4 pb-8 text-ice"
         >
           <div className="flex min-h-[62px] items-center justify-between">
-            <Link href="/" onClick={() => setMenuOpen(false)} aria-label="ElIT Solutions home">
+            <Link href={home} onClick={() => setMenuOpen(false)} aria-label={tx.home}>
               <Logo showSymbol={false} />
             </Link>
             <button
               ref={closeBtn}
               type="button"
               onClick={() => setMenuOpen(false)}
-              aria-label="Close menu"
+              aria-label={tx.closeMenu}
               className="min-h-[46px] cursor-pointer rounded-full border border-line2 px-[18px] text-[15px] font-semibold"
             >
-              Close
+              {tx.close}
             </button>
           </div>
           <nav aria-label="Mobile" className="flex flex-col border-t border-line">
-            {[
-              { label: "Home", href: "/" },
-              { label: "Services", href: "/services" },
-              { label: "Lab", href: "/lab" },
-              { label: "Contact", href: "/contact" },
-            ].map((n) => {
-              const on = n.href === "/" ? pathname === "/" : isActive(n.href);
+            {tx.mobile.map((n) => {
+              const on = n.href === "/" ? isHome : isActive(n.href);
               return (
                 <Link
                   key={n.href}
-                  href={n.href}
+                  href={L(n.href)}
                   onClick={() => setMenuOpen(false)}
                   aria-current={on ? "page" : undefined}
                   className={`display border-b border-line py-4 text-[56px] leading-none tracking-normal ${
@@ -215,12 +307,16 @@ export function SiteHeader() {
               );
             })}
           </nav>
+          <div className="mt-auto flex items-center gap-3">
+            <span className="mono text-xs tracking-[0.1em] text-mute">{lang === "en" ? "LANGUAGE" : "ΓΛΩΣΣΑ"}</span>
+            {langSwitch("border border-line2 text-ice")}
+          </div>
           <Link
             href={ctaHref}
             onClick={() => setMenuOpen(false)}
-            className="mt-auto flex min-h-14 items-center justify-center rounded-lg bg-accent text-base font-semibold text-midnight"
+            className="flex min-h-14 items-center justify-center rounded-lg bg-accent text-base font-semibold text-midnight"
           >
-            Start a project
+            {tx.cta}
           </Link>
         </div>
       )}

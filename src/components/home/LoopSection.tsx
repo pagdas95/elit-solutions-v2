@@ -2,13 +2,63 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import type { Lang, T } from "@/lib/i18n";
 import { drawLayeredE, LOOP_SECONDS } from "./LayeredE";
 import { wrapWide } from "../ui";
 
-const PHASES = ["PLANNING", "BUILDING", "LOOKING AFTER"];
+const TX: T<{
+  phases: [string, string, string];
+  steps: [string, string, string];
+  aria: string;
+  stepWord: string;
+  eyebrow: string;
+  h: [string, string];
+  lead: string;
+  p1: string;
+  p2: string;
+  p3: string;
+  play: string;
+  pause: string;
+  playL: string;
+  pauseL: string;
+}> = {
+  en: {
+    phases: ["PLANNING", "BUILDING", "LOOKING AFTER"],
+    steps: ["01 PLAN", "02 BUILD", "03 LOOK AFTER"],
+    aria: "The ElIT layered E: the three layers separate while planning, slide together while building, and glow once it is looked after. Drag or use the arrow keys to turn it.",
+    stepWord: "Step",
+    eyebrow: "THE LOOP",
+    h: ["Launch is", "day one."],
+    lead: "Plan it, build it, look after it. Every turn of the loop adds the next layer to your business.",
+    p1: "You don't need an agency that disappears after launch.",
+    p2: "You don't need three different freelancers for your website, your bookings and your automations.",
+    p3: "You need one team that builds it, looks after it, and adds the next layer.",
+    play: "PLAY",
+    pause: "PAUSE",
+    playL: "Play the loop animation",
+    pauseL: "Pause the loop animation",
+  },
+  el: {
+    phases: ["ΣΧΕΔΙΑΣΜΟΣ", "ΚΑΤΑΣΚΕΥΗ", "ΦΡΟΝΤΙΔΑ"],
+    steps: ["01 ΣΧΕΔΙΑΣΜΟΣ", "02 ΚΑΤΑΣΚΕΥΗ", "03 ΦΡΟΝΤΙΔΑ"],
+    aria: "Το πολυεπίπεδο E της ElIT: τα τρία επίπεδα χωρίζουν στον σχεδιασμό, ενώνονται στην κατασκευή και λάμπουν όταν το φροντίζουμε. Σύρετε ή χρησιμοποιήστε τα βελάκια για να το περιστρέψετε.",
+    stepWord: "Βήμα",
+    eyebrow: "Ο ΚΥΚΛΟΣ",
+    h: ["Η παράδοση είναι", "μόνο η αρχή."],
+    lead: "Το σχεδιάζουμε, το χτίζουμε, το φροντίζουμε. Κάθε γύρος προσθέτει το επόμενο επίπεδο στην επιχείρησή σας.",
+    p1: "Δεν χρειάζεστε ένα γραφείο που εξαφανίζεται μετά την παράδοση.",
+    p2: "Δεν χρειάζεστε τρεις διαφορετικούς freelancers για την ιστοσελίδα, τις κρατήσεις και τους αυτοματισμούς σας.",
+    p3: "Χρειάζεστε μία ομάδα που το χτίζει, το φροντίζει και προσθέτει το επόμενο επίπεδο.",
+    play: "ΕΝΑΡΞΗ",
+    pause: "ΠΑΥΣΗ",
+    playL: "Έναρξη κίνησης",
+    pauseL: "Παύση κίνησης",
+  },
+};
 
 /** "Launch is day one." — the loop, with the 3D layered E inside the ring. */
-export function LoopSection() {
+export function LoopSection({ lang }: { lang: Lang }) {
+  const tx = TX[lang];
   const cvRef = useRef<HTMLCanvasElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState(0);
@@ -149,17 +199,17 @@ export function LoopSection() {
                 ref={cvRef}
                 tabIndex={0}
                 role="img"
-                aria-label="The ElIT layered E: the three layers separate while planning, slide together while building, and glow once it is looked after. Drag or use the arrow keys to turn it."
+                aria-label={tx.aria}
                 className="absolute inset-0 size-full cursor-grab touch-pan-y rounded-full"
               />
-              <span aria-hidden="true" className={`${lbl} top-[3.5%] left-1/2 ${lc(0)}`}>01 PLAN</span>
-              <span aria-hidden="true" className={`${lbl} top-[79%] left-[86%] ${lc(1)}`}>02 BUILD</span>
-              <span aria-hidden="true" className={`${lbl} top-[79%] left-[14%] ${lc(2)}`}>03 LOOK AFTER</span>
+              <span aria-hidden="true" className={`${lbl} top-[3.5%] left-1/2 ${lc(0)}`}>{tx.steps[0]}</span>
+              <span aria-hidden="true" className={`${lbl} top-[79%] left-[86%] ${lc(1)}`}>{tx.steps[1]}</span>
+              <span aria-hidden="true" className={`${lbl} top-[79%] left-[14%] ${lc(2)}`}>{tx.steps[2]}</span>
               <span
                 aria-hidden="true"
                 className="mono absolute top-[77%] left-1/2 hidden -translate-x-1/2 -translate-y-1/2 text-[clamp(10px,1vw,13px)] tracking-[0.24em] whitespace-nowrap text-mute sm:block"
               >
-                {PHASES[phase]}
+                {tx.phases[phase]}
               </span>
             </div>
             {/* Phones: smaller ring, steps shown as one row below it */}
@@ -167,49 +217,47 @@ export function LoopSection() {
               aria-hidden="true"
               className="mono flex w-full justify-between gap-2 border-t border-line pt-4 text-[11px] tracking-[0.08em] sm:hidden"
             >
-              <span className={`transition-colors duration-[400ms] ${lc(0)}`}>01 PLAN</span>
-              <span className={`transition-colors duration-[400ms] ${lc(1)}`}>02 BUILD</span>
-              <span className={`transition-colors duration-[400ms] ${lc(2)}`}>03 LOOK AFTER</span>
+              <span className={`transition-colors duration-[400ms] ${lc(0)}`}>{tx.steps[0]}</span>
+              <span className={`transition-colors duration-[400ms] ${lc(1)}`}>{tx.steps[1]}</span>
+              <span className={`transition-colors duration-[400ms] ${lc(2)}`}>{tx.steps[2]}</span>
             </div>
             <p className="sr-only-h" aria-live="polite">
-              {`Step ${phase + 1}: ${PHASES[phase].toLowerCase()}`}
+              {`${tx.stepWord} ${phase + 1}: ${tx.phases[phase].toLowerCase()}`}
             </p>
           </div>
           <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-6">
             <p className="mono m-0 flex items-center gap-3 text-xs tracking-[0.12em] text-mute2">
               <span aria-hidden="true" className="h-0.5 w-7 bg-mute2" />
-              THE LOOP
+              {tx.eyebrow}
             </p>
             <h2 id="loop-h" className="display m-0 text-[clamp(56px,6.4vw,104px)] leading-[0.88]">
-              Launch is
+              {tx.h[0]}
               <br />
-              <span className="text-mute2">day one.</span>
+              <span className="text-mute2">{tx.h[1]}</span>
             </h2>
             <p className="m-0 max-w-[460px] text-lg leading-[29px] text-mute">
-              Plan it, build it, look after it. Every turn of the loop adds the next layer to your
-              business.
+              {tx.lead}
             </p>
           </div>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-x-10 gap-y-6 border-t border-line pt-8">
           <p className="m-0 text-[19px] leading-7 text-mute">
-            You don&apos;t need an agency that disappears after launch.
+            {tx.p1}
           </p>
           <p className="m-0 text-[19px] leading-7 text-mute">
-            You don&apos;t need three different freelancers for your website, your bookings and your
-            automations.
+            {tx.p2}
           </p>
           <p className="m-0 text-[19px] leading-7 font-semibold text-ice">
-            You need one team that builds it, looks after it, and adds the next layer.
+            {tx.p3}
           </p>
         </div>
         <button
           type="button"
           onClick={() => setPaused(!paused)}
-          aria-label={paused ? "Play the loop animation" : "Pause the loop animation"}
+          aria-label={paused ? tx.playL : tx.pauseL}
           className="el-btn-dark mono absolute top-[clamp(20px,3vw,40px)] right-[clamp(20px,3vw,40px)] min-h-10 cursor-pointer rounded-full border border-line2 bg-midnight px-4 text-[11.5px] tracking-[0.1em] text-ice"
         >
-          {paused ? "PLAY" : "PAUSE"}
+          {paused ? tx.play : tx.pause}
         </button>
       </div>
     </section>

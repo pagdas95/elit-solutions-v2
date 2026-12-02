@@ -30,32 +30,4 @@ export const site = {
   },
 };
 
-export const serviceMenu = [
-  { label: "Websites", key: "L1", href: "/services#l1" },
-  { label: "Booking and custom software", key: "L2", href: "/services#l2" },
-  { label: "Automation and AI", key: "L3", href: "/services#l3" },
-  { label: "Cloud and integrations", key: "F", href: "/services#f" },
-];
-
-export const mainNav = [
-  { label: "Approach", href: "/#approach" },
-  { label: "Lab", href: "/lab" },
-  { label: "Contact", href: "/contact" },
-];
-
 export type Faq = [question: string, answer: string];
-
-/** Page metadata with matching Open Graph title/description for link previews. */
-export function pageMeta(title: string, description: string) {
-  return {
-    title,
-    description,
-    openGraph: {
-      type: "website" as const,
-      siteName: site.name,
-      locale: "en_GB",
-      title: `${title} · ${site.name}`,
-      description,
-    },
-  };
-}

@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return ogImage({ eyebrow: "WEBSITES · BOOKING · AUTOMATION", line1: "Software,", line2: "built in layers." });
+  return ogImage({ lang: "en", eyebrow: "WEBSITES · BOOKING · AUTOMATION", line1: "Software,", line2: "built in layers." });
 }

@@ -7,6 +7,7 @@
  */
 export type Enquiry = {
   source: "home" | "contact";
+  lang: "en" | "el";
   name: string;
   email: string;
   company?: string;

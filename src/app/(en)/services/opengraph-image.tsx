@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return ogImage({ eyebrow: "SERVICES · L1 TO L3 + FOUNDATION", line1: "Four layers.", line2: "One team." });
+  return ogImage({ lang: "en", eyebrow: "SERVICES · L1 TO L3 + FOUNDATION", line1: "Four layers.", line2: "One team." });
 }

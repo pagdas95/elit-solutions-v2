@@ -1,10 +1,18 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
+import { lhref } from "@/lib/i18n";
+
+const PATHS = ["/", "/services", "/lab", "/contact", "/privacy", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/services", "/lab", "/contact", "/privacy", "/terms"].map((p) => ({
-    url: `${site.url}${p}`,
-    changeFrequency: "monthly",
-    priority: p === "" ? 1 : 0.7,
-  }));
+  return PATHS.flatMap((p) => {
+    const en = `${site.url}${p === "/" ? "" : p}`;
+    const el = `${site.url}${lhref("el", p)}`;
+    const alternates = { languages: { en, el } };
+    const priority = p === "/" ? 1 : 0.7;
+    return [
+      { url: en, changeFrequency: "monthly" as const, priority, alternates },
+      { url: el, changeFrequency: "monthly" as const, priority, alternates },
+    ];
+  });
 }

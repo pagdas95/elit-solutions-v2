@@ -8,22 +8,35 @@ export const ogContentType = "image/png";
 
 // Read once at module load (build time), so the images are prerendered statically.
 const font = (f: string) => readFile(join(process.cwd(), "src/app/og-fonts", f));
-const [barlow, inter, mono, sora] = await Promise.all([
+const [barlow, inter, mono, sora, grDisplay, grSans, grMono] = await Promise.all([
   font("barlow-condensed-latin-700-normal.woff"),
   font("inter-latin-500-normal.woff"),
   font("geist-mono-latin-400-normal.woff"),
   font("sora-latin-700-normal.woff"),
+  font("fira-sans-extra-condensed-greek-700-normal.woff"),
+  font("inter-greek-500-normal.woff"),
+  font("fira-mono-greek-400-normal.woff"),
 ]);
+
+/** Strip Greek accents for all-caps text, as Greek typography requires. */
+const upper = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
 
 export async function ogImage({
   eyebrow,
   line1,
   line2,
+  lang = "en",
 }: {
   eyebrow: string;
   line1: string;
   line2: string;
+  lang?: "en" | "el";
 }) {
+  const el = lang === "el";
+  const display = el ? "Fira XC Greek" : "Barlow Condensed";
+  // Shrink long headlines to fit the 1056px content width (condensed caps ≈ 0.5em per character).
+  const longest = Math.max(line1.length, line2.length);
+  const size = Math.min(148, Math.floor(1056 / (longest * 0.5)));
   return new ImageResponse(
     (
       <div
@@ -52,7 +65,7 @@ export async function ogImage({
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 12, fontFamily: "Geist Mono", fontSize: 20, color: "#9AA4B2", letterSpacing: 2 }}>
             <div style={{ width: 12, height: 12, borderRadius: 99, background: "#38E8FF" }} />
-            CYPRUS
+            {el ? "ΚΥΠΡΟΣ" : "CYPRUS"}
           </div>
         </div>
 
@@ -65,15 +78,15 @@ export async function ogImage({
             style={{
               display: "flex",
               flexDirection: "column",
-              fontFamily: "Barlow Condensed",
-              fontSize: 148,
+              fontFamily: display,
+              fontSize: size,
               lineHeight: 0.88,
               letterSpacing: -4,
               textTransform: "uppercase",
             }}
           >
-            <span>{line1}</span>
-            <span style={{ color: "#7D8796" }}>{line2}</span>
+            <span>{upper(line1)}</span>
+            <span style={{ color: "#7D8796" }}>{upper(line2)}</span>
           </div>
         </div>
 
@@ -91,9 +104,9 @@ export async function ogImage({
         >
           <span>ELIT SOLUTIONS</span>
           <div style={{ display: "flex", gap: 28 }}>
-            <span style={{ color: "#38E8FF" }}>L1 INTERFACE</span>
-            <span style={{ color: "#93C5FD" }}>L2 SYSTEMS</span>
-            <span style={{ color: "#A78BFA" }}>L3 INTELLIGENCE</span>
+            <span style={{ color: "#38E8FF" }}>{el ? "L1 ΔΙΕΠΑΦΗ" : "L1 INTERFACE"}</span>
+            <span style={{ color: "#93C5FD" }}>{el ? "L2 ΣΥΣΤΗΜΑΤΑ" : "L2 SYSTEMS"}</span>
+            <span style={{ color: "#A78BFA" }}>{el ? "L3 ΕΥΦΥΪΑ" : "L3 INTELLIGENCE"}</span>
           </div>
         </div>
       </div>
@@ -105,6 +118,9 @@ export async function ogImage({
         { name: "Inter", data: inter, weight: 500, style: "normal" },
         { name: "Geist Mono", data: mono, weight: 400, style: "normal" },
         { name: "Sora", data: sora, weight: 700, style: "normal" },
+        { name: "Fira XC Greek", data: grDisplay, weight: 700, style: "normal" },
+        { name: "Inter Greek", data: grSans, weight: 500, style: "normal" },
+        { name: "Fira Mono Greek", data: grMono, weight: 400, style: "normal" },
       ],
     },
   );

@@ -1,7 +1,7 @@
 # ElIT Solutions — website
 
 "Software, built in layers." Marketing site for ElIT Solutions: Home, Services, Lab and Contact,
-built from the approved v3 designs (palette **Ion**).
+built from the approved v3 designs (palette **Ion**), in **English and Greek**.
 
 **Stack:** Next.js 16 (App Router, Cache Components) · Tailwind CSS 4 · Lenis (smooth scroll) · Netlify · Umami (cookieless analytics).
 
@@ -14,6 +14,20 @@ npm run build    # production build
 npm run lint
 ```
 
+## Two languages
+
+- English lives at the existing URLs (`/services`), Greek under `/el` (`/el/services`).
+- Each page is one shared view in `src/views/` that takes `lang`; the thin route files are in
+  `src/app/(en)/` and `src/app/el/` (two root layouts, so `<html lang>` is correct on every page).
+- Strings sit next to the component that uses them as `{ en: …, el: … }` (type `T<…>` in `src/lib/i18n.ts`).
+  To change a Greek sentence, search for the English one and edit its `el` twin.
+- Internal links go through `lhref(lang, path)`; the header has an EN / EL switch that keeps you on the same page.
+- `hreflang` alternates, the sitemap and the share images cover both languages.
+- Greek text uses Fira Sans Extra Condensed (headings), Inter Greek (text) and Fira Mono (labels), because
+  Barlow Condensed and Geist Mono have no Greek letters. They are loaded only on `/el` pages.
+- Greek headings are set in capitals by CSS with `lang="el"`, which correctly drops the accents (ΛΟΓΙΣΜΙΚΟ).
+  Don't uppercase Greek in JavaScript (`toUpperCase()` keeps the accents).
+
 ## Where things live
 
 | Path | What |
@@ -21,7 +35,7 @@ npm run lint
 | `src/app/globals.css` | Design tokens (`@theme`), breakpoints (641 / 861 / 1081), shared motion classes (`el-*`) |
 | `src/app/fonts.ts` + `src/app/fonts/` | Self-hosted fonts: Barlow Condensed (display), Inter (text), Geist Mono (labels), Sora (logo only) |
 | `src/components/Logo.tsx` | **The only place the logo is drawn.** Swap this file to change the logo. |
-| `src/components/SiteHeader.tsx` | Nav pill, Services dropdown, mobile menu; switches colours over `data-nav="light"` sections |
+| `src/components/SiteHeader.tsx` | Nav pill, Services dropdown, EN / EL switch, mobile menu; switches colours over `data-nav="light"` sections |
 | `src/components/home/LayeredE.ts` | The 3D layered E, drawn on a 2D canvas (no video, no 3D files) |
 | `src/components/home/*` | Hero demo panel, pinned hero, scroll-filled statement, loop, stack |
 | `src/components/lab/projects.tsx` | Lab projects and case files: edit here to add work |

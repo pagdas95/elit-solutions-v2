@@ -1,9 +1,10 @@
 import type { Layer } from "@/lib/layers";
+import type { Lang, T } from "@/lib/i18n";
 
 type Step = { tag: string; text: string };
 
 /** Demo data only: what each layer does, as four quick steps. */
-const DEMOS: Record<Layer["key"], { title: string; steps: Step[] }> = {
+const DEMOS_EN: Record<Layer["key"], { title: string; steps: Step[] }> = {
   L1: {
     title: "WEBSITE · STUDIONAILS.CY",
     steps: [
@@ -42,17 +43,58 @@ const DEMOS: Record<Layer["key"], { title: string; steps: Step[] }> = {
   },
 };
 
+const DEMOS_EL: Record<Layer["key"], { title: string; steps: Step[] }> = {
+  L1: {
+    title: "ΙΣΤΟΣΕΛΙΔΑ · STUDIONAILS.CY",
+    steps: [
+      { tag: "ΠΛΑΝΟ", text: "Σελίδες με έναν στόχο: κρατήσεις" },
+      { tag: "ΣΧΕΔΙΟ", text: "Εγκρίθηκε το διαδραστικό σχέδιο" },
+      { tag: "ΕΛΕΓΧΟΣ", text: "Δοκιμάστηκε σε πραγματικά κινητά" },
+      { tag: "LIVE", text: "Δημοσιεύτηκε · ταχύτητα 98" },
+    ],
+  },
+  L2: {
+    title: "ΚΡΑΤΗΣΗ · ΠΑΡ 21 ΝΟΕ",
+    steps: [
+      { tag: "ΕΠΙΛΟΓΗ", text: "Μανικιούρ gel με τη Μαρία" },
+      { tag: "ΩΡΑ", text: "17:30 από το ζωντανό ημερολόγιο" },
+      { tag: "ΕΠΙΒΕΒΑΙΩΣΗ", text: "Η κράτηση #EL-2047 επιβεβαιώθηκε" },
+      { tag: "ΥΠΕΝΘΥΜΙΣΗ", text: "SMS για Πέμπτη στις 18:00" },
+    ],
+  },
+  L3: {
+    title: "ΡΟΗ ΕΡΓΑΣΙΑΣ · ΝΕΟ ΜΗΝΥΜΑ",
+    steps: [
+      { tag: "ΕΝΑΥΣΜΑ", text: "Υποβλήθηκε η φόρμα της ιστοσελίδας" },
+      { tag: "ΒΗΜΑ 1", text: "Η επαφή μπήκε στο CRM σας" },
+      { tag: "ΒΗΜΑ 2", text: "Στάλθηκε προσωπική απάντηση" },
+      { tag: "ΕΓΙΝΕ", text: "Κλείστηκε follow-up · 0 χειροκίνητα βήματα" },
+    ],
+  },
+  F: {
+    title: "ΚΑΤΑΣΤΑΣΗ ΣΥΣΤΗΜΑΤΟΣ",
+    steps: [
+      { tag: "ΦΙΛΟΞΕΝΙΑ", text: "Σε λειτουργία" },
+      { tag: "BACKUPS", text: "Κάθε βράδυ, κρατούνται 30 μέρες" },
+      { tag: "ΑΣΦΑΛΕΙΑ", text: "Έγκυρο SSL · ενημερώσεις εφαρμόστηκαν" },
+      { tag: "ΕΠΙΤΗΡΗΣΗ", text: "Έλεγχος λειτουργίας κάθε λεπτό" },
+    ],
+  },
+};
+
+const DEMOS: T<typeof DEMOS_EN> = { en: DEMOS_EN, el: DEMOS_EL };
+
 /**
  * A four-step micro-demo for one layer. It replays whenever it mounts,
  * so keying it by layer (and a replay counter) restarts the sequence.
  */
-export function StackDemo({ layer, compact = false }: { layer: Layer; compact?: boolean }) {
-  const d = DEMOS[layer.key];
+export function StackDemo({ lang, layer, compact = false }: { lang: Lang; layer: Layer; compact?: boolean }) {
+  const d = DEMOS[lang][layer.key];
   return (
-    <div aria-label={`${layer.name}: demo`} role="group" className="flex flex-col gap-3">
+    <div aria-label={`${layer.name}: ${lang === "el" ? "επίδειξη" : "demo"}`} role="group" className="flex flex-col gap-3">
       <p className="mono m-0 flex items-center justify-between gap-3 text-[10.5px] tracking-[0.1em] text-mute2">
         <span>{d.title}</span>
-        <span>DEMO DATA</span>
+        <span>{lang === "el" ? "ΔΕΔΟΜΕΝΑ ΕΠΙΔΕΙΞΗΣ" : "DEMO DATA"}</span>
       </p>
       <ol className={`m-0 grid list-none gap-2 p-0 ${compact ? "grid-cols-1" : "grid-cols-2 lg:grid-cols-4"}`}>
         {d.steps.map((s, i) => {

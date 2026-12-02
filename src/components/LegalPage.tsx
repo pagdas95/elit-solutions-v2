@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { DarkSheet, Footer } from "./SiteFooter";
 import { Eyebrow, MaskedTitle, wrap } from "./ui";
 import { site } from "@/lib/site";
+import type { Lang } from "@/lib/i18n";
 
 export type LegalSection = { id: string; h: string; body: ReactNode };
 
@@ -12,14 +13,15 @@ export function Todo({ children }: { children: ReactNode }) {
   );
 }
 
-export function LegalName() {
-  return site.legal.name ? <>{site.legal.name}</> : <Todo>Legal business name</Todo>;
+export function LegalName({ lang }: { lang: Lang }) {
+  return site.legal.name ? <>{site.legal.name}</> : <Todo>{lang === "el" ? "Νομική επωνυμία" : "Legal business name"}</Todo>;
 }
-export function LegalAddress() {
-  return site.legal.address ? <>{site.legal.address}</> : <Todo>Business address</Todo>;
+export function LegalAddress({ lang }: { lang: Lang }) {
+  return site.legal.address ? <>{site.legal.address}</> : <Todo>{lang === "el" ? "Διεύθυνση επιχείρησης" : "Business address"}</Todo>;
 }
 
 export function LegalPage({
+  lang,
   eyebrow,
   line1,
   line2,
@@ -27,6 +29,7 @@ export function LegalPage({
   updated,
   sections,
 }: {
+  lang: Lang;
   eyebrow: string;
   line1: string;
   line2: string;
@@ -53,9 +56,10 @@ export function LegalPage({
 
       <div data-nav="light" className="sheet relative z-[2] -mt-24 bg-canvas text-midnight">
         <div className={`${wrap} flex flex-wrap gap-x-16 gap-y-10 pt-[clamp(64px,7vw,96px)] pb-[clamp(96px,10vw,136px)]`}>
-          <nav aria-label="On this page" className="min-w-0 flex-[1_1_240px]">
+          <nav aria-label={lang === "el" ? "Σε αυτή τη σελίδα" : "On this page"} className="min-w-0 flex-[1_1_240px]">
             <div className="flex flex-col gap-4 md:sticky md:top-28">
-              <p className="mono m-0 text-xs tracking-[0.12em] text-ink3">LAST UPDATED · {updated.toUpperCase()}</p>
+              <p className="mono m-0 text-xs tracking-[0.12em] text-ink3">{lang === "el" ? "ΤΕΛΕΥΤΑΙΑ ΕΝΗΜΕΡΩΣΗ" : "LAST UPDATED"} · <span className="uppercase">{updated}</span>
+              </p>
               <ol className="m-0 flex list-none flex-col border-t border-hair p-0">
                 {sections.map((s, i) => (
                   <li key={s.id}>
@@ -90,7 +94,7 @@ export function LegalPage({
       </div>
 
       <DarkSheet>
-        <Footer padTop />
+        <Footer lang={lang} padTop />
       </DarkSheet>
     </>
   );
