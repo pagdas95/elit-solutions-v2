@@ -10,6 +10,7 @@ import { Arrow } from "@/components/icons";
 import { StatusTag, wrap } from "@/components/ui";
 import { ContactChannels } from "@/components/ContactChannels";
 import { lhref, type Lang, type T } from "@/lib/i18n";
+import { getProjects } from "@/components/lab/projects";
 
 const HeroArrow = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="el-arr">
@@ -43,17 +44,8 @@ const TX: T<{
     today: string;
     maria: string;
     elena: string;
-    clinicNav: string;
-    clinicH: [string, string];
-    visit: string;
-    ourServices: string;
-    ops: string;
-    synced: string;
-    manual: string;
   };
   booking: string;
-  clinic: [string, string];
-  opsTile: [string, string];
   contactEyebrow: string;
   contactH: [string, string];
 }> = {
@@ -80,7 +72,7 @@ const TX: T<{
       ["04", "You've outgrown the software you started with.", "L2", "/services#l2"],
     ],
     lab: "From the Lab.",
-    labLine: "Our own product and concept work, clearly labelled. Client work appears here with permission.",
+    labLine: "Real client work and our own product, each clearly labelled.",
     labAll: "See all Lab work",
     mock: {
       fri: "Fri 21",
@@ -92,17 +84,8 @@ const TX: T<{
       today: "TODAY · 3 STAFF",
       maria: "Maria",
       elena: "Elena",
-      clinicNav: "Services · Team · Book",
-      clinicH: ["Care that fits", "your week."],
-      visit: "Book a visit",
-      ourServices: "Our services",
-      ops: "OPERATIONS · THIS WEEK",
-      synced: "Orders synced",
-      manual: "Manual steps",
     },
     booking: "Online booking for salons: services, staff calendars and automatic reminders.",
-    clinic: ["Clinic website", "A service site built around one action: booking a visit."],
-    opsTile: ["Operations dashboard", "Orders, stock and staff in one view, synced from the tools you already use. Demo data."],
     contactEyebrow: "CONTACT · REPLY WITHIN ONE BUSINESS DAY",
     contactH: ["Tell us what's", "slowing you down."],
   },
@@ -129,7 +112,7 @@ const TX: T<{
       ["04", "Έχετε ξεπεράσει το λογισμικό με το οποίο ξεκινήσατε.", "L2", "/services#l2"],
     ],
     lab: "Από το Lab.",
-    labLine: "Δικά μας προϊόντα και ιδέες, με καθαρή ετικέτα. Έργα πελατών εμφανίζονται εδώ με την άδειά τους.",
+    labLine: "Πραγματικά έργα πελατών και το δικό μας προϊόν, το καθένα με καθαρή ετικέτα.",
     labAll: "Όλη η δουλειά του Lab",
     mock: {
       fri: "Παρ 21",
@@ -141,17 +124,8 @@ const TX: T<{
       today: "ΣΗΜΕΡΑ · 3 ΑΤΟΜΑ",
       maria: "Μαρία",
       elena: "Ελένη",
-      clinicNav: "Υπηρεσίες · Ομάδα · Ραντεβού",
-      clinicH: ["Φροντίδα στα", "μέτρα σας."],
-      visit: "Κλείστε ραντεβού",
-      ourServices: "Οι υπηρεσίες μας",
-      ops: "ΛΕΙΤΟΥΡΓΙΕΣ · ΑΥΤΗ ΤΗΝ ΕΒΔΟΜΑΔΑ",
-      synced: "Συγχρονισμένες παραγγελίες",
-      manual: "Χειροκίνητα βήματα",
     },
     booking: "Online κρατήσεις για σαλόνια ομορφιάς: υπηρεσίες, ημερολόγια προσωπικού και αυτόματες υπενθυμίσεις.",
-    clinic: ["Ιστοσελίδα κλινικής", "Μια ιστοσελίδα υπηρεσιών χτισμένη γύρω από μία ενέργεια: το κλείσιμο ραντεβού."],
-    opsTile: ["Πίνακας λειτουργιών", "Παραγγελίες, απόθεμα και προσωπικό σε μία οθόνη, συγχρονισμένα από τα εργαλεία που ήδη χρησιμοποιείτε. Δεδομένα επίδειξης."],
     contactEyebrow: "ΕΠΙΚΟΙΝΩΝΙΑ · ΑΠΑΝΤΗΣΗ ΣΕ ΜΙΑ ΕΡΓΑΣΙΜΗ ΜΕΡΑ",
     contactH: ["Πείτε μας τι", "σας καθυστερεί."],
   },
@@ -325,42 +299,16 @@ export function HomeView({ lang }: { lang: Lang }) {
               </div>
             </Link>
 
-            <Link href={`${L("/lab")}?p=clinic`} className="el-tile flex min-w-0 flex-col rounded-[32px] bg-card p-3 text-midnight">
-              <div aria-hidden="true" className="box-border flex h-[210px] items-end overflow-hidden rounded-[22px] bg-stone px-[22px] pt-6">
-                <div className="box-border flex h-[178px] w-full flex-col gap-2.5 rounded-t-xl bg-ice p-4">
-                  <div className="flex justify-between text-[10.5px] text-ink3">
-                    <span className="font-bold text-midnight">Riverside Clinic</span>
-                    <span>{m.clinicNav}</span>
+            {getProjects(lang)
+              .filter((p) => p.status === "CLIENT")
+              .map((p) => (
+                <Link key={p.id} href={`${L("/lab")}?p=${p.id}`} className="el-tile flex min-w-0 flex-col rounded-[32px] bg-card p-3 text-midnight">
+                  <div aria-hidden="true" className={`box-border flex h-[232px] items-end justify-center overflow-hidden rounded-[22px] px-4 pt-6 ${p.tileBg}`}>
+                    {p.visual(lang)}
                   </div>
-                  <div className="display text-[30px] leading-[0.9] tracking-[-0.02em] text-midnight">
-                    {m.clinicH[0]}
-                    <br />
-                    {m.clinicH[1]}
-                  </div>
-                  <div className="flex gap-2">
-                    <span className="rounded-md bg-midnight px-2.5 py-[7px] text-[10.5px] text-ice">{m.visit}</span>
-                    <span className="rounded-md bg-canvas px-2.5 py-[7px] text-[10.5px]">{m.ourServices}</span>
-                  </div>
-                </div>
-              </div>
-              <TileText lang={lang} title={tx.clinic[0]} line={tx.clinic[1]} />
-            </Link>
-
-            <Link href={`${L("/lab")}?p=ops`} className="el-tile flex min-w-0 flex-col rounded-[32px] bg-card p-3 text-midnight">
-              <div aria-hidden="true" className="box-border flex h-[210px] flex-col gap-2.5 overflow-hidden rounded-[22px] bg-midnight p-5">
-                <span className="mono text-[10px] text-mute2">{m.ops}</span>
-                <div className="grid grid-cols-2 gap-2">
-                  <Kpi label={m.synced} value={lang === "el" ? "1.284" : "1,284"} />
-                  <Kpi label={m.manual} value="0" />
-                </div>
-                <div className="flex flex-1 items-end gap-1.5">
-                  {[35, 50, 45, 70, 62, 92].map((h, i) => (
-                    <div key={i} className={`flex-1 rounded-[3px] ${i === 5 ? "bg-ice" : "bg-line2"}`} style={{ height: `${h}%` }} />
-                  ))}
-                </div>
-              </div>
-              <TileText lang={lang} title={tx.opsTile[0]} line={tx.opsTile[1]} />
-            </Link>
+                  <TileText lang={lang} title={p.title} line={p.line} />
+                </Link>
+              ))}
           </div>
         </section>
       </div>
@@ -393,18 +341,9 @@ function TileText({ lang, title, line }: { lang: Lang; title: string; line: stri
     <div className="flex flex-col gap-2 px-3.5 pt-5 pb-3">
       <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2.5">
         <h3 className="m-0 text-[22px] leading-[1.1] font-medium tracking-[-0.02em] uppercase">{title}</h3>
-        <StatusTag status="CONCEPT" lang={lang} />
+        <StatusTag status="CLIENT" lang={lang} />
       </div>
       <p className="m-0 text-[15px] leading-[22px] text-ink2">{line}</p>
-    </div>
-  );
-}
-
-function Kpi({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-[10px] bg-raised px-3 py-2.5">
-      <div className="text-[10px] text-mute2">{label}</div>
-      <div className="display text-[28px] leading-none tracking-normal text-ice">{value}</div>
     </div>
   );
 }

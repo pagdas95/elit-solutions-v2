@@ -21,6 +21,8 @@ export type Project = Text & {
   color: string;
   status: Status;
   tileBg: string;
+  /** Live site, for client work. The only place the client is named. */
+  url?: string;
   visual: (lang: Lang) => ReactNode;
 };
 
@@ -114,7 +116,52 @@ function VMenu(lang: Lang) {
   );
 }
 
+/* ---------- client work: simplified mock-ups of the live sites ---------- */
+function VDairy(lang: Lang) {
+  const el = lang === "el";
+  return (
+    <div className="box-border flex h-[200px] w-[86%] flex-col gap-2.5 rounded-t-[14px] bg-card p-4 text-[#1B2A4A]">
+      <div className="flex justify-between text-[10.5px] text-[#5B6474]">
+        <span>{el ? "Προϊόντα / Χαλλούμι" : "Products / Halloumi"}</span>
+        <span><b className="text-[#1B2A4A]">ΕΛ</b> · EN</span>
+      </div>
+      <span className="self-start rounded-full bg-[#FFE9A8] px-2 py-[3px] text-[9.5px] font-semibold">{el ? "ΠΟΠ" : "PDO"}</span>
+      <div className="display text-[30px] leading-[0.9] tracking-[-0.02em]">{el ? "Ώριμο χαλλούμι" : "Mature halloumi"}</div>
+      <div className="grid grid-cols-2 gap-1.5 text-[10px]">
+        <span className="rounded-md bg-[#F4EFE6] px-2 py-1.5">{el ? "Γάλα · Πρόβειο, γίδινο" : "Milk · Sheep, goat"}</span>
+        <span className="rounded-md bg-[#F4EFE6] px-2 py-1.5">{el ? "Φύλαξη · 0–6°C" : "Storage · 0–6°C"}</span>
+      </div>
+      <div className="mt-auto rounded-md bg-[#1F4FA3] p-2 text-center text-[11px] font-semibold text-card">{el ? "Τιμές χονδρικής" : "Request wholesale prices"}</div>
+    </div>
+  );
+}
+function VHomes(lang: Lang) {
+  const el = lang === "el";
+  const rows: [string, string, boolean][] = el
+    ? [["Διαμ. 101 · 2 υπν.", "Υπό κατασκευή", false], ["Διαμ. 201 · 2 υπν.", "Υπό κατασκευή", false], ["Κίτι · Κατοικία 15", "Πωλήθηκε", true]]
+    : [["Apt 101 · 2 bed", "Under construction", false], ["Apt 201 · 2 bed", "Under construction", false], ["Kiti · House 15", "Sold", true]];
+  return (
+    <div className="box-border flex h-[200px] w-[86%] flex-col gap-2.5 rounded-t-[14px] bg-ice p-4 text-midnight">
+      <div className="flex justify-between text-[10.5px] text-ink3">
+        <span className="font-bold text-midnight">{el ? "Διαμερίσματα Λιβάδια" : "Livadia Apartments"}</span>
+        <span>{el ? "Λάρνακα" : "Larnaca"}</span>
+      </div>
+      <div className="display text-[26px] leading-[0.9] tracking-[-0.02em]">{el ? "Διαλέξτε σπίτι." : "Choose a home."}</div>
+      <div className="flex flex-col gap-1.5 text-[10.5px]">
+        {rows.map(([n, st, sold]) => (
+          <div key={n} className="flex justify-between rounded-md bg-mist px-2.5 py-[7px]">
+            <span className={sold ? "text-ink3 line-through" : ""}>{n}</span>
+            <span className={`rounded-full px-2 text-[9.5px] ${sold ? "bg-midnight text-ice" : "bg-tag"}`}>{st}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const BASE: Omit<Project, keyof Text>[] = [
+  { id: "dairy", kind: "web", color: "#38E8FF", status: "CLIENT", tileBg: "bg-[#EADFCB]", url: "https://gandikesesltd.com.cy/", visual: VDairy },
+  { id: "homes", kind: "web", color: "#38E8FF", status: "CLIENT", tileBg: "bg-midnight", url: "https://adhomeshelder.com/", visual: VHomes },
   { id: "book", kind: "sys", color: "#3B82F6", status: "IN DEVELOPMENT", tileBg: "bg-midnight", visual: VBook },
   { id: "clinic", kind: "web", color: "#38E8FF", status: "CONCEPT", tileBg: "bg-stone", visual: VSite },
   { id: "ops", kind: "sys", color: "#3B82F6", status: "CONCEPT", tileBg: "bg-midnight", visual: VDash },
@@ -125,6 +172,16 @@ const BASE: Omit<Project, keyof Text>[] = [
 
 const TEXT: T<Text[]> = {
   en: [
+    { title: "Cheese producer website", layer: "L1 · INTERFACE",
+      line: "The first website for a family halloumi maker in Limassol: products, story and trade enquiries, in Greek and English.",
+      problem: "A family dairy with PDO halloumi, international food-safety certifications and export customers had no website at all. Shops, restaurants and buyers abroad had nowhere to check the products, the certifications or who to contact.",
+      built: ["Bilingual site in Greek and English", "Catalogue of 18 products with ingredients, storage and PDO details", "Trade enquiry form for retail, HoReCa, distribution and export", "Family history, certifications and awards", "Recipes linked to the products they use"],
+      stands: "Live. The company’s first website, built so trade buyers in Cyprus and abroad can check products and certifications and get in touch in one place.", results: "MEASURED RESULTS TO FOLLOW", stack: "DJANGO · PYTHON · ΕΛ / EN" },
+    { title: "Property developer website", layer: "L1 · INTERFACE",
+      line: "Projects and homes for sale from a Larnaca developer, with the status of every unit.",
+      problem: "A developer selling new apartments and houses around Larnaca needed buyers and investors to see what’s available, what’s being built and what’s already sold, without calling the sales office first.",
+      built: ["A page for each development", "Listings for every apartment and house, with location and status", "Area guide: airport, beaches, schools, healthcare and shopping", "Enquiry form and newsletter sign-up"],
+      stands: "Live. Three developments listed so far, in Livadia, Kiti and Aradippou. Two are sold out.", results: "MEASURED RESULTS TO FOLLOW", stack: "DJANGO · PYTHON" },
     { title: "ElIT Booking", layer: "L2 · SYSTEMS",
       line: "Online booking for salons: services, staff calendars and automatic reminders.",
       problem: "Small salons take bookings by phone, Instagram DMs and a paper diary. Double bookings and no-shows cost them time every week.",
@@ -157,6 +214,16 @@ const TEXT: T<Text[]> = {
       stands: "A design concept for hospitality clients. Names and details are invented.", results: "NOT APPLICABLE · CONCEPT", stack: "NEXT.JS · HEADLESS CMS" },
   ],
   el: [
+    { title: "Ιστοσελίδα τυροκομείου", layer: "L1 · ΔΙΕΠΑΦΗ",
+      line: "Η πρώτη ιστοσελίδα μιας οικογενειακής τυροκομίας χαλλουμιού στη Λεμεσό: προϊόντα, ιστορία και αιτήματα συνεργασίας, στα ελληνικά και στα αγγλικά.",
+      problem: "Μια οικογενειακή τυροκομία με χαλλούμι ΠΟΠ, διεθνείς πιστοποιήσεις ασφάλειας τροφίμων και πελάτες στο εξωτερικό δεν είχε καθόλου ιστοσελίδα. Καταστήματα, εστιατόρια και αγοραστές στο εξωτερικό δεν είχαν πού να δουν τα προϊόντα, τις πιστοποιήσεις ή με ποιον να μιλήσουν.",
+      built: ["Δίγλωσση ιστοσελίδα, στα ελληνικά και στα αγγλικά", "Κατάλογος 18 προϊόντων με συστατικά, φύλαξη και στοιχεία ΠΟΠ", "Φόρμα συνεργασίας για λιανική, HoReCa, διανομή και εξαγωγές", "Η ιστορία της οικογένειας, πιστοποιήσεις και βραβεία", "Συνταγές συνδεδεμένες με τα προϊόντα που χρησιμοποιούν"],
+      stands: "Σε λειτουργία. Η πρώτη ιστοσελίδα της εταιρείας, φτιαγμένη ώστε οι επαγγελματίες αγοραστές στην Κύπρο και στο εξωτερικό να βλέπουν προϊόντα και πιστοποιήσεις και να επικοινωνούν από ένα σημείο.", results: "ΟΙ ΜΕΤΡΗΣΕΙΣ ΘΑ ΑΚΟΛΟΥΘΗΣΟΥΝ", stack: "DJANGO · PYTHON · ΕΛ / EN" },
+    { title: "Ιστοσελίδα κατασκευαστικής", layer: "L1 · ΔΙΕΠΑΦΗ",
+      line: "Έργα και κατοικίες προς πώληση από κατασκευαστική εταιρεία της Λάρνακας, με την κατάσταση κάθε μονάδας.",
+      problem: "Μια εταιρεία που πουλά νέα διαμερίσματα και κατοικίες γύρω από τη Λάρνακα ήθελε αγοραστές και επενδυτές να βλέπουν τι είναι διαθέσιμο, τι χτίζεται και τι έχει ήδη πωληθεί, χωρίς να τηλεφωνούν πρώτα στο γραφείο πωλήσεων.",
+      built: ["Σελίδα για κάθε έργο", "Καταχώριση κάθε διαμερίσματος και κατοικίας, με τοποθεσία και κατάσταση", "Οδηγός περιοχής: αεροδρόμιο, παραλίες, σχολεία, υγεία και αγορές", "Φόρμα επικοινωνίας και εγγραφή στο newsletter"],
+      stands: "Σε λειτουργία. Τρία έργα μέχρι στιγμής, στα Λιβάδια, στο Κίτι και στην Αραδίππου. Τα δύο έχουν πουληθεί ολόκληρα.", results: "ΟΙ ΜΕΤΡΗΣΕΙΣ ΘΑ ΑΚΟΛΟΥΘΗΣΟΥΝ", stack: "DJANGO · PYTHON" },
     { title: "ElIT Booking", layer: "L2 · ΣΥΣΤΗΜΑΤΑ",
       line: "Online κρατήσεις για σαλόνια ομορφιάς: υπηρεσίες, ημερολόγια προσωπικού και αυτόματες υπενθυμίσεις.",
       problem: "Τα μικρά σαλόνια κλείνουν ραντεβού από το τηλέφωνο, τα μηνύματα στο Instagram και ένα χάρτινο ημερολόγιο. Οι διπλοκρατήσεις και τα ραντεβού που χάνονται κοστίζουν χρόνο κάθε εβδομάδα.",

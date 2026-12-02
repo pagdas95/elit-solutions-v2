@@ -26,6 +26,7 @@ const TX: T<Record<string, string>> = {
     prev: "← Previous",
     next: "Next project →",
     similar: "Start something similar",
+    live: "See the live site",
   },
   el: {
     projects: "Έργα",
@@ -44,15 +45,16 @@ const TX: T<Record<string, string>> = {
     prev: "← Προηγούμενο",
     next: "Επόμενο έργο →",
     similar: "Ξεκινήστε κάτι παρόμοιο",
+    live: "Δείτε τη ζωντανή σελίδα",
   },
 };
 
-/** Filter chips + six project tiles + the case file of the selected project. */
+/** Filter chips + project tiles + the case file of the selected project. */
 export function LabExplorer({ lang }: { lang: Lang }) {
   const tx = TX[lang];
   const PROJECTS = getProjects(lang);
   const [filter, setFilter] = useState<Kind | "all">("all");
-  const [sel, setSel] = useState("book");
+  const [sel, setSel] = useState("dairy");
   const caseRef = useRef<HTMLElement>(null);
 
   const toCase = () =>
@@ -177,7 +179,14 @@ export function LabExplorer({ lang }: { lang: Lang }) {
             </Card>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
-            <p className="mono m-0 text-xs tracking-[0.08em] text-mute">{tx.stack} · {c.stack}</p>
+            <div className="flex flex-col gap-2">
+              <p className="mono m-0 text-xs tracking-[0.08em] text-mute">{tx.stack} · {c.stack}</p>
+              {c.url && (
+                <a href={c.url} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline">
+                  {tx.live}: {new URL(c.url).hostname} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
             <div className="flex flex-wrap gap-2.5">
               <button type="button" onClick={() => step(-1)} className="el-btn-dark min-h-[46px] cursor-pointer rounded-full border border-line2 bg-midnight px-[18px] text-sm font-semibold text-ice">
                 {tx.prev}
