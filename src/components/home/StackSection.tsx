@@ -2,15 +2,44 @@
 
 import { useState } from "react";
 import { LAYERS } from "@/lib/layers";
+import { StackDemo } from "./StackDemo";
 import { Collapse } from "../Collapse";
 import { wrapWide } from "../ui";
+import { scrollToEl } from "../SmoothScroll";
+import type { Lang, T } from "@/lib/i18n";
+
+const TX: T<{ eyebrow: string; h: [string, string]; group: string; details: string; replay: string; all: string; layer: (n: string) => string; svg: (x: string) => string }> = {
+  en: {
+    eyebrow: "THE STACK · WHAT WE BUILD",
+    h: ["Three layers.", "One team."],
+    group: "Service layers",
+    details: "details",
+    replay: "REPLAY",
+    all: "all layers",
+    layer: (n) => `the ${n} layer`,
+    svg: (x) => `The layered E, with ${x} highlighted`,
+  },
+  el: {
+    eyebrow: "ΤΑ ΕΠΙΠΕΔΑ · ΤΙ ΦΤΙΑΧΝΟΥΜΕ",
+    h: ["Τρία επίπεδα.", "Μία ομάδα."],
+    group: "Επίπεδα υπηρεσιών",
+    details: "λεπτομέρειες",
+    replay: "ΞΑΝΑ",
+    all: "όλα τα επίπεδα",
+    layer: (n) => `το επίπεδο ${n}`,
+    svg: (x) => `Το πολυεπίπεδο E, με επισημασμένο ${x}`,
+  },
+};
 
 const SPRING = "transform 700ms cubic-bezier(0.2,0.7,0.1,1), opacity 300ms ease-out";
 
 /** "Three layers. One team." — interactive on desktop, accordion on phones. */
-export function StackSection() {
+export function StackSection({ lang }: { lang: Lang }) {
+  const tx = TX[lang];
+  const layers = LAYERS[lang];
   const [active, setActive] = useState(0);
-  const cur = LAYERS[active];
+  const [run, setRun] = useState(0); // bump to replay the micro-demo
+  const cur = layers[active];
   const all = active === 3; // Foundation lights the whole stack
   const op = (i: number) => (all || active === i ? 1 : 0.16);
   const ty1 = all ? 0 : -34;
@@ -24,15 +53,15 @@ export function StackSection() {
       >
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-8">
           <div className="flex flex-col gap-4">
-            <p className="mono m-0 text-xs tracking-[0.12em] text-mute">THE STACK · WHAT WE BUILD</p>
+            <p className="mono m-0 text-xs tracking-[0.12em] text-mute">{tx.eyebrow}</p>
             <h2 id="stack-h" className="display m-0 text-[clamp(56px,6.4vw,96px)] leading-[0.9]">
-              Three layers.
+              {tx.h[0]}
               <br />
-              One team.
+              {tx.h[1]}
             </h2>
           </div>
-          <div aria-label="Service layers" role="group" className="flex flex-col border-t border-line">
-            {LAYERS.map((l, i) => {
+          <div aria-label={tx.group} role="group" className="flex flex-col border-t border-line">
+            {layers.map((l, i) => {
               const on = i === active;
               return (
                 <div key={l.key}>
@@ -41,9 +70,10 @@ export function StackSection() {
                     aria-expanded={on}
                     onClick={(e) => {
                       setActive(i);
+                      setRun((r) => r + 1);
                       const t = e.currentTarget;
                       if (window.innerWidth <= 860)
-                        setTimeout(() => t.scrollIntoView({ block: "nearest", behavior: "smooth" }), 30);
+                        setTimeout(() => scrollToEl(t, "nearest"), 30);
                     }}
                     className={`el-layer display flex w-full cursor-pointer items-center gap-4 border-0 border-b border-line bg-transparent py-[18px] text-left text-[clamp(38px,4.2vw,64px)] leading-[0.95] ${
                       on ? "text-ice" : "text-mute3"
@@ -61,7 +91,7 @@ export function StackSection() {
                   </button>
                   <div className="md:hidden">
                     <Collapse open={on}>
-                      <div role="region" aria-label={`${l.name} details`} className="border-b border-line pt-1 pb-6 pl-[26px]">
+                      <div role="region" aria-label={`${l.name}: ${tx.details}`} className="border-b border-line pt-1 pb-6 pl-[26px]">
                         <p className="mono m-0 mb-1.5 text-[11px]" style={{ color: l.textColor }}>
                           {l.title.toUpperCase()}
                         </p>
@@ -77,6 +107,9 @@ export function StackSection() {
                         >
                           {l.status}
                         </p>
+                        <div className="mt-5">
+                          {on && <StackDemo key={`${l.key}-${run}`} layer={l} lang={lang} compact />}
+                        </div>
                       </div>
                     </Collapse>
                   </div>
@@ -90,7 +123,7 @@ export function StackSection() {
           <svg
             viewBox="-10 -50 340 520"
             role="img"
-            aria-label={`The layered E, with ${all ? "all layers" : `the ${cur.name} layer`} highlighted`}
+            aria-label={tx.svg(all ? tx.all : tx.layer(cur.name))}
             className="h-auto w-[220px] max-w-full flex-[0_1_220px]"
           >
             <g style={{ transform: `translateY(${ty3}px)`, opacity: op(2), transition: SPRING }}>
@@ -125,6 +158,16 @@ export function StackSection() {
             >
               [ {cur.status} ]
             </p>
+          </div>
+          <div className="flex basis-full flex-col gap-3 border-t border-line pt-6">
+            <StackDemo key={`${cur.key}-${run}`} layer={cur} lang={lang} />
+            <button
+              type="button"
+              onClick={() => setRun((r) => r + 1)}
+              className="el-btn-dark mono min-h-9 cursor-pointer self-end rounded-full border border-line2 bg-panel px-3.5 text-[11px] tracking-[0.08em] text-ice"
+            >
+              {tx.replay}
+            </button>
           </div>
         </div>
       </div>

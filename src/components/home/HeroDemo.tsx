@@ -2,19 +2,112 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import type { Lang, T } from "@/lib/i18n";
 
-const SCENES = [
-  { label: "WEBSITE", layer: "L1 · INTERFACE" },
-  { label: "BOOKING", layer: "L2 · SYSTEMS" },
-  { label: "AUTOMATION", layer: "L3 · INTELLIGENCE" },
-  { label: "AI ASSISTANT", layer: "L3 · INTELLIGENCE" },
-];
+const LAYERS: T<string[]> = {
+  en: ["L1 · INTERFACE", "L2 · SYSTEMS", "L3 · INTELLIGENCE", "L3 · INTELLIGENCE"],
+  el: ["L1 · ΔΙΕΠΑΦΗ", "L2 · ΣΥΣΤΗΜΑΤΑ", "L3 · ΕΥΦΥΪΑ", "L3 · ΕΥΦΥΪΑ"],
+};
+
+const TX = {
+  en: {
+    tabs: ["WEBSITE", "BOOKING", "AUTOMATION", "AI ASSISTANT"],
+    staff: ["Maria", "Elena", "Sofia"],
+    region: "What we build, a live demo that cycles automatically",
+    live: "ELIT · LIVE DEMO",
+    demo: "Demo",
+    siteNav: "Services · Prices · Book",
+    siteH1: "Your next set,",
+    siteH2: "booked in a tap.",
+    bookNow: "Book now",
+    prices: "See prices",
+    checks: "BUILD CHECKS",
+    c1: "✓ MOBILE-FIRST",
+    c2: "✓ SEO METADATA",
+    c3: "✓ BOOKING LINKED",
+    speed: "SPEED SCORE · DEMO",
+    cal: "CALENDAR · FRI 21 NOV",
+    staffN: "3 STAFF",
+    newGel: "New · Gel",
+    online: "ONLINE BOOKING",
+    gel: "Gel manicure · Maria · 17:30",
+    confirmed: "CONFIRMED · #EL-2047",
+    booked: "Booked.",
+    sms: "SMS REMINDER · THU 18:00",
+    wf: "WORKFLOW · NEW ENQUIRY",
+    trigger: "TRIGGER",
+    t0: "Website form submitted",
+    step: "STEP",
+    t1: "Contact added to your CRM",
+    t2: "Personal reply sent by email",
+    t3: "Follow-up scheduled in 3 days",
+    done: "✓ DONE",
+    manual: "0 MANUAL STEPS",
+    ai: "AI ASSISTANT · WEBSITE CHAT",
+    dev: "IN DEVELOPMENT",
+    q1: "Do you have anything Friday evening?",
+    a1: "Yes: 17:30 with Maria or 19:00 with Elena. Shall I book 17:30?",
+    q2: "Yes please.",
+    a2: "Done. You're booked, and you'll get a reminder on Thursday.",
+    play: "PLAY",
+    pause: "PAUSE",
+    playL: "Play the demo",
+    pauseL: "Pause the demo",
+    foot: "DEMO DATA · ONE STUDIO, FOUR LAYERS OF ONE SYSTEM",
+  },
+  el: {
+    tabs: ["ΙΣΤΟΣΕΛΙΔΑ", "ΚΡΑΤΗΣΕΙΣ", "ΑΥΤΟΜΑΤΙΣΜΟΣ", "AI ΒΟΗΘΟΣ"],
+    staff: ["Μαρία", "Ελένη", "Σοφία"],
+    region: "Τι φτιάχνουμε: ζωντανή επίδειξη που αλλάζει αυτόματα",
+    live: "ELIT · ΖΩΝΤΑΝΗ ΕΠΙΔΕΙΞΗ",
+    demo: "Επίδειξη",
+    siteNav: "Υπηρεσίες · Τιμές · Κράτηση",
+    siteH1: "Το επόμενο ραντεβού,",
+    siteH2: "με ένα άγγιγμα.",
+    bookNow: "Κράτηση τώρα",
+    prices: "Δείτε τιμές",
+    checks: "ΕΛΕΓΧΟΙ",
+    c1: "✓ ΠΡΩΤΑ ΓΙΑ ΚΙΝΗΤΑ",
+    c2: "✓ SEO",
+    c3: "✓ ΣΥΝΔΕΣΗ ΚΡΑΤΗΣΕΩΝ",
+    speed: "ΤΑΧΥΤΗΤΑ · ΕΠΙΔΕΙΞΗ",
+    cal: "ΗΜΕΡΟΛΟΓΙΟ · ΠΑΡ 21 ΝΟΕ",
+    staffN: "3 ΑΤΟΜΑ",
+    newGel: "Νέο · Gel",
+    online: "ONLINE ΚΡΑΤΗΣΗ",
+    gel: "Μανικιούρ gel · Μαρία · 17:30",
+    confirmed: "ΕΠΙΒΕΒΑΙΩΘΗΚΕ · #EL-2047",
+    booked: "Κλείστηκε.",
+    sms: "SMS ΥΠΕΝΘΥΜΙΣΗ · ΠΕΜ 18:00",
+    wf: "ΡΟΗ ΕΡΓΑΣΙΑΣ · ΝΕΟ ΜΗΝΥΜΑ",
+    trigger: "ΕΝΑΥΣΜΑ",
+    t0: "Υποβλήθηκε η φόρμα της ιστοσελίδας",
+    step: "ΒΗΜΑ",
+    t1: "Η επαφή προστέθηκε στο CRM σας",
+    t2: "Στάλθηκε προσωπική απάντηση με email",
+    t3: "Υπενθύμιση προγραμματίστηκε σε 3 μέρες",
+    done: "✓ ΕΓΙΝΕ",
+    manual: "0 ΧΕΙΡΟΚΙΝΗΤΑ ΒΗΜΑΤΑ",
+    ai: "AI ΒΟΗΘΟΣ · CHAT ΙΣΤΟΣΕΛΙΔΑΣ",
+    dev: "ΣΕ ΑΝΑΠΤΥΞΗ",
+    q1: "Έχετε κάτι ελεύθερο Παρασκευή απόγευμα;",
+    a1: "Ναι: 17:30 με τη Μαρία ή 19:00 με την Ελένη. Να κλείσω στις 17:30;",
+    q2: "Ναι, παρακαλώ.",
+    a2: "Έγινε. Η κράτησή σας είναι έτοιμη και θα λάβετε υπενθύμιση την Πέμπτη.",
+    play: "ΕΝΑΡΞΗ",
+    pause: "ΠΑΥΣΗ",
+    playL: "Έναρξη επίδειξης",
+    pauseL: "Παύση επίδειξης",
+    foot: "ΔΕΔΟΜΕΝΑ ΕΠΙΔΕΙΞΗΣ · ΕΝΑ ΣΤΟΥΝΤΙΟ, ΤΕΣΣΕΡΑ ΕΠΙΠΕΔΑ ΕΝΟΣ ΣΥΣΤΗΜΑΤΟΣ",
+  },
+} satisfies T<object>;
 const TICK = 1100;
 
 const mono = "mono";
 
 /** The live systems panel: one scene per service, cycles automatically. */
-export function HeroDemo() {
+export function HeroDemo({ lang }: { lang: Lang }) {
+  const tx = TX[lang];
   const [{ scene, sub }, setDemo] = useState({ scene: 0, sub: 3 });
   const reduce = useReducedMotion();
   const [userPaused, setPaused] = useState<boolean | null>(null);
@@ -57,18 +150,18 @@ export function HeroDemo() {
     <div ref={boxRef} className="el-rise min-w-0 flex-[1.3_1_580px] [animation-delay:460ms]">
       <div
         role="region"
-        aria-label="What we build, a live demo that cycles automatically"
+        aria-label={tx.region}
         className="overflow-hidden rounded-[20px] border border-line bg-panel shadow-[0_0_0_1px_var(--color-line),0_40px_120px_-40px_var(--glow)]"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-3 pr-3.5 pl-[18px]">
           <span className={`${mono} inline-flex items-center gap-2 text-[11px] text-mute`}>
             <span className="size-[7px] rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]" />
-            ELIT · LIVE DEMO
+            {tx.live}
           </span>
-          <div role="tablist" aria-label="Demo" className="flex flex-wrap gap-1">
-            {SCENES.map((s, i) => (
+          <div role="tablist" aria-label={tx.demo} className="flex flex-wrap gap-1">
+            {tx.tabs.map((label, i) => (
               <button
-                key={s.label}
+                key={label}
                 type="button"
                 role="tab"
                 aria-selected={i === scene}
@@ -77,7 +170,7 @@ export function HeroDemo() {
                   i === scene ? "bg-high text-ice" : "bg-transparent text-mute2 hover:text-fg2"
                 }`}
               >
-                {s.label}
+                {label}
               </button>
             ))}
           </div>
@@ -99,16 +192,16 @@ export function HeroDemo() {
                 <div className="flex flex-1 flex-col gap-3.5 p-[22px]">
                   <div className="flex justify-between text-[10.5px] text-mute">
                     <span className="font-bold text-ice">STUDIO NAILS</span>
-                    <span>Services · Prices · Book</span>
+                    <span>{tx.siteNav}</span>
                   </div>
                   <div className="display text-[32px] leading-[0.88] tracking-[-0.02em] text-ice sm:text-[46px]">
-                    Your next set,
+                    {tx.siteH1}
                     <br />
-                    <span className="text-mute2">booked in a tap.</span>
+                    <span className="text-mute2">{tx.siteH2}</span>
                   </div>
                   <div className="flex gap-2">
-                    <span className="rounded-md bg-accent px-3 py-2 text-[11px] font-semibold text-midnight">Book now</span>
-                    <span className="rounded-md border border-line2 px-3 py-2 text-[11px] text-fg2">See prices</span>
+                    <span className="rounded-md bg-accent px-3 py-2 text-[11px] font-semibold text-midnight">{tx.bookNow}</span>
+                    <span className="rounded-md border border-line2 px-3 py-2 text-[11px] text-fg2">{tx.prices}</span>
                   </div>
                   <div className="mt-auto grid grid-cols-3 gap-2">
                     <div className="h-14 rounded-lg bg-high" />
@@ -118,12 +211,12 @@ export function HeroDemo() {
                 </div>
               </div>
               <div className={`${mono} hidden flex-[0_0_170px] flex-col gap-2 text-[10.5px] sm:flex`}>
-                <span className="text-mute3">BUILD CHECKS</span>
-                <span data-o style={o(1)} className="rounded-lg bg-raised px-3 py-2.5 text-fg2">✓ MOBILE-FIRST</span>
-                <span data-o style={o(2)} className="rounded-lg bg-raised px-3 py-2.5 text-fg2">✓ SEO METADATA</span>
-                <span data-o style={o(3)} className="rounded-lg bg-raised px-3 py-2.5 text-fg2">✓ BOOKING LINKED</span>
+                <span className="text-mute3">{tx.checks}</span>
+                <span data-o style={o(1)} className="rounded-lg bg-raised px-3 py-2.5 text-fg2">{tx.c1}</span>
+                <span data-o style={o(2)} className="rounded-lg bg-raised px-3 py-2.5 text-fg2">{tx.c2}</span>
+                <span data-o style={o(3)} className="rounded-lg bg-raised px-3 py-2.5 text-fg2">{tx.c3}</span>
                 <span data-o style={o(3)} className="mt-auto rounded-lg border border-accent p-3 text-ice">
-                  <span className="block text-mute">SPEED SCORE · DEMO</span>
+                  <span className="block text-mute">{tx.speed}</span>
                   <span className="display block text-[40px] leading-none tracking-normal text-accent">98</span>
                 </span>
               </div>
@@ -135,14 +228,14 @@ export function HeroDemo() {
             <div className="flex h-full flex-col gap-4 sm:flex-row">
               <div className="hidden min-w-0 flex-1 flex-col gap-3 sm:flex">
                 <div className={`${mono} flex justify-between text-[10.5px] text-mute`}>
-                  <span>CALENDAR · FRI 21 NOV</span>
-                  <span>3 STAFF</span>
+                  <span>{tx.cal}</span>
+                  <span>{tx.staffN}</span>
                 </div>
                 <div className="grid grid-cols-[52px_repeat(3,minmax(0,1fr))] gap-1.5 text-[11px] text-mute">
                   <span />
-                  <span className="text-fg2">Maria</span>
-                  <span className="text-fg2">Elena</span>
-                  <span className="text-fg2">Sofia</span>
+                  {tx.staff.map((n) => (
+                    <span key={n} className="text-fg2">{n}</span>
+                  ))}
                   {[
                     ["16:00", 1, 1, 0],
                     ["17:00", 1, 0, 1],
@@ -150,21 +243,21 @@ export function HeroDemo() {
                     ["18:15", 0, 1, 0],
                     ["19:00", 0, 0, 1],
                   ].map(([time, ...cells]) => (
-                    <Row key={time as string} time={time as string} cells={cells as number[]} newStyle={o(1)} />
+                    <Row key={time as string} time={time as string} cells={cells as number[]} newStyle={o(1)} newLabel={tx.newGel} />
                   ))}
                 </div>
               </div>
               <div className="flex flex-auto flex-col gap-2.5 sm:flex-[0_0_190px]">
                 <div data-o style={o(1)} className="rounded-[10px] border border-line2 bg-raised p-3">
-                  <p className={`${mono} m-0 mb-1 text-[10px] text-mute`}>ONLINE BOOKING</p>
-                  <p className="m-0 text-[13px] leading-[18px] text-ice">Gel manicure · Maria · 17:30</p>
+                  <p className={`${mono} m-0 mb-1 text-[10px] text-mute`}>{tx.online}</p>
+                  <p className="m-0 text-[13px] leading-[18px] text-ice">{tx.gel}</p>
                 </div>
                 <div data-o style={o(2)} className="rounded-[10px] bg-ice p-3 text-midnight">
-                  <p className={`${mono} m-0 mb-1 text-[10px]`}>CONFIRMED · #EL-2047</p>
-                  <p className="display m-0 text-[26px] leading-none tracking-normal">Booked.</p>
+                  <p className={`${mono} m-0 mb-1 text-[10px]`}>{tx.confirmed}</p>
+                  <p className="display m-0 text-[26px] leading-none tracking-normal">{tx.booked}</p>
                 </div>
                 <p data-o style={o(3)} className={`${mono} m-0 text-[10.5px] text-mute`}>
-                  SMS REMINDER · THU 18:00
+                  {tx.sms}
                 </p>
               </div>
             </div>
@@ -173,19 +266,19 @@ export function HeroDemo() {
           {/* L3 · Automation */}
           <div {...sv(2)}>
             <div className="flex h-full flex-col gap-2.5">
-              <p className={`${mono} m-0 mb-1 text-[10.5px] text-mute`}>WORKFLOW · NEW ENQUIRY</p>
-              <Flow tag="TRIGGER" tagClass="text-accent" text="Website form submitted" right="09:41:02" rightClass="text-mute" />
+              <p className={`${mono} m-0 mb-1 text-[10.5px] text-mute`}>{tx.wf}</p>
+              <Flow tag={tx.trigger} tagClass="text-accent" text={tx.t0} right="09:41:02" rightClass="text-mute" />
               <Link_ />
-              <Flow style={o(1)} tag="STEP 1" text="Contact added to your CRM" right="✓ DONE" />
+              <Flow style={o(1)} tag={`${tx.step} 1`} text={tx.t1} right={tx.done} />
               <Link_ />
-              <Flow style={o(2)} tag="STEP 2" text="Personal reply sent by email" right="✓ DONE" />
+              <Flow style={o(2)} tag={`${tx.step} 2`} text={tx.t2} right={tx.done} />
               <Link_ />
               <Flow
                 style={o(3)}
-                tag="STEP 3"
+                tag={`${tx.step} 3`}
                 tagClass="text-accent"
-                text="Follow-up scheduled in 3 days"
-                right="0 MANUAL STEPS"
+                text={tx.t3}
+                right={tx.manual}
                 rightClass="text-ice"
                 hot
               />
@@ -196,16 +289,16 @@ export function HeroDemo() {
           <div {...sv(3)}>
             <div className="flex h-full flex-col gap-2.5">
               <div className="flex items-center justify-between">
-                <p className={`${mono} m-0 text-[10.5px] text-mute`}>AI ASSISTANT · WEBSITE CHAT</p>
+                <p className={`${mono} m-0 text-[10.5px] text-mute`}>{tx.ai}</p>
                 <span className={`${mono} rounded-full border border-line2 px-2.5 py-1 text-[10px] text-fg2`}>
-                  IN DEVELOPMENT
+                  {tx.dev}
                 </span>
               </div>
-              <Bubble me>Do you have anything Friday evening?</Bubble>
-              <Bubble style={o(1)}>Yes: 17:30 with Maria or 19:00 with Elena. Shall I book 17:30?</Bubble>
-              <Bubble me style={o(2)}>Yes please.</Bubble>
+              <Bubble me>{tx.q1}</Bubble>
+              <Bubble style={o(1)}>{tx.a1}</Bubble>
+              <Bubble me style={o(2)}>{tx.q2}</Bubble>
               <Bubble style={o(3)} hot>
-                Done. You&apos;re booked, and you&apos;ll get a reminder on Thursday.
+                {tx.a2}
               </Bubble>
             </div>
           </div>
@@ -213,19 +306,19 @@ export function HeroDemo() {
           <button
             type="button"
             onClick={() => setPaused(!paused)}
-            aria-label={paused ? "Play the demo" : "Pause the demo"}
+            aria-label={paused ? tx.playL : tx.pauseL}
             className={`el-btn-dark ${mono} absolute right-3.5 bottom-3.5 min-h-9 cursor-pointer rounded-full border border-line2 bg-panel px-3.5 text-[11px] text-ice`}
           >
-            {paused ? "PLAY" : "PAUSE"}
+            {paused ? tx.play : tx.pause}
           </button>
         </div>
 
         <div className="grid grid-cols-4 border-t border-line">
-          {SCENES.map((s, i) => {
+          {LAYERS[lang].map((layer, i) => {
             const on = i === scene;
             return (
               <div
-                key={s.label}
+                key={i}
                 className={`${mono} relative -mt-px border-t-2 border-r border-line px-3.5 py-3 text-[10px] ${
                   on ? "text-fg2" : "text-mute3"
                 } last:border-r-0`}
@@ -238,20 +331,30 @@ export function HeroDemo() {
                     transition: `width ${on && sub > 0 && !paused ? TICK : 0}ms linear`,
                   }}
                 />
-                {s.layer}
+                {layer}
               </div>
             );
           })}
         </div>
       </div>
       <p className={`${mono} mx-0.5 mt-3 mb-0 text-[11px] text-mute2`}>
-        DEMO DATA · ONE STUDIO, FOUR LAYERS OF ONE SYSTEM
+        {tx.foot}
       </p>
     </div>
   );
 }
 
-function Row({ time, cells, newStyle }: { time: string; cells: number[]; newStyle: React.CSSProperties }) {
+function Row({
+  time,
+  cells,
+  newStyle,
+  newLabel,
+}: {
+  time: string;
+  cells: number[];
+  newStyle: React.CSSProperties;
+  newLabel: string;
+}) {
   return (
     <>
       <span>{time}</span>
@@ -263,7 +366,7 @@ function Row({ time, cells, newStyle }: { time: string; cells: number[]; newStyl
             style={newStyle}
             className="flex h-[34px] items-center rounded-md border border-accent bg-accent-soft px-2 text-ice"
           >
-            New · Gel
+            {newLabel}
           </span>
         ) : (
           <span key={i} className={`h-[34px] rounded-md ${c ? "bg-high" : ""}`} />

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Arrow } from "./icons";
+import type { Lang } from "@/lib/i18n";
 
 /** Page container: 1280 max, fluid side padding (matches design). */
 export const wrap = "mx-auto box-border max-w-[1280px] px-[clamp(20px,3vw,40px)]";
@@ -86,12 +87,30 @@ const statusBg: Record<Status, string> = {
   LIVE: "bg-live",
   CLIENT: "bg-stone",
 };
-export function StatusTag({ status, className = "" }: { status: Status; className?: string }) {
+const STATUS_EL: Record<Status, string> = {
+  CONCEPT: "ΙΔΕΑ",
+  "IN DEVELOPMENT": "ΣΕ ΑΝΑΠΤΥΞΗ",
+  PILOT: "ΠΙΛΟΤΙΚΟ",
+  LIVE: "ΣΕ ΛΕΙΤΟΥΡΓΙΑ",
+  CLIENT: "ΠΕΛΑΤΗΣ",
+};
+/** Status label in the page language. */
+export const statusLabel = (status: Status, lang: Lang) => (lang === "el" ? STATUS_EL[status] : status);
+
+export function StatusTag({
+  status,
+  lang,
+  className = "",
+}: {
+  status: Status;
+  lang: Lang;
+  className?: string;
+}) {
   return (
     <span
       className={`mono rounded-full px-3 py-[5px] text-[11px] text-midnight ${statusBg[status]} ${className}`}
     >
-      {status}
+      {statusLabel(status, lang)}
     </span>
   );
 }
