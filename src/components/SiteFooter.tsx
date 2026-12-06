@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { GhostButton, PrimaryButton, wrap } from "./ui";
 import { lhref, type Lang, type T } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -14,28 +13,31 @@ const TX: T<{
   footer: string;
   country: string;
   layers: string;
+  reply: string;
 }> = {
   en: {
     start: "Start a project",
     call: "Book a 20-minute call",
-    nav: [["/", "Home"], ["/services", "Services"], ["/lab", "Work"], ["/contact", "Contact"]],
+    nav: [["/", "Home"], ["/services", "Services"], ["/work", "Work"], ["/contact", "Contact"]],
     privacy: "Privacy",
     terms: "Terms",
     top: "Back to top ↑",
     footer: "Footer",
     country: "Cyprus",
     layers: "L1 INTERFACE · L2 SYSTEMS · L3 INTELLIGENCE",
+    reply: "We reply within one working day. No pitch, just a clear next step.",
   },
   el: {
     start: "Ξεκινήστε ένα έργο",
     call: "Κλείστε κλήση 20 λεπτών",
-    nav: [["/", "Αρχική"], ["/services", "Υπηρεσίες"], ["/lab", "Έργα"], ["/contact", "Επικοινωνία"]],
+    nav: [["/", "Αρχική"], ["/services", "Υπηρεσίες"], ["/work", "Έργα"], ["/contact", "Επικοινωνία"]],
     privacy: "Απόρρητο",
     terms: "Όροι χρήσης",
     top: "Επιστροφή στην κορυφή ↑",
     footer: "Υποσέλιδο",
     country: "Κύπρος",
     layers: "L1 ΔΙΕΠΑΦΗ · L2 ΣΥΣΤΗΜΑΤΑ · L3 ΕΥΦΥΪΑ",
+    reply: "Απαντάμε μέσα σε μία εργάσιμη μέρα. Χωρίς πώληση, μόνο ένα καθαρό επόμενο βήμα.",
   },
 };
 
@@ -56,32 +58,40 @@ export function DarkSheet({
     <div
       id={id}
       data-nav="dark"
-      className={`sheet relative z-[3] bg-midnight text-ice ${overlap ? "-mt-14" : ""}`}
+      className={`relative z-[3] rounded-t-[clamp(28px,4vw,56px)] bg-midnight text-ice ${overlap ? "-mt-14" : ""}`}
     >
       {children}
     </div>
   );
 }
 
+/** Closing call to action in the v29 style: big centred headline, one cyan action, WhatsApp beside it. */
 export function CtaBlock({ lang, line1, line2 }: { lang: Lang; line1: string; line2: string }) {
   const tx = TX[lang];
+  const c = site.contact;
   return (
     <section
       aria-labelledby="cta-h"
-      className={`${wrap} flex flex-wrap items-end justify-between gap-10 pt-[clamp(80px,9vw,128px)] pb-[clamp(64px,7vw,96px)]`}
+      className="flex flex-col items-center gap-8 px-[clamp(18px,3vw,40px)] pt-[clamp(96px,11vw,170px)] pb-[clamp(72px,8vw,120px)] text-center"
     >
       <h2
         id="cta-h"
-        className="display m-0 text-[clamp(56px,7vw,112px)] leading-[0.88]"
+        className="m-0 max-w-[14ch] font-[family-name:var(--font-display)] text-[clamp(56px,8.4vw,150px)] leading-[0.92] font-semibold tracking-[-0.045em] [text-wrap:balance]"
       >
-        {line1}
-        <br />
-        <span className="text-mute2">{line2}</span>
+        {line1} <span className="text-[#AEB7C7]">{line2}</span>
       </h2>
-      <div className="flex flex-wrap gap-3">
-        <PrimaryButton href={lhref(lang, "/contact")}>{tx.start}</PrimaryButton>
-        <GhostButton href={lhref(lang, "/contact#enquiry")}>{tx.call}</GhostButton>
+      <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+        <Link
+          href={lhref(lang, "/contact")}
+          className="mag pl bcy inline-flex min-h-14 items-center gap-2.5 rounded-full bg-accent px-7 text-base font-semibold text-midnight no-underline"
+        >
+          {tx.call} <span aria-hidden="true">→</span>
+        </Link>
+        <a href={c.whatsappHref} className="tl inline-flex min-h-11 items-center gap-2 text-base font-medium text-ice no-underline">
+          <span className="text-[#34D399]" aria-hidden="true">●</span> {c.phone}
+        </a>
       </div>
+      <p className="m-0 text-[15px] text-[#AEB7C7]">{tx.reply}</p>
     </section>
   );
 }

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { lhref } from "@/lib/i18n";
 
-const PATHS = ["/", "/services", "/lab", "/lab/property-developer", "/lab/family-dairy", "/contact", "/privacy", "/terms"];
+const PATHS = ["/", "/services", "/work", "/work/property-developer", "/work/family-dairy", "/contact", "/privacy", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PATHS.flatMap((p) => {

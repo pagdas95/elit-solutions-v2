@@ -43,7 +43,7 @@ export function Work({ v, tx, flags }: SectionProps) {
             </p>
             {" "}
             <h3 className="fwh" style={{ marginTop: "4px", fontFamily: "var(--font-display)", fontSize: "clamp(30px, 2.9vw, 48px)", lineHeight: "1.05", letterSpacing: "-0.035em", fontWeight: "500", color: "#0B0E15" }}>
-              <Link className="fwbtn" href={lhref(flags.lang, "/lab/property-developer")} aria-label={tx("Property developer, Larnaca: open the project")}>
+              <Link className="fwbtn" href={lhref(flags.lang, "/work/property-developer")} aria-label={tx("Property developer, Larnaca: open the project")}>
                 <span className="fwarr" aria-hidden="true">
                   {"→"}
                 </span>
@@ -73,7 +73,7 @@ export function Work({ v, tx, flags }: SectionProps) {
             </p>
             {" "}
             <h3 className="fwh" style={{ marginTop: "4px", fontFamily: "var(--font-display)", fontSize: "clamp(30px, 2.9vw, 48px)", lineHeight: "1.05", letterSpacing: "-0.035em", fontWeight: "500", color: "#0B0E15" }}>
-              <Link className="fwbtn" href={lhref(flags.lang, "/lab/family-dairy")} aria-label={tx("Family dairy, Limassol: open the project")}>
+              <Link className="fwbtn" href={lhref(flags.lang, "/work/family-dairy")} aria-label={tx("Family dairy, Limassol: open the project")}>
                 <span className="fwarr" aria-hidden="true">
                   {"→"}
                 </span>

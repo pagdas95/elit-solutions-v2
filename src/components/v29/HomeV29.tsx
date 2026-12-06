@@ -19,6 +19,7 @@ import { Care } from "./sections/Care";
 import { Cta } from "./sections/Cta";
 import { Contact } from "./sections/Contact";
 import { Cases } from "./sections/Cases";
+import "./fw.css";
 import "./home.css";
 
 type State = {

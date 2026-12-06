@@ -208,7 +208,7 @@ const EL: LegalSection[] = [
 
 const PAGE: T<{ eyebrow: string; l1: string; l2: string; intro: string; updated: string; sections: LegalSection[] }> = {
   en: {
-    eyebrow: "LEGAL · TERMS",
+    eyebrow: "Legal · Terms",
     l1: "Terms of use.",
     l2: "Short and fair.",
     intro: "The rules for using this website. Project work is covered by its own written agreement.",
@@ -216,7 +216,7 @@ const PAGE: T<{ eyebrow: string; l1: string; l2: string; intro: string; updated:
     sections: EN,
   },
   el: {
-    eyebrow: "ΝΟΜΙΚΑ · ΟΡΟΙ",
+    eyebrow: "Νομικά · Όροι",
     l1: "Όροι χρήσης.",
     l2: "Σύντομοι και δίκαιοι.",
     intro: "Οι κανόνες για τη χρήση αυτής της ιστοσελίδας. Κάθε έργο καλύπτεται από τη δική του γραπτή συμφωνία.",

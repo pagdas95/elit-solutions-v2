@@ -45,7 +45,7 @@ export function LegalPage({
             <Eyebrow>{eyebrow}</Eyebrow>
           </div>
           <MaskedTitle
-            className="text-[clamp(64px,9vw,148px)] leading-[0.86] tracking-[-0.035em]"
+            className="text-[clamp(50px,7.3vw,138px)] leading-[0.95] font-bold tracking-[-0.045em]"
             lines={[{ text: line1 }, { text: line2, muted: true }]}
           />
           <div className="el-rise m-0 max-w-[620px] text-lg leading-[29px] text-mute [animation-delay:280ms]">
@@ -54,11 +54,11 @@ export function LegalPage({
         </section>
       </div>
 
-      <div data-nav="light" className="sheet relative z-[2] -mt-24 bg-canvas text-midnight">
+      <div data-nav="light" className="sheet29 -mt-14">
         <div className={`${wrap} flex flex-wrap gap-x-16 gap-y-10 pt-[clamp(64px,7vw,96px)] pb-[clamp(96px,10vw,136px)]`}>
           <nav aria-label={lang === "el" ? "Σε αυτή τη σελίδα" : "On this page"} className="min-w-0 flex-[1_1_240px]">
             <div className="flex flex-col gap-4 md:sticky md:top-28">
-              <p className="mono m-0 text-xs tracking-[0.12em] text-ink3">{lang === "el" ? "ΤΕΛΕΥΤΑΙΑ ΕΝΗΜΕΡΩΣΗ" : "LAST UPDATED"} · <span className="uppercase">{updated}</span>
+              <p className="m-0 text-[13px] font-medium text-[#0B6F80]">{lang === "el" ? "Τελευταία ενημέρωση" : "Last updated"} · {updated}
               </p>
               <ol className="m-0 flex list-none flex-col border-t border-hair p-0">
                 {sections.map((s, i) => (

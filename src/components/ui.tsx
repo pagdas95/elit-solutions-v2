@@ -8,21 +8,16 @@ export const wrap = "mx-auto box-border max-w-[1280px] px-[clamp(20px,3vw,40px)]
 /** Wider container used for the midnight panels inset in light sections. */
 export const wrapWide = "mx-auto box-border max-w-[1400px] px-[clamp(12px,2vw,40px)]";
 
+/** Small section label (v29): plain Inter, cyan on dark, teal on light. */
 export function Eyebrow({
   children,
-  bar = "bg-accent",
-  className = "text-mute",
+  className = "text-accent",
 }: {
   children: ReactNode;
   bar?: string;
   className?: string;
 }) {
-  return (
-    <p className={`mono m-0 flex items-center gap-3 text-xs tracking-[0.12em] ${className}`}>
-      <span aria-hidden="true" className={`h-0.5 w-7 ${bar}`} />
-      {children}
-    </p>
-  );
+  return <p className={`m-0 text-[15px] font-medium ${className}`}>{children}</p>;
 }
 
 /** Two-tone masked headline: each line slides up out of a mask. */

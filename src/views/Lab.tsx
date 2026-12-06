@@ -1,17 +1,21 @@
 import type { Lang, T } from "@/lib/i18n";
 import { LabExplorer } from "@/components/lab/LabExplorer";
 import { CtaBlock, DarkSheet, Footer } from "@/components/SiteFooter";
-import { Eyebrow, MaskedTitle, StatusTag, wrap, type Status } from "@/components/ui";
+import { StatusTag, type Status } from "@/components/ui";
+import { PageHero } from "@/components/v29/PageHero";
+import { WorkGrid } from "@/components/work/WorkGrid";
 
 export const LAB_META: T<[string, string]> = {
-  en: ["Lab", "Our own products, concepts and client work, each clearly labelled. No fake case studies."],
-  el: ["Lab", "Δικά μας προϊόντα, ιδέες και έργα πελατών, το καθένα με καθαρή ετικέτα. Χωρίς ψεύτικα case studies."],
+  en: ["Work", "Client websites we built and still look after, then our own products and concepts, each clearly labelled."],
+  el: ["Έργα", "Ιστοσελίδες πελατών που φτιάξαμε και ακόμα φροντίζουμε, και μετά δικά μας προϊόντα και ιδέες, το καθένα με καθαρή ετικέτα."],
 };
 
 const TX: T<{
   eyebrow: string;
   h: [string, string];
   lead: string;
+  more: string;
+  moreLead: string;
   honest: string;
   noFake: [string, string];
   every: string;
@@ -19,10 +23,12 @@ const TX: T<{
   cta: [string, string];
 }> = {
   en: {
-    eyebrow: "LAB · WORK AND EXPERIMENTS",
-    h: ["The Lab.", "What we're building."],
-    lead: "Our own products, concepts and client work, each clearly labelled. Client work appears here with permission. Pick a project to open its case file.",
-    honest: "HONEST LABELS",
+    eyebrow: "Work",
+    h: ["Real work for", "real businesses."],
+    lead: "Client websites we built and still look after, then our own products and concepts. Every project is clearly labelled, so you always know what you’re looking at.",
+    more: "Products and concepts",
+    moreLead: "What we’re building for ourselves, and design concepts that show how we think. Pick one to open its case file.",
+    honest: "Honest labels",
     noFake: ["No fake", "case studies."],
     every: "Every project carries one of these labels, so you always know what you're looking at.",
     labels: [
@@ -35,10 +41,12 @@ const TX: T<{
     cta: ["Have something like this", "in mind?"],
   },
   el: {
-    eyebrow: "LAB · ΔΟΥΛΕΙΑ ΚΑΙ ΠΕΙΡΑΜΑΤΑ",
-    h: ["Το Lab.", "Τι χτίζουμε."],
-    lead: "Δικά μας προϊόντα, ιδέες και έργα πελατών, το καθένα με καθαρή ετικέτα. Τα έργα πελατών εμφανίζονται εδώ με την άδειά τους. Διαλέξτε ένα έργο για να ανοίξετε τον φάκελό του.",
-    honest: "ΕΙΛΙΚΡΙΝΕΙΣ ΕΤΙΚΕΤΕΣ",
+    eyebrow: "Έργα",
+    h: ["Πραγματική δουλειά για", "πραγματικές επιχειρήσεις."],
+    lead: "Ιστοσελίδες πελατών που φτιάξαμε και ακόμα φροντίζουμε, και μετά δικά μας προϊόντα και ιδέες. Κάθε έργο έχει καθαρή ετικέτα, ώστε να ξέρετε πάντα τι βλέπετε.",
+    more: "Προϊόντα και ιδέες",
+    moreLead: "Ό,τι χτίζουμε για εμάς και σχεδιαστικές ιδέες που δείχνουν πώς σκεφτόμαστε. Διαλέξτε ένα για να ανοίξετε τον φάκελό του.",
+    honest: "Ειλικρινείς ετικέτες",
     noFake: ["Χωρίς ψεύτικα", "case studies."],
     every: "Κάθε έργο έχει μία από αυτές τις ετικέτες, ώστε να ξέρετε πάντα τι βλέπετε.",
     labels: [
@@ -56,43 +64,35 @@ export function LabView({ lang }: { lang: Lang }) {
   const tx = TX[lang];
   return (
     <>
-      <div data-nav="dark" className="relative z-0">
-        <section aria-labelledby="page-h" className={`${wrap} flex flex-col gap-10 pt-[168px] pb-44`}>
-          <div className="flex max-w-[980px] flex-col gap-7">
-            <div className="el-rise"><Eyebrow>{tx.eyebrow}</Eyebrow></div>
-            <MaskedTitle
-              id="page-h"
-              className="text-[clamp(64px,9vw,148px)] leading-[0.86] tracking-[-0.035em]"
-              lines={[{ text: tx.h[0] }, { text: tx.h[1], muted: true }]}
-            />
-            <p className="el-rise m-0 max-w-[560px] text-[19px] leading-[30px] text-mute [animation-delay:280ms]">
-              {tx.lead}
-            </p>
-          </div>
+      <PageHero label={tx.eyebrow} title={[tx.h[0], tx.h[1]]} lead={tx.lead} />
+
+      <div data-nav="light" className="sheet29 px-[clamp(18px,3vw,40px)] pt-[clamp(70px,9vw,150px)]">
+        <WorkGrid lang={lang} />
+
+        <section aria-labelledby="more-h" className="mt-[clamp(110px,12vw,190px)] flex flex-wrap items-end justify-between gap-8">
+          <h2 id="more-h" className="m-0 font-[family-name:var(--font-display)] text-[clamp(44px,5.6vw,96px)] leading-[0.95] font-semibold tracking-[-0.04em]">
+            {tx.more}
+          </h2>
+          <p className="m-0 max-w-[420px] text-[17px] leading-[1.55] text-[#4A5162]">{tx.moreLead}</p>
         </section>
-      </div>
+        <div className="-mx-[clamp(18px,3vw,40px)]">
+          <LabExplorer lang={lang} />
+        </div>
 
-      <div data-nav="light" className="sheet relative z-[2] -mt-24 bg-canvas text-midnight">
-        <LabExplorer lang={lang} />
-
-        <section aria-labelledby="labels-h" className={`${wrap} flex flex-wrap gap-x-16 gap-y-10 pb-[clamp(96px,10vw,136px)]`}>
+        <section aria-labelledby="labels-h" className="flex flex-wrap gap-x-16 gap-y-10 pb-[clamp(110px,10vw,160px)]">
           <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5">
-            <Eyebrow bar="bg-ink3" className="text-ink3">{tx.honest}</Eyebrow>
-            <h2 id="labels-h" className="display m-0 text-[clamp(56px,6.4vw,96px)] leading-[0.9] text-midnight">
-              {tx.noFake[0]}
-              <br />
-              <span className="text-ink3">{tx.noFake[1]}</span>
+            <p className="m-0 text-[15px] font-medium text-[#0B6F80]">{tx.honest}</p>
+            <h2 id="labels-h" className="m-0 font-[family-name:var(--font-display)] text-[clamp(44px,5.6vw,96px)] leading-[0.95] font-semibold tracking-[-0.04em] text-midnight">
+              {tx.noFake[0]} <span className="text-ink3">{tx.noFake[1]}</span>
             </h2>
-            <p className="m-0 max-w-[400px] text-base leading-[25px] font-medium text-ink2">
-              {tx.every}
-            </p>
+            <p className="m-0 max-w-[400px] text-[17px] leading-[1.55] text-ink2">{tx.every}</p>
           </div>
-          <dl className="m-0 min-w-0 flex-[999_1_560px] rounded-[32px] bg-card px-[clamp(20px,3vw,36px)] py-2">
+          <dl className="m-0 min-w-0 flex-[999_1_560px] rounded-[28px] border border-[#D3D7E0] bg-white px-[clamp(20px,3vw,36px)] py-2">
             {tx.labels.map(([s, d], i) => (
               <div
                 key={s}
                 className={`grid grid-cols-1 items-center gap-x-6 gap-y-3 py-[22px] sm:grid-cols-[170px_minmax(0,1fr)] ${
-                  i < tx.labels.length - 1 ? "border-b border-canvas" : ""
+                  i < tx.labels.length - 1 ? "border-b border-[#E3E6EC]" : ""
                 }`}
               >
                 <dt className="justify-self-start"><StatusTag status={s} lang={lang} /></dt>

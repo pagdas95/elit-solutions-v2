@@ -28,14 +28,14 @@ const TX: T<{
   en: {
     main: [
       { label: "Services", href: "/services" },
-      { label: "Work", href: "/lab" },
+      { label: "Work", href: "/work" },
       { label: "How it works", href: "/#demo" },
       ...(SHOW_PRICING ? [{ label: "Pricing", href: "/#price" }] : [{ label: "Contact", href: "/contact" }]),
     ],
     mobile: [
       { label: "Home", href: "/" },
       { label: "Services", href: "/services" },
-      { label: "Work", href: "/lab" },
+      { label: "Work", href: "/work" },
       { label: "Contact", href: "/contact" },
     ],
     cta: "Book a call",
@@ -56,14 +56,14 @@ const TX: T<{
   el: {
     main: [
       { label: "Υπηρεσίες", href: "/services" },
-      { label: "Έργα", href: "/lab" },
+      { label: "Έργα", href: "/work" },
       { label: "Πώς λειτουργεί", href: "/#demo" },
       ...(SHOW_PRICING ? [{ label: "Τιμές", href: "/#price" }] : [{ label: "Επικοινωνία", href: "/contact" }]),
     ],
     mobile: [
       { label: "Αρχική", href: "/" },
       { label: "Υπηρεσίες", href: "/services" },
-      { label: "Έργα", href: "/lab" },
+      { label: "Έργα", href: "/work" },
       { label: "Επικοινωνία", href: "/contact" },
     ],
     cta: "Κλείστε κλήση",
@@ -191,7 +191,7 @@ export function SiteHeader() {
   const L = (p: string) => lhref(lang, p);
   const home = L("/");
   const isHome = pathname === home;
-  const isProject = /\/lab\/[^/]+$/.test(pathname);
+  const isProject = /\/work\/[^/]+$/.test(pathname);
   const ctaHref = isHome ? "#contact" : L("/contact");
   const other = lang === "en" ? "el" : "en";
   const link = (href: string) => (isHome && href.startsWith("/#") ? href.slice(1) : L(href));
@@ -234,7 +234,7 @@ export function SiteHeader() {
             onClick={() => {
               const fromSite = document.referrer.startsWith(location.origin);
               if (fromSite && history.length > 1) router.back();
-              else router.push(L("/lab"));
+              else router.push(L("/work"));
             }}
             aria-label={tx.back}
             className="pl inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F2F5FA] px-3 text-[15px] font-semibold text-[#04060C] md:absolute md:left-1/2 md:-translate-x-1/2 md:px-5"

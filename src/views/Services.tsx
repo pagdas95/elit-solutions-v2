@@ -3,7 +3,8 @@ import { ProcessStepper } from "@/components/services/ProcessStepper";
 import { FaqSection } from "@/components/FaqSection";
 import { CtaBlock, DarkSheet, Footer } from "@/components/SiteFooter";
 import { Arrow, Check } from "@/components/icons";
-import { Eyebrow, MaskedTitle, wrap } from "@/components/ui";
+import { wrap } from "@/components/ui";
+import { PageHero } from "@/components/v29/PageHero";
 import type { Faq } from "@/lib/site";
 import type { Lang, T } from "@/lib/i18n";
 
@@ -50,43 +51,43 @@ type Content = {
 
 const TX: T<Content> = {
   en: {
-    eyebrow: "SERVICES · L1 → L3 + FOUNDATION",
-    h: ["Four layers.", "One team."],
-    lead: "Start with the layer you need today and add the next when your business is ready. The same people build it, host it and look after it.",
+    eyebrow: "Services",
+    h: ["Three layers, one foundation.", "One team."],
+    lead: "Start with the layer you need today and add the next when your business is ready. Every project sits on the same foundation, and the same people build it, host it and look after it.",
     jumpsLabel: "Service layers",
     jumpNames: ["Websites", "Booking and custom software", "Automation and AI", "Cloud and integrations"],
     sections: [
       {
-        key: "L1 · INTERFACE", title: "Websites.",
+        key: "Layer 1 · Website", title: "Websites.",
         lead: "Websites and landing pages that explain what you do in seconds and turn visitors into enquiries.",
-        status: "AVAILABLE NOW",
+        status: "Available now",
         get: ["Company and marketing websites", "Landing pages for campaigns and launches", "Content structure and copy help", "SEO foundations and analytics"],
         fit: ["Your site looks dated or is hard to update", "Visitors read, then leave without contacting you", "You are launching something new"],
       },
       {
-        key: "L2 · SYSTEMS", title: "Booking and custom software.",
+        key: "Layer 2 · System", title: "Booking and custom software.",
         lead: "Tools shaped around how your business runs: online booking, client portals and internal dashboards.",
-        status: "AVAILABLE NOW · BOOKING IN PILOT",
+        status: "Available now · booking in pilot",
         get: ["Online booking with staff calendars", "Client portals and web apps", "Internal dashboards", "Payments, confirmations and reminders"],
         fit: ["Bookings live in DMs and a notebook", "Off-the-shelf software almost fits", "Your team lives in too many spreadsheets"],
       },
       {
-        key: "L3 · INTELLIGENCE", title: "Automation and AI.",
+        key: "Layer 3 · Automation", title: "Automation and AI.",
         lead: "The repetitive work, done by software: follow-ups, reminders and data moving between your tools without copy and paste.",
-        status: "AUTOMATION NOW · AI IN DEVELOPMENT",
+        status: "Automation now · AI in development",
         get: ["Workflow automation", "Integrations between the tools you use", "Automatic follow-ups and reminders", "AI assistants for common questions (in development)"],
         fit: ["Your team copies data between tools by hand", "Leads go cold before anyone replies", "The same questions arrive every day"],
       },
       {
-        key: "F · FOUNDATION", title: "Cloud and integrations.",
+        key: "Foundation", title: "Cloud and integrations.",
         lead: "Hosting, APIs and deployment, set up properly in every project, so what we build stays fast and secure after launch.",
-        status: "INCLUDED IN EVERY PROJECT",
+        status: "Included in every project",
         get: ["Hosting and deployment", "APIs and webhooks", "Monitoring and backups", "Security updates"],
         fit: ["Part of every project we deliver", "Also available for systems you already run", "You want one team to call when something breaks"],
       },
     ],
-    get: "WHAT YOU GET",
-    fit: "A GOOD FIT IF",
+    get: "What you get",
+    fit: "A good fit if",
     inclH: "In every project.",
     inclLead: "Whatever layer you start with, these come as standard.",
     standards: [
@@ -108,43 +109,43 @@ const TX: T<Content> = {
     cta: ["Not sure which layer?", "Start with a call."],
   },
   el: {
-    eyebrow: "ΥΠΗΡΕΣΙΕΣ · L1 ΕΩΣ L3 + ΘΕΜΕΛΙΑ",
-    h: ["Τέσσερα επίπεδα.", "Μία ομάδα."],
-    lead: "Ξεκινήστε με το επίπεδο που χρειάζεστε σήμερα και προσθέστε το επόμενο όταν η επιχείρησή σας είναι έτοιμη. Οι ίδιοι άνθρωποι το χτίζουν, το φιλοξενούν και το φροντίζουν.",
+    eyebrow: "Υπηρεσίες",
+    h: ["Τρία επίπεδα, ένα θεμέλιο.", "Μία ομάδα."],
+    lead: "Ξεκινήστε με το επίπεδο που χρειάζεστε σήμερα και προσθέστε το επόμενο όταν η επιχείρησή σας είναι έτοιμη. Κάθε έργο πατά στο ίδιο θεμέλιο, και οι ίδιοι άνθρωποι το χτίζουν, το φιλοξενούν και το φροντίζουν.",
     jumpsLabel: "Επίπεδα υπηρεσιών",
     jumpNames: ["Ιστοσελίδες", "Κρατήσεις και λογισμικό", "Αυτοματισμοί και AI", "Cloud και διασυνδέσεις"],
     sections: [
       {
-        key: "L1 · ΔΙΕΠΑΦΗ", title: "Ιστοσελίδες.",
+        key: "Επίπεδο 1 · Ιστοσελίδα", title: "Ιστοσελίδες.",
         lead: "Ιστοσελίδες και landing pages που εξηγούν τι κάνετε μέσα σε δευτερόλεπτα και μετατρέπουν τους επισκέπτες σε αιτήματα.",
-        status: "ΔΙΑΘΕΣΙΜΟ ΤΩΡΑ",
+        status: "Διαθέσιμο τώρα",
         get: ["Εταιρικές ιστοσελίδες και ιστοσελίδες marketing", "Landing pages για καμπάνιες και λανσαρίσματα", "Δομή περιεχομένου και βοήθεια με τα κείμενα", "Βάσεις SEO και στατιστικά"],
         fit: ["Η ιστοσελίδα σας φαίνεται παλιά ή ενημερώνεται δύσκολα", "Οι επισκέπτες διαβάζουν και φεύγουν χωρίς να επικοινωνήσουν", "Ξεκινάτε κάτι καινούργιο"],
       },
       {
-        key: "L2 · ΣΥΣΤΗΜΑΤΑ", title: "Κρατήσεις και λογισμικό.",
+        key: "Επίπεδο 2 · Σύστημα", title: "Κρατήσεις και λογισμικό.",
         lead: "Εργαλεία φτιαγμένα γύρω από τον τρόπο που δουλεύει η επιχείρησή σας: online κρατήσεις, πύλες πελατών και εσωτερικοί πίνακες ελέγχου.",
-        status: "ΔΙΑΘΕΣΙΜΟ ΤΩΡΑ · ΚΡΑΤΗΣΕΙΣ ΣΕ ΠΙΛΟΤΙΚΗ ΦΑΣΗ",
+        status: "Διαθέσιμο τώρα · κρατήσεις σε πιλοτική φάση",
         get: ["Online κρατήσεις με ημερολόγια προσωπικού", "Πύλες πελατών και web εφαρμογές", "Εσωτερικοί πίνακες ελέγχου", "Πληρωμές, επιβεβαιώσεις και υπενθυμίσεις"],
         fit: ["Οι κρατήσεις ζουν στα μηνύματα και σε ένα τετράδιο", "Τα έτοιμα προγράμματα σχεδόν ταιριάζουν", "Η ομάδα σας ζει μέσα σε πάρα πολλά spreadsheets"],
       },
       {
-        key: "L3 · ΕΥΦΥΪΑ", title: "Αυτοματισμοί και AI.",
+        key: "Επίπεδο 3 · Αυτοματισμός", title: "Αυτοματισμοί και AI.",
         lead: "Η επαναλαμβανόμενη δουλειά, από λογισμικό: follow-ups, υπενθυμίσεις και δεδομένα που περνούν από εργαλείο σε εργαλείο χωρίς αντιγραφή και επικόλληση.",
-        status: "ΑΥΤΟΜΑΤΙΣΜΟΙ ΤΩΡΑ · AI ΣΕ ΑΝΑΠΤΥΞΗ",
+        status: "Αυτοματισμοί τώρα · AI σε ανάπτυξη",
         get: ["Αυτοματισμοί ροών εργασίας", "Διασυνδέσεις ανάμεσα στα εργαλεία που χρησιμοποιείτε", "Αυτόματα follow-ups και υπενθυμίσεις", "AI βοηθοί για συχνές ερωτήσεις (σε ανάπτυξη)"],
         fit: ["Η ομάδα σας περνά δεδομένα από εργαλείο σε εργαλείο με το χέρι", "Οι πελάτες «κρυώνουν» πριν απαντήσει κάποιος", "Οι ίδιες ερωτήσεις έρχονται κάθε μέρα"],
       },
       {
-        key: "F · ΘΕΜΕΛΙΑ", title: "Cloud και διασυνδέσεις.",
+        key: "Θεμέλιο", title: "Cloud και διασυνδέσεις.",
         lead: "Φιλοξενία, APIs και deployment, στημένα σωστά σε κάθε έργο, ώστε ό,τι χτίζουμε να μένει γρήγορο και ασφαλές μετά την παράδοση.",
-        status: "ΠΕΡΙΛΑΜΒΑΝΕΤΑΙ ΣΕ ΚΑΘΕ ΕΡΓΟ",
+        status: "Περιλαμβάνεται σε κάθε έργο",
         get: ["Φιλοξενία και deployment", "APIs και webhooks", "Παρακολούθηση και αντίγραφα ασφαλείας", "Ενημερώσεις ασφαλείας"],
         fit: ["Μέρος κάθε έργου που παραδίδουμε", "Διαθέσιμο και για συστήματα που ήδη έχετε", "Θέλετε μία ομάδα να καλείτε όταν κάτι χαλάσει"],
       },
     ],
-    get: "ΤΙ ΠΑΙΡΝΕΤΕ",
-    fit: "ΤΑΙΡΙΑΖΕΙ ΑΝ",
+    get: "Τι παίρνετε",
+    fit: "Ταιριάζει αν",
     inclH: "Σε κάθε έργο.",
     inclLead: "Με όποιο επίπεδο κι αν ξεκινήσετε, αυτά περιλαμβάνονται.",
     standards: [
@@ -183,37 +184,33 @@ export function ServicesView({ lang }: { lang: Lang }) {
   const mocks = [<WebsiteMock key="w" lang={lang} />, <BookingMock key="b" lang={lang} />, <FlowMock key="f" lang={lang} />, <StatusMock key="s" lang={lang} />];
   return (
     <>
-      <div data-nav="dark" className="relative z-0">
-        <section aria-labelledby="page-h" className={`${wrap} flex flex-col gap-10 pt-[168px] pb-40`}>
-          <div className="flex max-w-[980px] flex-col gap-7">
-            <div className="el-rise"><Eyebrow>{tx.eyebrow}</Eyebrow></div>
-            <MaskedTitle
-              id="page-h"
-              className="text-[clamp(64px,9vw,148px)] leading-[0.86] tracking-[-0.035em]"
-              lines={[{ text: tx.h[0] }, { text: tx.h[1], muted: true }]}
-            />
-            <p className="el-rise m-0 max-w-[560px] text-[19px] leading-[30px] text-mute [animation-delay:280ms]">
-              {tx.lead}
-            </p>
-          </div>
-          <nav aria-label={tx.jumpsLabel} className="el-rise mt-6 grid grid-cols-1 gap-3 [animation-delay:380ms] sm:grid-cols-2 lg:grid-cols-4">
-            {sections.map((s, i) => (
-              <a key={s.id} href={`#${s.id}`} className="el-jump box-border flex min-h-[148px] flex-col gap-3.5 rounded-2xl border border-line bg-panel p-5 text-ice">
-                <span className="mono flex items-center justify-between text-[11px] tracking-[0.1em] text-mute">
-                  <span className="inline-flex items-center gap-2">
-                    <span className="size-2.5 rounded-[2px]" style={{ background: s.dot }} />
-                    {s.key}
-                  </span>
-                  <Arrow />
-                </span>
-                <span className="display mt-auto text-[32px] leading-[0.95] tracking-[-0.02em]">{tx.jumpNames[i]}</span>
-              </a>
-            ))}
-          </nav>
-        </section>
-      </div>
+      <PageHero label={tx.eyebrow} title={[tx.h[0], tx.h[1]]} lead={tx.lead} />
+      <nav
+        aria-label={tx.jumpsLabel}
+        data-nav="dark"
+        className="ph-rise relative z-[2] grid grid-cols-1 gap-3 px-[clamp(18px,3vw,40px)] pb-[clamp(110px,10vw,150px)] [animation-delay:500ms] sm:grid-cols-2 lg:grid-cols-4"
+      >
+        {sections.map((s, i) => (
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            className="el-jump group box-border flex min-h-[150px] flex-col gap-3.5 rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[rgba(10,14,24,0.55)] p-5 text-ice no-underline backdrop-blur-[10px]"
+          >
+            <span className="flex items-center justify-between text-[13px] font-medium text-[#AEB7C7]">
+              <span className="inline-flex items-center gap-2">
+                <span className="size-2.5 rounded-full" style={{ background: s.dot }} />
+                {s.key}
+              </span>
+              <Arrow />
+            </span>
+            <span className="mt-auto font-[family-name:var(--font-display)] text-[30px] leading-[1] font-semibold tracking-[-0.03em]">
+              {tx.jumpNames[i]}
+            </span>
+          </a>
+        ))}
+      </nav>
 
-      <div data-nav="light" className="sheet relative z-[2] -mt-24 bg-canvas text-midnight">
+      <div data-nav="light" className="sheet29 -mt-14">
         <div className="h-[clamp(48px,6vw,80px)]" />
         {sections.map((s, i) => (
           <section
@@ -222,27 +219,26 @@ export function ServicesView({ lang }: { lang: Lang }) {
             aria-labelledby={`${s.id}-h`}
             className={`${wrap} scroll-mt-20 ${i === sections.length - 1 ? "pb-[clamp(64px,7vw,96px)]" : "pb-[clamp(56px,6vw,88px)]"}`}
           >
-            <div className="flex flex-wrap gap-x-16 gap-y-10 border-t border-hair pt-[clamp(40px,5vw,64px)]">
+            <div className="flex flex-wrap gap-x-16 gap-y-10 border-t border-[#D3D7E0] pt-[clamp(40px,5vw,64px)]">
               <div className="min-w-0 flex-[1_1_380px]">
                 <div className="flex flex-col gap-[22px] md:sticky md:top-28">
-                  <p className={`mono m-0 inline-flex items-center gap-2.5 text-xs tracking-[0.12em] ${s.ink}`}>
-                    <span className="size-2.5 rounded-[2px]" style={{ background: s.dot }} />
+                  <p className="m-0 inline-flex items-center gap-2.5 text-[15px] font-medium text-ink3">
+                    <span className="size-2.5 rounded-full" style={{ background: s.dot }} />
                     {s.key}
                   </p>
-                  <h2 id={`${s.id}-h`} className="display m-0 text-[clamp(48px,4.4vw,72px)] leading-[0.9] text-midnight">
-                    {s.title}
+                  <h2 id={`${s.id}-h`} className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.4vw,92px)] leading-[0.95] font-semibold tracking-[-0.042em] text-midnight [text-wrap:balance]">
+                    {s.title.replace(/\.$/, "")}
+                    <span style={{ color: s.dot }}>.</span>
                   </h2>
-                  <p className="m-0 max-w-[440px] text-lg leading-7 font-medium text-ink2">{s.lead}</p>
-                  <p
-                    className="mono m-0 self-start rounded-full border px-3 py-[7px] text-[11px] tracking-[0.08em] text-midnight"
-                    style={{ borderColor: s.dot }}
-                  >
-                    [ {s.status} ]
+                  <p className="m-0 max-w-[440px] text-lg leading-7 text-ink2">{s.lead}</p>
+                  <p className="m-0 inline-flex items-center gap-2 self-start rounded-full border border-[#D3D7E0] bg-white px-3.5 py-2 text-[13px] font-medium text-midnight">
+                    <span className="size-1.5 rounded-full" style={{ background: s.dot }} />
+                    {s.status}
                   </p>
                 </div>
               </div>
               <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-4">
-                <div aria-hidden="true" className="box-border rounded-[28px] bg-midnight p-[clamp(24px,4vw,48px)]">
+                <div aria-hidden="true" className="box-border rounded-[28px] bg-[radial-gradient(ellipse_80%_70%_at_80%_10%,rgba(56,232,255,0.14),transparent_60%),#070B14] p-[clamp(24px,4vw,48px)]">
                   <div className="mx-auto max-w-[460px]">{mocks[i]}</div>
                 </div>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -258,12 +254,12 @@ export function ServicesView({ lang }: { lang: Lang }) {
 
         <section aria-labelledby="incl-h" className={`${wrap} flex flex-col gap-10 pb-[clamp(64px,7vw,96px)]`}>
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-            <h2 id="incl-h" className="display m-0 text-[clamp(56px,6.4vw,96px)] leading-[0.9] text-midnight">{tx.inclH}</h2>
+            <h2 id="incl-h" className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.6vw,96px)] leading-[0.95] font-semibold tracking-[-0.042em] text-midnight">{tx.inclH}</h2>
             <p className="m-0 max-w-[400px] text-base leading-6 font-medium text-ink2">{tx.inclLead}</p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tx.standards.map(([t, d], i) => (
-              <div key={t} className="box-border flex min-h-[196px] flex-col gap-3.5 rounded-3xl bg-card p-[26px]">
+              <div key={t} className="box-border flex min-h-[196px] flex-col gap-3.5 rounded-[28px] border border-[#D3D7E0] bg-white p-[26px]">
                 <span className="inline-flex size-11 items-center justify-center rounded-xl bg-midnight text-accent">
                   <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...ic}>{ICONS[i]}</svg>
                 </span>
@@ -288,8 +284,8 @@ export function ServicesView({ lang }: { lang: Lang }) {
 
 function CheckCard({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className="rounded-3xl bg-card px-[26px] pt-6 pb-3.5">
-      <h3 className="mono m-0 mb-3 text-[11.5px] font-medium tracking-[0.12em] text-ink3">{title}</h3>
+    <div className="rounded-[28px] border border-[#D3D7E0] bg-white px-[26px] pt-6 pb-3.5">
+      <h3 className="m-0 mb-3 text-[15px] font-medium text-[#0B6F80]">{title}</h3>
       <ul className="m-0 list-none p-0">
         {items.map((it) => (
           <li key={it} className="flex gap-2.5 border-t border-canvas py-3 text-base leading-6 text-midnight">

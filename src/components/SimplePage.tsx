@@ -22,7 +22,7 @@ export function SimplePage({
         <section className={`${wrap} flex flex-col gap-7 pt-[168px] pb-40`}>
           <div className="el-rise"><Eyebrow>{eyebrow}</Eyebrow></div>
           <MaskedTitle
-            className="text-[clamp(64px,9vw,148px)] leading-[0.86] tracking-[-0.035em]"
+            className="text-[clamp(50px,7.3vw,138px)] leading-[0.95] font-bold tracking-[-0.045em]"
             lines={[{ text: line1 }, { text: line2, muted: true }]}
           />
           <div className="el-rise flex max-w-[620px] flex-col gap-4 text-lg leading-[29px] text-mute [animation-delay:280ms]">

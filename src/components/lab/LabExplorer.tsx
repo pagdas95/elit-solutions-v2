@@ -55,9 +55,10 @@ const TX: T<Record<string, string>> = {
 /** Filter chips + project tiles + the case file of the selected project. */
 export function LabExplorer({ lang }: { lang: Lang }) {
   const tx = TX[lang];
-  const PROJECTS = getProjects(lang);
+  // Client work has its own pages (WorkGrid); here: our products and concepts.
+  const PROJECTS = getProjects(lang).filter((p) => !p.url);
   const [filter, setFilter] = useState<Kind | "all">("all");
-  const [sel, setSel] = useState("dairy");
+  const [sel, setSel] = useState("book");
   const caseRef = useRef<HTMLElement>(null);
 
   const toCase = () =>
@@ -121,7 +122,7 @@ export function LabExplorer({ lang }: { lang: Lang }) {
                   setSel(p.id);
                   toCase();
                 }}
-                className={`el-tile flex min-w-0 cursor-pointer flex-col rounded-[32px] border-2 bg-card p-2.5 text-left text-midnight ${
+                className={`el-tile flex min-w-0 cursor-pointer flex-col rounded-[28px] border-2 bg-white p-2.5 text-left text-midnight ${
                   on ? "border-midnight" : "border-transparent"
                 }`}
               >
@@ -136,7 +137,7 @@ export function LabExplorer({ lang }: { lang: Lang }) {
                     </span>
                     <StatusTag status={p.status} lang={lang} />
                   </div>
-                  <h3 className="m-0 text-2xl leading-[1.1] font-medium tracking-[-0.02em] uppercase">{p.title}</h3>
+                  <h3 className="m-0 font-[family-name:var(--font-display)] text-[28px] leading-[1.05] font-semibold tracking-[-0.03em]">{p.title}</h3>
                   <p className="m-0 text-[15px] leading-[23px] text-ink2">{p.line}</p>
                   <span className="mt-1 inline-flex items-center gap-2 text-sm font-semibold">
                     {on ? tx.isOpen : tx.open} <Arrow />
@@ -161,7 +162,7 @@ export function LabExplorer({ lang }: { lang: Lang }) {
                 <span className="h-0.5 w-7" style={{ background: c.color }} />
                 {tx.caseFile} · {String(idx + 1).padStart(2, "0")} · {c.layer}
               </p>
-              <h2 id="case-h" className="display m-0 text-[clamp(56px,7vw,112px)] leading-[0.88]">{c.title}</h2>
+              <h2 id="case-h" className="display m-0 text-[clamp(44px,5.6vw,96px)] leading-[0.95]">{c.title}</h2>
             </div>
             <p className="mono m-0 rounded-full border px-3 py-[7px] text-[11px] tracking-[0.1em]" style={{ borderColor: c.color }}>
               [ {statusLabel(c.status, lang)} ]

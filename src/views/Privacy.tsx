@@ -332,7 +332,7 @@ const EL: LegalSection[] = [
 
 const PAGE: T<{ eyebrow: string; l1: string; l2: string; intro: string; updated: string; sections: LegalSection[] }> = {
   en: {
-    eyebrow: "LEGAL · PRIVACY",
+    eyebrow: "Legal · Privacy",
     l1: "Privacy.",
     l2: "In plain English.",
     intro: "We collect as little as possible, use it only to reply to you and do the work you ask for, and never sell it. The details are below.",
@@ -340,7 +340,7 @@ const PAGE: T<{ eyebrow: string; l1: string; l2: string; intro: string; updated:
     sections: EN,
   },
   el: {
-    eyebrow: "ΝΟΜΙΚΑ · ΑΠΟΡΡΗΤΟ",
+    eyebrow: "Νομικά · Απόρρητο",
     l1: "Απόρρητο.",
     l2: "Με απλά λόγια.",
     intro: "Συλλέγουμε όσο το δυνατόν λιγότερα, τα χρησιμοποιούμε μόνο για να σας απαντήσουμε και να κάνουμε τη δουλειά που μας ζητάτε, και δεν τα πουλάμε ποτέ. Οι λεπτομέρειες ακολουθούν.",

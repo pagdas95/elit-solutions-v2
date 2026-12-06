@@ -27,8 +27,8 @@ const TX = {
     another: "Send another enquiry",
     form: "Project enquiry",
     empty: "Leave this empty:",
-    head: "PROJECT ENQUIRY",
-    takes: "TAKES ABOUT 2 MINUTES",
+    head: "Project enquiry",
+    takes: "Takes about 2 minutes",
     name: "Name",
     namePh: "Your name",
     nameErr: "Please add your name.",
@@ -60,8 +60,8 @@ const TX = {
     another: "Στείλτε νέο αίτημα",
     form: "Αίτημα για έργο",
     empty: "Αφήστε το κενό:",
-    head: "ΑΙΤΗΜΑ ΓΙΑ ΕΡΓΟ",
-    takes: "ΠΕΡΙΠΟΥ 2 ΛΕΠΤΑ",
+    head: "Αίτημα για έργο",
+    takes: "Περίπου 2 λεπτά",
     name: "Όνομα",
     namePh: "Το όνομά σας",
     nameErr: "Παρακαλούμε γράψτε το όνομά σας.",
@@ -89,7 +89,7 @@ type Form = { name: string; email: string; company: string; msg: string };
 const EMPTY: Form = { name: "", email: "", company: "", msg: "" };
 
 const input =
-  "box-border min-h-[52px] w-full rounded-lg border bg-midnight px-4 text-[15px] text-ice transition-colors duration-200 placeholder:text-mute3";
+  "box-border min-h-[52px] w-full rounded-[14px] border bg-[rgba(4,6,12,0.6)] px-4 text-[15px] text-ice transition-colors duration-200 placeholder:text-mute3 focus:border-transparent focus:outline-2 focus:outline-accent";
 
 function Chip({ on, dot, label, onClick }: { on: boolean; dot: string; label: string; onClick: () => void }) {
   return (
@@ -186,7 +186,7 @@ export function EnquiryForm({ lang }: { lang: Lang }) {
             <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-        <h2 className="display m-0 text-[clamp(48px,5vw,72px)] leading-[0.9]">
+        <h2 className="m-0 font-[family-name:var(--font-display)] text-[clamp(40px,4vw,60px)] leading-[0.95] font-semibold tracking-[-0.04em]">
           {[tx.thanks, form.name.trim().split(" ")[0] || tx.there].filter(Boolean).join(", ")}.
           <br />
           <span className="text-mute2">{tx.touch}</span>
@@ -196,7 +196,7 @@ export function EnquiryForm({ lang }: { lang: Lang }) {
         </p>
         <div className="flex flex-wrap gap-2">
           {summary.map((t) => (
-            <span key={t} className="mono rounded-full border border-line2 px-3 py-1.5 text-[11px] tracking-[0.06em] text-fg2">
+            <span key={t} className="rounded-full border border-line2 px-3 py-1.5 text-[13px] text-fg2">
               <span className="uppercase">{t}</span>
             </span>
           ))}
@@ -219,7 +219,7 @@ export function EnquiryForm({ lang }: { lang: Lang }) {
           {tx.empty} <input ref={bot} name="bot-field" tabIndex={-1} autoComplete="off" />
         </label>
       </p>
-      <div className="mono flex justify-between gap-3 text-[11px] tracking-[0.1em] text-mute">
+      <div className="flex justify-between gap-3 text-[13px] font-medium text-[#AEB7C7]">
         <span>{tx.head}</span>
         <span>{tx.takes}</span>
       </div>

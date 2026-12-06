@@ -5,7 +5,7 @@ import { Arrow } from "@/components/icons";
 /** One 404 for both languages: English first, with a Greek line and link. */
 export function NotFoundView() {
   return (
-    <SimplePage lang="en" eyebrow="404 · PAGE NOT FOUND · ΔΕΝ ΒΡΕΘΗΚΕ" line1="Missing layer." line2="This page isn't here.">
+    <SimplePage lang="en" eyebrow="404 · Page not found · Δεν βρέθηκε" line1="Missing layer." line2="This page isn't here.">
       <p className="m-0">The link may be old, or the page has moved.</p>
       <p className="m-0" lang="el">
         Η σελίδα δεν βρέθηκε. Ο σύνδεσμος μπορεί να είναι παλιός ή η σελίδα να έχει μετακινηθεί.

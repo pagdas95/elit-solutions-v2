@@ -2,13 +2,13 @@ import { site } from "@/lib/site";
 import type { Lang, T } from "@/lib/i18n";
 
 const TX: T<{ email: string; call: string; phone: string; cyprus: string; days: string; location: string }> = {
-  en: { email: "EMAIL", call: "Call", phone: "PHONE", cyprus: "Cyprus", days: "MON–FRI", location: "LOCATION" },
-  el: { email: "EMAIL", call: "Καλέστε στο", phone: "ΤΗΛΕΦΩΝΟ", cyprus: "Κύπρος", days: "ΔΕΥ–ΠΑΡ", location: "ΤΟΠΟΘΕΣΙΑ" },
+  en: { email: "Email", call: "Call", phone: "Phone", cyprus: "Cyprus", days: "Mon–Fri", location: "Studio" },
+  el: { email: "Email", call: "Καλέστε στο", phone: "Τηλέφωνο", cyprus: "Κύπρος", days: "Δευ–Παρ", location: "Γραφείο" },
 };
 
 const row =
-  "el-row flex min-h-[60px] items-center justify-between gap-4 border-b border-line px-1 text-base text-ice";
-const tag = "mono text-[11px] tracking-[0.1em] text-mute2";
+  "el-row flex min-h-[64px] items-center justify-between gap-4 border-b border-[rgba(148,163,184,0.16)] px-1 font-[family-name:var(--font-display)] text-[clamp(18px,1.6vw,22px)] font-semibold tracking-[-0.02em] text-ice no-underline";
+const tag = "flex-none text-[13px] font-medium text-[#AEB7C7]";
 
 /** Email, WhatsApp, phone and location rows. One source: src/lib/site.ts. */
 export function ContactChannels({
@@ -31,7 +31,7 @@ export function ContactChannels({
       </a>
       <a href={c.whatsappHref} target="_blank" rel="noopener noreferrer" className={row}>
         <span>{c.phone}</span>
-        <span className={tag}>WHATSAPP</span>
+        <span className={tag}>WhatsApp</span>
       </a>
       {full && (
         <a href={c.phoneHref} className={row}>

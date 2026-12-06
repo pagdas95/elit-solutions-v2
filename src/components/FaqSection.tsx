@@ -25,19 +25,17 @@ export function FaqSection({
       className={`${wrap} flex flex-wrap gap-x-16 gap-y-10 pb-[clamp(64px,7vw,96px)]`}
     >
       <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5">
-        <Eyebrow bar="bg-ink3" className="text-ink3">
-          {lang === "el" ? "ΣΥΧΝΕΣ ΕΡΩΤΗΣΕΙΣ" : "FAQ"}
-        </Eyebrow>
+        <Eyebrow className="text-[#0B6F80]">{lang === "el" ? "Συχνές ερωτήσεις" : "Questions"}</Eyebrow>
         <h2
           id="faq-h"
-          className="display m-0 text-[clamp(56px,6.4vw,96px)] leading-[0.9] text-midnight"
+          className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.6vw,96px)] leading-[0.95] font-semibold tracking-[-0.042em] text-midnight"
         >
           {line1}
           <br />
           <span className="text-ink3">{line2}</span>
         </h2>
       </div>
-      <div className="min-w-0 flex-[999_1_560px] rounded-[32px] bg-card px-[clamp(20px,3vw,36px)] py-2">
+      <div className="min-w-0 flex-[999_1_560px] rounded-[28px] border border-[#D3D7E0] bg-white px-[clamp(20px,3vw,36px)] py-2">
         {items.map(([q, a], i) => {
           const on = open === i;
           const pid = `${uid}-faq-${i}`;

@@ -120,4 +120,4 @@ export const PROJECTS: ProjectPage[] = [
 ];
 
 export const projectBySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
-export const projectPath = (slug: string) => `/lab/${slug}`;
+export const projectPath = (slug: string) => `/work/${slug}`;
