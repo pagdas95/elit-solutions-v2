@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { langFromPath, lhref, switchPath, type T } from "@/lib/i18n";
 
@@ -23,6 +23,7 @@ const TX: T<{
   motionOff: string;
   motionLabel: string;
   language: string;
+  back: string;
 }> = {
   en: {
     main: [
@@ -50,6 +51,7 @@ const TX: T<{
     motionOff: "Motion off",
     motionLabel: "Turn page motion on or off",
     language: "Language",
+    back: "Back",
   },
   el: {
     main: [
@@ -77,6 +79,7 @@ const TX: T<{
     motionOff: "Κίνηση ανενεργή",
     motionLabel: "Ενεργοποίηση ή απενεργοποίηση κίνησης",
     language: "Γλώσσα",
+    back: "Πίσω",
   },
 };
 
@@ -96,6 +99,7 @@ export function LogoMark({ size = 22 }: { size?: number }) {
  */
 export function SiteHeader() {
   const pathname = usePathname();
+  const router = useRouter();
   const [light, setLight] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [motion, setMotion] = useState(true);
@@ -187,6 +191,7 @@ export function SiteHeader() {
   const L = (p: string) => lhref(lang, p);
   const home = L("/");
   const isHome = pathname === home;
+  const isProject = /\/lab\/[^/]+$/.test(pathname);
   const ctaHref = isHome ? "#contact" : L("/contact");
   const other = lang === "en" ? "el" : "en";
   const link = (href: string) => (isHome && href.startsWith("/#") ? href.slice(1) : L(href));
@@ -223,6 +228,23 @@ export function SiteHeader() {
           ElIT Solutions
         </Link>
 
+        {isProject ? (
+          <button
+            type="button"
+            onClick={() => {
+              const fromSite = document.referrer.startsWith(location.origin);
+              if (fromSite && history.length > 1) router.back();
+              else router.push(L("/lab"));
+            }}
+            aria-label={tx.back}
+            className="pl inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F2F5FA] px-3 text-[15px] font-semibold text-[#04060C] md:absolute md:left-1/2 md:-translate-x-1/2 md:px-5"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M19 12H5M11 18l-6-6 6-6" />
+            </svg>
+            <span className="max-md:sr-only">{tx.back}</span>
+          </button>
+        ) : (
         <nav aria-label={tx.mainLabel} className="nav29 flex gap-1 rounded-full p-[5px]" style={pill}>
           {tx.main.map((n) => (
             <Link
@@ -236,6 +258,7 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+        )}
 
         <div className="flex items-center gap-2.5">
           <button

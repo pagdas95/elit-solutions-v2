@@ -259,6 +259,8 @@ const EL: Record<string, string> = {
   "It books the slot and sends a reminder the day before": "Κλείνει την ώρα και στέλνει υπενθύμιση την προηγούμενη μέρα",
   "Try the live demo ↑": "Δοκιμάστε τη ζωντανή επίδειξη ↑",
   "Quick contact": "Γρήγορη επικοινωνία",
+  "Property developer, Larnaca: open the project": "Κατασκευαστική, Λάρνακα: άνοιγμα του έργου",
+  "Family dairy, Limassol: open the project": "Οικογενειακό τυροκομείο, Λεμεσός: άνοιγμα του έργου",
   "Thanks. We reply within one working day.": "Ευχαριστούμε. Απαντάμε μέσα σε μία εργάσιμη μέρα.",
   "That didn’t send. Please try again, or message us on WhatsApp.": "Δεν στάλθηκε. Δοκιμάστε ξανά ή στείλτε μας μήνυμα στο WhatsApp.",
   "Please add your name and an email or phone number.": "Παρακαλούμε γράψτε το όνομά σας και ένα email ή τηλέφωνο.",

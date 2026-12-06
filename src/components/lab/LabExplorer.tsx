@@ -6,6 +6,7 @@ import { Arrow } from "../icons";
 import { scrollToEl } from "../SmoothScroll";
 import { StatusTag, statusLabel, wrap } from "../ui";
 import { FILTERS, getProjects, type Kind } from "./projects";
+import { PROJECTS as PAGES, projectPath } from "../project/data";
 import { lhref, type Lang, type T } from "@/lib/i18n";
 
 const TX: T<Record<string, string>> = {
@@ -27,6 +28,7 @@ const TX: T<Record<string, string>> = {
     next: "Next project →",
     similar: "Start something similar",
     live: "See the live site",
+    page: "Open the full project",
   },
   el: {
     projects: "Έργα",
@@ -46,6 +48,7 @@ const TX: T<Record<string, string>> = {
     next: "Επόμενο έργο →",
     similar: "Ξεκινήστε κάτι παρόμοιο",
     live: "Δείτε τη ζωντανή σελίδα",
+    page: "Ανοίξτε όλο το έργο",
   },
 };
 
@@ -181,6 +184,14 @@ export function LabExplorer({ lang }: { lang: Lang }) {
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
             <div className="flex flex-col gap-2">
               <p className="mono m-0 text-xs tracking-[0.08em] text-mute">{tx.stack} · {c.stack}</p>
+              {PAGES.some((pg) => pg.labId === c.id) && (
+                <Link
+                  href={lhref(lang, projectPath(PAGES.find((pg) => pg.labId === c.id)!.slug))}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-ice underline-offset-4 hover:underline"
+                >
+                  {tx.page} <span aria-hidden="true">→</span>
+                </Link>
+              )}
               {c.url && (
                 <a href={c.url} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline">
                   {tx.live}: {new URL(c.url).hostname} <span aria-hidden="true">↗</span>

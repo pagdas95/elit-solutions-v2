@@ -120,6 +120,16 @@
 #hero h1 {
   font-size: clamp(50px, 7.3vw, 138px) !important;
 }
+#hero .hero-meta span {
+  color: #e3e8ef !important;
+  font-size: 16px !important;
+  text-shadow:
+    0 0 18px rgba(4, 6, 12, 0.95),
+    0 1px 3px rgba(4, 6, 12, 0.9);
+}
+#hero .hero-meta span:first-child {
+  color: #6ee7b7 !important;
+}
 #hero a[href*="wa.me"] {
   min-height: 44px;
   display: inline-flex;
@@ -542,6 +552,9 @@
   .mw {
     color: #f2f5fa;
   }
+  .mw[data-hl] {
+    color: #38e8ff;
+  }
 }
 
 /* ---------- estimator ---------- */
@@ -705,6 +718,9 @@
   }
   .mw {
     color: #f2f5fa;
+  }
+  .mw[data-hl] {
+    color: #38e8ff;
   }
 }
 

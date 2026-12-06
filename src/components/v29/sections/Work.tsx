@@ -1,10 +1,11 @@
+import Link from "next/link";
+import { lhref } from "@/lib/i18n";
 import type { SectionProps } from "../types";
 import { LineWords } from "../Words";
 
 // Generated from the approved v29 prototype, then edited by hand.
 export function Work({ v, tx, flags }: SectionProps) {
   void v;
-  void flags;
   return (
     <section className="fw" id="work" aria-labelledby="work-h" data-nav="light" style={{ position: "relative", zIndex: "3", background: "#EEF0F6", color: "#0B0E15", borderRadius: "clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0", padding: "clamp(110px, 11vw, 170px) clamp(18px, 3vw, 40px) clamp(90px, 9vw, 140px)" }}>
       {" "}
@@ -42,14 +43,14 @@ export function Work({ v, tx, flags }: SectionProps) {
             </p>
             {" "}
             <h3 className="fwh" style={{ marginTop: "4px", fontFamily: "var(--font-display)", fontSize: "clamp(30px, 2.9vw, 48px)", lineHeight: "1.05", letterSpacing: "-0.035em", fontWeight: "500", color: "#0B0E15" }}>
-              <button className="fwbtn" type="button" data-gopen="0" aria-label={tx("Property developer, Larnaca: open the case study")}>
+              <Link className="fwbtn" href={lhref(flags.lang, "/lab/property-developer")} aria-label={tx("Property developer, Larnaca: open the project")}>
                 <span className="fwarr" aria-hidden="true">
                   {"→"}
                 </span>
                 <span>
                   {tx("Property developer, Larnaca")}
                 </span>
-              </button>
+              </Link>
             </h3>
             {" "}
           </article>
@@ -72,14 +73,14 @@ export function Work({ v, tx, flags }: SectionProps) {
             </p>
             {" "}
             <h3 className="fwh" style={{ marginTop: "4px", fontFamily: "var(--font-display)", fontSize: "clamp(30px, 2.9vw, 48px)", lineHeight: "1.05", letterSpacing: "-0.035em", fontWeight: "500", color: "#0B0E15" }}>
-              <button className="fwbtn" type="button" data-gopen="1" aria-label={tx("Family dairy, Limassol: open the case study")}>
+              <Link className="fwbtn" href={lhref(flags.lang, "/lab/family-dairy")} aria-label={tx("Family dairy, Limassol: open the project")}>
                 <span className="fwarr" aria-hidden="true">
                   {"→"}
                 </span>
                 <span>
                   {tx("Family dairy, Limassol")}
                 </span>
-              </button>
+              </Link>
             </h3>
             {" "}
           </article>
