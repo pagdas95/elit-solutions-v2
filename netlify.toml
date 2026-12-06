@@ -14,6 +14,9 @@
 # At launch, set ALLOW_INDEXING = "true" for production only:
 # [context.production.environment]
 #   ALLOW_INDEXING = "true"
+#
+# Prices, the estimator and care plans are built but hidden until the owner
+# confirms the numbers. To show them, set NEXT_PUBLIC_SHOW_PRICING = "true".
 
 [[headers]]
   for = "/*"

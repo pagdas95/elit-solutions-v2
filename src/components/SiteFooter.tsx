@@ -1,6 +1,43 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { GhostButton, PrimaryButton, wrap } from "./ui";
+import { lhref, type Lang, type T } from "@/lib/i18n";
+import { site } from "@/lib/site";
+
+const TX: T<{
+  start: string;
+  call: string;
+  nav: [string, string][];
+  privacy: string;
+  terms: string;
+  top: string;
+  footer: string;
+  country: string;
+  layers: string;
+}> = {
+  en: {
+    start: "Start a project",
+    call: "Book a 20-minute call",
+    nav: [["/", "Home"], ["/services", "Services"], ["/lab", "Work"], ["/contact", "Contact"]],
+    privacy: "Privacy",
+    terms: "Terms",
+    top: "Back to top ↑",
+    footer: "Footer",
+    country: "Cyprus",
+    layers: "L1 INTERFACE · L2 SYSTEMS · L3 INTELLIGENCE",
+  },
+  el: {
+    start: "Ξεκινήστε ένα έργο",
+    call: "Κλείστε κλήση 20 λεπτών",
+    nav: [["/", "Αρχική"], ["/services", "Υπηρεσίες"], ["/lab", "Έργα"], ["/contact", "Επικοινωνία"]],
+    privacy: "Απόρρητο",
+    terms: "Όροι χρήσης",
+    top: "Επιστροφή στην κορυφή ↑",
+    footer: "Υποσέλιδο",
+    country: "Κύπρος",
+    layers: "L1 ΔΙΕΠΑΦΗ · L2 ΣΥΣΤΗΜΑΤΑ · L3 ΕΥΦΥΪΑ",
+  },
+};
 
 /**
  * Midnight sheet that slides over the last light section,
@@ -26,7 +63,8 @@ export function DarkSheet({
   );
 }
 
-export function CtaBlock({ line1, line2 }: { line1: string; line2: string }) {
+export function CtaBlock({ lang, line1, line2 }: { lang: Lang; line1: string; line2: string }) {
+  const tx = TX[lang];
   return (
     <section
       aria-labelledby="cta-h"
@@ -41,38 +79,48 @@ export function CtaBlock({ line1, line2 }: { line1: string; line2: string }) {
         <span className="text-mute2">{line2}</span>
       </h2>
       <div className="flex flex-wrap gap-3">
-        <PrimaryButton href="/contact">Start a project</PrimaryButton>
-        <GhostButton href="/contact#enquiry">Book a 30-minute call</GhostButton>
+        <PrimaryButton href={lhref(lang, "/contact")}>{tx.start}</PrimaryButton>
+        <GhostButton href={lhref(lang, "/contact#enquiry")}>{tx.call}</GhostButton>
       </div>
     </section>
   );
 }
 
-export function Footer({ padTop = false }: { padTop?: boolean }) {
+export function Footer({ lang }: { lang: Lang; padTop?: boolean }) {
+  const tx = TX[lang];
+  const c = site.contact;
   return (
-    <footer className={`${wrap} flex flex-col gap-10 pb-10 ${padTop ? "pt-[72px]" : ""}`}>
-      <div className="flex flex-wrap justify-between gap-8 border-t border-line pt-10 text-[15px]">
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3">
-          <Link href="/" className="text-fg2 hover:text-ice">Home</Link>
-          <Link href="/services" className="text-fg2 hover:text-ice">Services</Link>
-          <Link href="/lab" className="text-fg2 hover:text-ice">Lab</Link>
-          <Link href="/contact" className="text-fg2 hover:text-ice">Contact</Link>
+    <footer
+      data-nav="dark"
+      className="relative z-[3] overflow-hidden border-t border-[rgba(148,163,184,0.16)] bg-midnight px-[clamp(18px,3vw,40px)] pt-[clamp(40px,5vw,70px)] pb-[30px]"
+    >
+      <div className="flex flex-wrap justify-between gap-8 text-[15px]">
+        <nav aria-label={tx.footer} className="flex flex-wrap gap-x-8 gap-y-3">
+          {tx.nav.map(([href, label]) => (
+            <Link key={href} href={lhref(lang, href)} className="tl text-fg2 no-underline hover:text-ice">
+              {label}
+            </Link>
+          ))}
         </nav>
         <div className="flex flex-wrap gap-x-8 gap-y-3">
-          <Link href="/privacy" className="text-mute hover:text-ice">Privacy</Link>
-          <Link href="/terms" className="text-mute hover:text-ice">Terms</Link>
-          <a href="#top" className="text-mute hover:text-ice">Back to top ↑</a>
+          <Link href={lhref(lang, "/privacy")} className="tl text-mute no-underline hover:text-ice">{tx.privacy}</Link>
+          <Link href={lhref(lang, "/terms")} className="tl text-mute no-underline hover:text-ice">{tx.terms}</Link>
+          <a href="#top" className="tl text-mute no-underline hover:text-ice">{tx.top}</a>
         </div>
       </div>
       <p
         aria-hidden="true"
-        className="display m-0 text-[clamp(64px,10.5vw,150px)] leading-[0.82] text-ice"
+        className="foot29-mark display mt-[clamp(28px,4vw,48px)] mb-0 leading-[0.8] tracking-[-0.05em] whitespace-nowrap text-transparent [-webkit-text-stroke:1px_rgba(148,163,184,0.35)]"
       >
-        ELIT Solutions
+        ElIT Solutions
       </p>
-      <div className="mono flex flex-wrap justify-between gap-3 text-[11.5px] tracking-[0.08em] text-mute">
-        <span>© 2026 ELIT SOLUTIONS · CYPRUS</span>
-        <span>L1 INTERFACE · L2 SYSTEMS · L3 INTELLIGENCE</span>
+      <div className="mt-[30px] flex flex-wrap justify-between gap-3.5 text-[15px] font-medium text-[#AEB7C7]">
+        <span>
+          {c.phone}, {c.email}, {c.city || (lang === "el" ? "[Πόλη]" : "[City]")}, {tx.country}
+        </span>
+        <span>
+          © 2026 {site.legal.name || (lang === "el" ? "[Νομική επωνυμία]" : "[Legal name]")}, {lang === "el" ? "[Αρ. εγγραφής ΗΕ]" : "[HE number]"}
+        </span>
       </div>
     </footer>
   );

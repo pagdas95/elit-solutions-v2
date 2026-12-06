@@ -1,13 +1,16 @@
 import type { ReactNode } from "react";
 import { DarkSheet, Footer } from "./SiteFooter";
 import { Eyebrow, MaskedTitle, wrap } from "./ui";
+import type { Lang } from "@/lib/i18n";
 
 export function SimplePage({
+  lang,
   eyebrow,
   line1,
   line2,
   children,
 }: {
+  lang: Lang;
   eyebrow: string;
   line1: string;
   line2: string;
@@ -28,7 +31,7 @@ export function SimplePage({
         </section>
       </div>
       <DarkSheet overlap={false}>
-        <Footer />
+        <Footer lang={lang} />
       </DarkSheet>
     </>
   );

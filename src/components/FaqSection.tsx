@@ -4,12 +4,15 @@ import { useId, useState } from "react";
 import { Collapse } from "./Collapse";
 import { Eyebrow, wrap } from "./ui";
 import type { Faq } from "@/lib/site";
+import type { Lang } from "@/lib/i18n";
 
 export function FaqSection({
+  lang,
   line1,
   line2,
   items,
 }: {
+  lang: Lang;
   line1: string;
   line2: string;
   items: Faq[];
@@ -23,7 +26,7 @@ export function FaqSection({
     >
       <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5">
         <Eyebrow bar="bg-ink3" className="text-ink3">
-          FAQ
+          {lang === "el" ? "ΣΥΧΝΕΣ ΕΡΩΤΗΣΕΙΣ" : "FAQ"}
         </Eyebrow>
         <h2
           id="faq-h"
