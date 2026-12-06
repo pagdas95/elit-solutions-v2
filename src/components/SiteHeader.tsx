@@ -3,13 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Logo } from "./Logo";
-import { Chevron } from "./icons";
 import { langFromPath, lhref, switchPath, type T } from "@/lib/i18n";
 
+const SHOW_PRICING = process.env.NEXT_PUBLIC_SHOW_PRICING === "true";
+
 const TX: T<{
-  services: string;
-  serviceMenu: { label: string; key: string; hash: string }[];
   main: { label: string; href: string }[];
   mobile: { label: string; href: string }[];
   cta: string;
@@ -21,56 +19,52 @@ const TX: T<{
   mainLabel: string;
   switchTo: string;
   switchLabel: string;
+  motionOn: string;
+  motionOff: string;
+  motionLabel: string;
+  language: string;
 }> = {
   en: {
-    services: "Services",
-    serviceMenu: [
-      { label: "Websites", key: "L1", hash: "l1" },
-      { label: "Booking and custom software", key: "L2", hash: "l2" },
-      { label: "Automation and AI", key: "L3", hash: "l3" },
-      { label: "Cloud and integrations", key: "F", hash: "f" },
-    ],
     main: [
-      { label: "Approach", href: "/#approach" },
-      { label: "Lab", href: "/lab" },
-      { label: "Contact", href: "/contact" },
+      { label: "Services", href: "/services" },
+      { label: "Work", href: "/lab" },
+      { label: "How it works", href: "/#demo" },
+      ...(SHOW_PRICING ? [{ label: "Pricing", href: "/#price" }] : [{ label: "Contact", href: "/contact" }]),
     ],
     mobile: [
       { label: "Home", href: "/" },
       { label: "Services", href: "/services" },
-      { label: "Lab", href: "/lab" },
+      { label: "Work", href: "/lab" },
       { label: "Contact", href: "/contact" },
     ],
-    cta: "Start a project",
+    cta: "Book a call",
     menu: "Menu",
     openMenu: "Open menu",
     close: "Close",
     closeMenu: "Close menu",
-    home: "ElIT Solutions home",
+    home: "ElIT Solutions, home",
     mainLabel: "Main",
-    switchTo: "EL",
+    switchTo: "ΕΛ",
     switchLabel: "Ελληνικά",
+    motionOn: "Motion on",
+    motionOff: "Motion off",
+    motionLabel: "Turn page motion on or off",
+    language: "Language",
   },
   el: {
-    services: "Υπηρεσίες",
-    serviceMenu: [
-      { label: "Ιστοσελίδες", key: "L1", hash: "l1" },
-      { label: "Κρατήσεις και λογισμικό", key: "L2", hash: "l2" },
-      { label: "Αυτοματισμοί και AI", key: "L3", hash: "l3" },
-      { label: "Cloud και διασυνδέσεις", key: "F", hash: "f" },
-    ],
     main: [
-      { label: "Προσέγγιση", href: "/#approach" },
-      { label: "Lab", href: "/lab" },
-      { label: "Επικοινωνία", href: "/contact" },
+      { label: "Υπηρεσίες", href: "/services" },
+      { label: "Έργα", href: "/lab" },
+      { label: "Πώς λειτουργεί", href: "/#demo" },
+      ...(SHOW_PRICING ? [{ label: "Τιμές", href: "/#price" }] : [{ label: "Επικοινωνία", href: "/contact" }]),
     ],
     mobile: [
       { label: "Αρχική", href: "/" },
       { label: "Υπηρεσίες", href: "/services" },
-      { label: "Lab", href: "/lab" },
+      { label: "Έργα", href: "/lab" },
       { label: "Επικοινωνία", href: "/contact" },
     ],
-    cta: "Ξεκινήστε ένα έργο",
+    cta: "Κλείστε κλήση",
     menu: "Μενού",
     openMenu: "Άνοιγμα μενού",
     close: "Κλείσιμο",
@@ -79,27 +73,64 @@ const TX: T<{
     mainLabel: "Κύρια πλοήγηση",
     switchTo: "EN",
     switchLabel: "English",
+    motionOn: "Κίνηση ενεργή",
+    motionOff: "Κίνηση ανενεργή",
+    motionLabel: "Ενεργοποίηση ή απενεργοποίηση κίνησης",
+    language: "Γλώσσα",
   },
 };
 
+export function LogoMark({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={Math.round(size * 1.32)} viewBox="-2 -2 104 136" aria-hidden="true" style={{ flex: "none" }}>
+      <polygon fill="#38E8FF" points="0,38 63.5,0 100,21 72.5,37 63,31.5 0,68" />
+      <polygon fill="#3B82F6" points="0.5,83 65,45.5 93.5,61.75 13,109 0.5,101.75" />
+      <polygon fill="#8B5CF6" points="15,110.5 41.75,95 49.25,99.5 71.75,86.25 100,103 50.5,131.75" />
+    </svg>
+  );
+}
+
 /**
- * Nav: logo, centred pill with a Services dropdown, CTA.
- * Adapts to the section underneath it: every section is tagged
- * data-nav="dark" | "light" and we sample the point just under the bar.
+ * v29 header: logo, centred pill nav, motion switch, language, "Book a call".
+ * Frosted once you scroll. Turns light over sections tagged data-nav="light".
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const [light, setLight] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [motion, setMotion] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
+
+  // Motion switch: remembered for the session, applied as html[data-motion]
+  useEffect(() => {
+    let off = false;
+    try {
+      off = sessionStorage.getItem("elit-motion") === "off";
+    } catch {}
+    if (!off) return;
+    document.documentElement.setAttribute("data-motion", "off");
+    const id = requestAnimationFrame(() => setMotion(false));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  const toggleMotion = () => {
+    const next = !motion;
+    setMotion(next);
+    if (next) document.documentElement.removeAttribute("data-motion");
+    else document.documentElement.setAttribute("data-motion", "off");
+    try {
+      sessionStorage.setItem("elit-motion", next ? "on" : "off");
+    } catch {}
+    window.dispatchEvent(new Event("elit:motion"));
+  };
 
   useEffect(() => {
     let raf = 0;
     const measure = () => {
       raf = 0;
       let isLight = false;
-      const stack = document.elementsFromPoint(Math.round(window.innerWidth / 2), 40);
+      const stack = document.elementsFromPoint(60, 50);
       for (const el of stack) {
         if (el.closest("header")) continue;
         const sec = el.closest("[data-nav]");
@@ -109,6 +140,7 @@ export function SiteHeader() {
         }
       }
       setLight(isLight);
+      setScrolled(window.scrollY > 40);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(measure);
@@ -128,6 +160,7 @@ export function SiteHeader() {
     if (!menuOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    window.dispatchEvent(new Event("elit:lock"));
     closeBtn.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
@@ -136,6 +169,7 @@ export function SiteHeader() {
     const btn = menuBtn.current;
     return () => {
       document.body.style.overflow = prev;
+      window.dispatchEvent(new Event("elit:unlock"));
       window.removeEventListener("keydown", onKey);
       btn?.focus();
     };
@@ -155,115 +189,97 @@ export function SiteHeader() {
   const isHome = pathname === home;
   const ctaHref = isHome ? "#contact" : L("/contact");
   const other = lang === "en" ? "el" : "en";
-
-  const t = light
-    ? {
-        pill: "bg-card",
-        link: "text-ink2",
-        cta: "bg-midnight text-ice",
-        ctaHover: "var(--color-accent)",
-        active: "bg-chip text-midnight",
-        menuBtn: "bg-card text-midnight",
-      }
-    : {
-        pill: "bg-high",
-        link: "text-fg2",
-        cta: "bg-accent text-midnight",
-        ctaHover: "var(--color-ice)",
-        active: "bg-line2 text-ice",
-        menuBtn: "bg-high text-ice",
-      };
-
+  const link = (href: string) => (isHome && href.startsWith("/#") ? href.slice(1) : L(href));
   const isActive = (href: string) => {
     if (href.startsWith("/#")) return false;
     const h = L(href);
     return pathname === h || pathname.startsWith(h + "/");
   };
 
-  const langSwitch = (extra: string) => (
-    <Link
-      href={switchPath(pathname, other)}
-      hrefLang={other}
-      lang={other}
-      aria-label={tx.switchLabel}
-      title={tx.switchLabel}
-      className={`mono inline-flex min-h-[46px] min-w-[46px] items-center justify-center rounded-lg px-3 text-[13px] tracking-[0.08em] transition-colors duration-300 ${extra}`}
-    >
-      {tx.switchTo}
-    </Link>
-  );
+  const ink = light ? "#0B0E15" : "#F2F5FA";
+  const pillBg = light ? "rgba(255,255,255,0.75)" : "rgba(10,14,24,0.55)";
+  const pillBorder = light ? "#D3D7E0" : "rgba(148,163,184,0.16)";
+  const pill = {
+    background: pillBg,
+    border: `1px solid ${pillBorder}`,
+    backdropFilter: "blur(14px)",
+    WebkitBackdropFilter: "blur(14px)",
+  } as const;
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-30">
-        <div className="flex items-center justify-between gap-4 px-[clamp(16px,3vw,40px)] py-4">
-          <Link
-            href={home}
-            aria-label={tx.home}
-            className={`pointer-events-auto flex min-h-11 items-center rounded-lg py-1.5 pr-3.5 pl-2.5 backdrop-blur-[14px] transition-colors duration-300 ${t.pill}`}
-          >
-            <Logo tone={light ? "onLight" : "onDark"} />
-          </Link>
+      <header
+        className="hdr29 fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-4 px-[clamp(18px,3vw,40px)] py-5"
+        data-scrolled={scrolled ? "" : undefined}
+        data-light={light ? "" : undefined}
+      >
+        <Link
+          href={home}
+          aria-label={tx.home}
+          className="flex min-h-11 items-center gap-2.5 text-[17px] font-semibold tracking-[-0.014em] whitespace-nowrap no-underline"
+          style={{ color: ink }}
+        >
+          <LogoMark />
+          ElIT Solutions
+        </Link>
 
-          <nav
-            aria-label={tx.mainLabel}
-            className={`pointer-events-auto hidden items-center gap-0.5 rounded-full p-[5px] text-[15px] backdrop-blur-[14px] transition-colors duration-300 md:flex lg:absolute lg:top-4 lg:left-1/2 lg:-translate-x-1/2 ${t.pill}`}
-          >
-            <div className="el-dd">
-              <Link
-                href={L("/services")}
-                aria-haspopup="true"
-                className={`el-navlink inline-flex items-center gap-1.5 rounded-full px-3 py-2.5 lg:px-[18px] ${
-                  isActive("/services") ? t.active : t.link
-                }`}
-              >
-                {tx.services} <Chevron />
-              </Link>
-              <div className="el-ddmenu">
-                <div className="rounded-xl border border-line bg-panel p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]">
-                  {tx.serviceMenu.map((s) => (
-                    <Link key={s.key} href={L(`/services#${s.hash}`)}>
-                      {s.label}
-                      <span className="mono text-[10.5px] text-mute2">{s.key}</span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-            {tx.main.map((n) => (
-              <Link
-                key={n.href}
-                href={L(n.href)}
-                aria-current={isActive(n.href) ? "page" : undefined}
-                className={`el-navlink rounded-full px-3 py-2.5 lg:px-[18px] ${
-                  isActive(n.href) ? t.active : t.link
-                }`}
-              >
-                {n.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="pointer-events-auto flex items-center gap-2">
-            {langSwitch(`backdrop-blur-[14px] ${t.menuBtn}`)}
+        <nav aria-label={tx.mainLabel} className="nav29 flex gap-1 rounded-full p-[5px]" style={pill}>
+          {tx.main.map((n) => (
             <Link
-              href={ctaHref}
-              style={{ ["--cta-hover" as string]: t.ctaHover }}
-              className={`el-cta hidden min-h-[46px] items-center rounded-lg px-5 text-[15px] font-semibold md:inline-flex ${t.cta}`}
+              key={n.href}
+              href={link(n.href)}
+              aria-current={isActive(n.href) ? "page" : undefined}
+              className="pl rounded-full px-4 py-2 text-[15px] no-underline"
+              style={{ color: ink }}
             >
-              {tx.cta}
+              {n.label}
             </Link>
-            <button
-              ref={menuBtn}
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-label={tx.openMenu}
-              aria-expanded={menuOpen}
-              className={`inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-lg px-[18px] text-[15px] font-semibold transition-colors duration-300 md:hidden ${t.menuBtn}`}
-            >
-              {tx.menu}
-            </button>
-          </div>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={toggleMotion}
+            aria-pressed={!motion}
+            aria-label={tx.motionLabel}
+            className="nav29 pl bd1 cursor-pointer rounded-full px-3.5 py-2.5 text-[13px]"
+            style={{ ...pill, color: light ? "#555C69" : "#AEB7C7" }}
+          >
+            {motion ? tx.motionOn : tx.motionOff}
+          </button>
+          <Link
+            href={switchPath(pathname, other)}
+            hrefLang={other}
+            lang={other}
+            aria-label={tx.switchLabel}
+            title={tx.switchLabel}
+            className="pl bd1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-[13px] font-medium no-underline"
+            style={{ ...pill, color: ink }}
+          >
+            {tx.switchTo}
+          </Link>
+          <Link
+            href={ctaHref}
+            className="mag pl hidden min-h-11 items-center gap-2 rounded-full px-5 text-[15px] font-semibold whitespace-nowrap no-underline md:inline-flex"
+            style={{ background: light ? "#0B0E15" : "#F2F5FA", color: light ? "#F2F5FA" : "#04060C" }}
+          >
+            {tx.cta}
+            <svg className="el-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </Link>
+          <button
+            ref={menuBtn}
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label={tx.openMenu}
+            aria-expanded={menuOpen}
+            className="pl inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full px-[18px] text-[15px] font-semibold md:hidden"
+            style={{ ...pill, color: ink }}
+          >
+            {tx.menu}
+          </button>
         </div>
       </header>
 
@@ -273,18 +289,19 @@ export function SiteHeader() {
           aria-modal="true"
           aria-label={tx.menu}
           data-lenis-prevent
-          className="el-fade fixed inset-0 z-40 flex flex-col gap-6 overflow-y-auto bg-midnight px-5 pt-4 pb-8 text-ice"
+          className="el-fade fixed inset-0 z-[60] flex flex-col gap-6 overflow-y-auto bg-midnight px-5 pt-4 pb-8 text-ice"
         >
           <div className="flex min-h-[62px] items-center justify-between">
-            <Link href={home} onClick={() => setMenuOpen(false)} aria-label={tx.home}>
-              <Logo showSymbol={false} />
+            <Link href={home} onClick={() => setMenuOpen(false)} aria-label={tx.home} className="flex items-center gap-2.5 text-[17px] font-semibold">
+              <LogoMark />
+              ElIT Solutions
             </Link>
             <button
               ref={closeBtn}
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label={tx.closeMenu}
-              className="min-h-[46px] cursor-pointer rounded-full border border-line2 px-[18px] text-[15px] font-semibold"
+              className="pl bd1 min-h-11 cursor-pointer rounded-full border border-line2 px-[18px] text-[15px] font-semibold"
             >
               {tx.close}
             </button>
@@ -298,9 +315,7 @@ export function SiteHeader() {
                   href={L(n.href)}
                   onClick={() => setMenuOpen(false)}
                   aria-current={on ? "page" : undefined}
-                  className={`display border-b border-line py-4 text-[56px] leading-none tracking-normal ${
-                    on ? "text-accent" : "text-ice"
-                  }`}
+                  className={`display border-b border-line py-4 text-[44px] leading-none ${on ? "text-accent" : "text-ice"}`}
                 >
                   {n.label}
                 </Link>
@@ -308,13 +323,28 @@ export function SiteHeader() {
             })}
           </nav>
           <div className="mt-auto flex items-center gap-3">
-            <span className="mono text-xs tracking-[0.1em] text-mute">{lang === "en" ? "LANGUAGE" : "ΓΛΩΣΣΑ"}</span>
-            {langSwitch("border border-line2 text-ice")}
+            <span className="text-[13px] text-mute">{tx.language}</span>
+            <Link
+              href={switchPath(pathname, other)}
+              hrefLang={other}
+              lang={other}
+              className="pl bd1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line2 px-3 text-[13px]"
+            >
+              {tx.switchTo}
+            </Link>
+            <button
+              type="button"
+              onClick={toggleMotion}
+              aria-pressed={!motion}
+              className="pl bd1 min-h-11 cursor-pointer rounded-full border border-line2 px-3.5 text-[13px] text-mute"
+            >
+              {motion ? tx.motionOn : tx.motionOff}
+            </button>
           </div>
           <Link
             href={ctaHref}
             onClick={() => setMenuOpen(false)}
-            className="flex min-h-14 items-center justify-center rounded-lg bg-accent text-base font-semibold text-midnight"
+            className="pl bcy flex min-h-14 items-center justify-center rounded-full bg-accent text-base font-semibold text-midnight"
           >
             {tx.cta}
           </Link>

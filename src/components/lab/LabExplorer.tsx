@@ -194,7 +194,7 @@ export function LabExplorer({ lang }: { lang: Lang }) {
               <button type="button" onClick={() => step(1)} className="el-btn-dark min-h-[46px] cursor-pointer rounded-full border border-line2 bg-midnight px-[18px] text-sm font-semibold text-ice">
                 {tx.next}
               </button>
-              <Link href={lhref(lang, "/contact")} className="el-btn inline-flex min-h-[46px] items-center gap-2.5 rounded-lg bg-accent px-5 text-sm font-semibold text-midnight">
+              <Link href={lhref(lang, "/contact")} className="el-btn inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-accent px-5 text-sm font-semibold text-midnight">
                 {tx.similar} <Arrow />
               </Link>
             </div>

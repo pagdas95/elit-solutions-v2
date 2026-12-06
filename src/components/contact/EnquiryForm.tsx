@@ -304,7 +304,7 @@ export function EnquiryForm({ lang }: { lang: Lang }) {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="el-btn inline-flex min-h-14 cursor-pointer items-center justify-center gap-3 rounded-lg border-0 bg-accent text-base font-semibold text-midnight disabled:cursor-wait disabled:opacity-70"
+        className="el-btn inline-flex min-h-14 cursor-pointer items-center justify-center gap-3 rounded-full border-0 bg-accent text-base font-semibold text-midnight disabled:cursor-wait disabled:opacity-70"
       >
         {state === "sending" ? tx.sending : <>{tx.send} <Arrow /></>}
       </button>

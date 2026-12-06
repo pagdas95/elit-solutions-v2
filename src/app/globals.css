@@ -4,7 +4,8 @@
 @import "lenis/dist/lenis.css";
 
 /* ------------------------------------------------------------------
-   ElIT design system v3 · palette "Ion"
+   ElIT design system v4 (from the approved v29 design) · palette "Ion"
+   Manrope headings, Inter text, pill buttons, aurora + blueprint grid.
    Breakpoints mirror the approved designs: 640 / 860 / 1080 (max-width),
    expressed mobile-first as sm ≥641, md ≥861, lg ≥1081.
    ------------------------------------------------------------------ */
@@ -17,7 +18,7 @@
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
-  --color-midnight: #05070d;
+  --color-midnight: #04060c;
   --color-panel: #0a0e16;
   --color-raised: #0f141e;
   --color-high: #161c28;
@@ -28,7 +29,7 @@
   --color-mute: #9aa4b2;
   --color-mute2: #7d8796;
   --color-mute3: #727c8c;
-  --color-canvas: #e6e9ee;
+  --color-canvas: #eceef3;
   --color-card: #ffffff;
   --color-mist: #f2f4f7;
   --color-chip: #e9edf2;
@@ -53,16 +54,20 @@
   --color-l3-soft: #a78bfa;
   --color-error: #fca5a5;
 
-  --font-display: var(--font-greek-display, var(--font-barlow)), var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-display: var(--font-greek-manrope, var(--font-manrope)), var(--font-manrope), var(--font-sans), system-ui, sans-serif;
   --font-sans: var(--font-greek-sans, var(--font-inter)), var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-greek-mono, var(--font-geist-mono)), var(--font-geist-mono), ui-monospace, monospace;
   --font-brand: var(--font-sora), var(--font-inter), sans-serif;
 
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-pill: 999px;
 }
 
 :root {
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --glow: rgba(56, 232, 255, 0.28);
   color-scheme: dark;
 }
@@ -110,12 +115,15 @@ textarea:focus {
   margin: 0;
 }
 
-/* ---------- Display type ---------- */
+/* ---------- Display type: Manrope, sentence case, tight ---------- */
 .display {
   font-family: var(--font-display);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
 }
 .mono {
   font-family: var(--font-mono);
@@ -390,6 +398,249 @@ button:hover > svg.el-arr {
 }
 .el-layer-scene [data-o] {
   transition: opacity 320ms var(--ease);
+}
+
+/* ------------------------------------------------------------------
+   v29 shared chrome: living background, header, footer, pills
+   ------------------------------------------------------------------ */
+.aur {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ab {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.ab1 {
+  width: 60vw;
+  height: 60vw;
+  left: -10vw;
+  top: -15vw;
+  background: radial-gradient(closest-side, rgba(56, 232, 255, 0.35), transparent);
+  animation: abm1 44s ease-in-out infinite alternate;
+}
+.ab2 {
+  width: 55vw;
+  height: 55vw;
+  right: -12vw;
+  top: 10vh;
+  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.4), transparent);
+  animation: abm2 52s ease-in-out infinite alternate;
+}
+.ab3 {
+  width: 50vw;
+  height: 50vw;
+  left: 25vw;
+  bottom: -25vw;
+  background: radial-gradient(closest-side, rgba(59, 130, 246, 0.35), transparent);
+  animation: abm3 60s ease-in-out infinite alternate;
+}
+@keyframes abm1 {
+  50% {
+    transform: translate3d(14vw, 10vh, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(4vw, 26vh, 0) scale(0.9);
+  }
+}
+@keyframes abm2 {
+  50% {
+    transform: translate3d(-16vw, 14vh, 0) scale(1.2);
+  }
+  100% {
+    transform: translate3d(-6vw, -8vh, 0) scale(0.95);
+  }
+}
+@keyframes abm3 {
+  50% {
+    transform: translate3d(-12vw, -18vh, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(10vw, -6vh, 0) scale(1.05);
+  }
+}
+@media (min-width: 2400px) {
+  .ab1 {
+    width: min(60vw, 1100px);
+    height: min(60vw, 1100px);
+  }
+  .ab2 {
+    width: min(55vw, 1000px);
+    height: min(55vw, 1000px);
+  }
+  .ab3 {
+    width: min(50vw, 900px);
+    height: min(50vw, 900px);
+  }
+}
+/* calm blueprint grid */
+.agrid {
+  position: absolute;
+  inset: -256px 0 0 0;
+  background-image:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27256%27 height=%27256%27%3E%3Cpath d=%27M128 123v10M123 128h10%27 stroke=%27rgba(148,163,184,0.2)%27 stroke-width=%271%27/%3E%3C/svg%3E"),
+    linear-gradient(rgba(148, 163, 184, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.032) 1px, transparent 1px);
+  background-size:
+    256px 256px,
+    64px 64px,
+    64px 64px;
+  background-position:
+    -128px -128px,
+    0 0,
+    0 0;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 20%, transparent 85%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 20%, transparent 85%);
+  animation: bpm2 90s linear infinite;
+}
+@keyframes bpm2 {
+  to {
+    transform: translate3d(0, 256px, 0);
+  }
+}
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-motion="off"] :is(.ab, .agrid) {
+  animation: none;
+}
+/* the aurora sits behind everything (z-index -1), so the body itself stays transparent */
+body {
+  background: transparent !important;
+}
+
+/* pills: quick press feedback, cyan glow, outline brightens */
+.pl,
+.mag {
+  transition:
+    transform 120ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+.pl:active {
+  transform: scale(0.97) !important;
+}
+@media (hover: hover) {
+  .bcy:hover {
+    box-shadow: 0 0 0 6px rgba(56, 232, 255, 0.16);
+  }
+  .bd1:hover {
+    border-color: rgba(242, 245, 250, 0.5) !important;
+  }
+}
+/* text links: underline that draws in */
+.tl {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 260ms var(--ease-out);
+}
+@media (hover: hover) {
+  .tl:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* header */
+.hdr29 {
+  transition:
+    background-color 260ms var(--ease-out),
+    backdrop-filter 260ms var(--ease-out),
+    padding 260ms var(--ease-out),
+    border-color 260ms var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+.hdr29[data-scrolled] {
+  background: rgba(4, 6, 12, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom-color: rgba(148, 163, 184, 0.12);
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+.hdr29[data-light][data-scrolled] {
+  background: rgba(238, 240, 246, 0.8);
+  border-bottom-color: rgba(11, 14, 21, 0.08);
+}
+.hdr29 a,
+.hdr29 button {
+  transition:
+    color 300ms,
+    background-color 300ms,
+    border-color 300ms;
+}
+.nav29 a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+.nav29 a[aria-current="page"] {
+  background: rgba(148, 163, 184, 0.16);
+}
+.hdr29[data-light] .nav29 a[aria-current="page"] {
+  background: #e3e6ec;
+}
+.mbar {
+  display: none;
+}
+@media (max-width: 900px) {
+  .nav29 {
+    display: none !important;
+  }
+  .mbar {
+    display: flex;
+  }
+  body {
+    padding-bottom: 84px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .mbar {
+    display: none !important;
+  }
+  body {
+    padding-bottom: 0;
+  }
+  .hdr29 {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+}
+.skip29 {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #38e8ff;
+  color: #04060c;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 160ms;
+}
+.skip29:focus {
+  top: 12px;
+}
+/* footer wordmark: outline type that fits 320px */
+.foot29-mark {
+  font-size: clamp(36px, 12.6vw, 250px) !important;
+}
+/* case-study sheet open: no page scroll behind it */
+html[data-sheet] {
+  overflow: hidden;
 }
 
 /* Sheets that slide over the previous section */

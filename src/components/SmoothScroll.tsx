@@ -44,10 +44,17 @@ export function SmoothScroll() {
       lenis = null;
     };
     const onChange = () => (mq.matches ? stop() : start());
+    // Case-study sheets and menus pause page scrolling while open.
+    const lock = () => lenis?.stop();
+    const unlock = () => lenis?.start();
     start();
     mq.addEventListener("change", onChange);
+    window.addEventListener("elit:lock", lock);
+    window.addEventListener("elit:unlock", unlock);
     return () => {
       mq.removeEventListener("change", onChange);
+      window.removeEventListener("elit:lock", lock);
+      window.removeEventListener("elit:unlock", unlock);
       stop();
     };
   }, []);

@@ -12,6 +12,14 @@ export const barlow = localFont({
   adjustFontFallback: "Arial",
 });
 
+/* Manrope: display and headings (v29 design). Latin here; Greek below. */
+export const manrope = localFont({
+  src: "./fonts/manrope-latin-wght-normal.woff2",
+  weight: "200 800",
+  variable: "--font-manrope",
+  adjustFontFallback: "Arial",
+});
+
 export const inter = localFont({
   src: "./fonts/inter-latin-wght-normal.woff2",
   weight: "100 900",
@@ -59,6 +67,15 @@ export const firaMonoGreek = localFont({
   declarations: [{ prop: "unicode-range", value: "U+0370-03FF, U+1F00-1FFF" }],
   adjustFontFallback: false,
   preload: false,
+});
+
+export const manropeGreek = localFont({
+  src: "./fonts/manrope-greek-wght-normal.woff2",
+  weight: "200 800",
+  variable: "--font-greek-manrope",
+  declarations: [{ prop: "unicode-range", value: "U+0370-03FF, U+1F00-1FFF" }],
+  adjustFontFallback: false,
+  preload: true,
 });
 
 export const interGreek = localFont({

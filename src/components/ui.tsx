@@ -61,7 +61,7 @@ export function PrimaryButton({
   return (
     <Link
       href={href}
-      className={`el-btn inline-flex items-center rounded-lg bg-accent font-semibold text-midnight ${s}`}
+      className={`el-btn inline-flex items-center rounded-full bg-accent font-semibold text-midnight ${s}`}
     >
       {children} <Arrow />
     </Link>
@@ -72,7 +72,7 @@ export function GhostButton({ href, children }: { href: string; children: ReactN
   return (
     <Link
       href={href}
-      className="el-btn-dark inline-flex min-h-14 items-center rounded-lg border border-line2 px-6 text-base font-semibold text-ice"
+      className="el-btn-dark inline-flex min-h-14 items-center rounded-full border border-line2 px-6 text-base font-semibold text-ice"
     >
       {children}
     </Link>

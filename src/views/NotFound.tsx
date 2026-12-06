@@ -11,13 +11,13 @@ export function NotFoundView() {
         Η σελίδα δεν βρέθηκε. Ο σύνδεσμος μπορεί να είναι παλιός ή η σελίδα να έχει μετακινηθεί.
       </p>
       <div className="flex flex-wrap gap-3 pt-2">
-        <Link href="/" className="el-btn inline-flex min-h-[52px] items-center gap-2.5 rounded-lg bg-accent px-6 text-base font-semibold text-midnight">
+        <Link href="/" className="el-btn inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-accent px-6 text-base font-semibold text-midnight">
           Back to home <Arrow />
         </Link>
-        <Link href="/el" lang="el" hrefLang="el" className="el-btn-dark inline-flex min-h-[52px] items-center rounded-lg border border-line2 px-6 text-base font-semibold text-ice">
+        <Link href="/el" lang="el" hrefLang="el" className="el-btn-dark inline-flex min-h-[52px] items-center rounded-full border border-line2 px-6 text-base font-semibold text-ice">
           Αρχική σελίδα
         </Link>
-        <Link href="/contact" className="el-btn-dark inline-flex min-h-[52px] items-center rounded-lg border border-line2 px-6 text-base font-semibold text-ice">
+        <Link href="/contact" className="el-btn-dark inline-flex min-h-[52px] items-center rounded-full border border-line2 px-6 text-base font-semibold text-ice">
           Contact us
         </Link>
       </div>

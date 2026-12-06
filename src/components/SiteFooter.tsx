@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { GhostButton, PrimaryButton, wrap } from "./ui";
 import { lhref, type Lang, type T } from "@/lib/i18n";
+import { site } from "@/lib/site";
 
 const TX: T<{
   start: string;
@@ -16,24 +17,24 @@ const TX: T<{
 }> = {
   en: {
     start: "Start a project",
-    call: "Book a 30-minute call",
-    nav: [["/", "Home"], ["/services", "Services"], ["/lab", "Lab"], ["/contact", "Contact"]],
+    call: "Book a 20-minute call",
+    nav: [["/", "Home"], ["/services", "Services"], ["/lab", "Work"], ["/contact", "Contact"]],
     privacy: "Privacy",
     terms: "Terms",
     top: "Back to top ↑",
     footer: "Footer",
-    country: "CYPRUS",
+    country: "Cyprus",
     layers: "L1 INTERFACE · L2 SYSTEMS · L3 INTELLIGENCE",
   },
   el: {
     start: "Ξεκινήστε ένα έργο",
-    call: "Κλείστε μια κλήση 30 λεπτών",
-    nav: [["/", "Αρχική"], ["/services", "Υπηρεσίες"], ["/lab", "Lab"], ["/contact", "Επικοινωνία"]],
+    call: "Κλείστε κλήση 20 λεπτών",
+    nav: [["/", "Αρχική"], ["/services", "Υπηρεσίες"], ["/lab", "Έργα"], ["/contact", "Επικοινωνία"]],
     privacy: "Απόρρητο",
     terms: "Όροι χρήσης",
     top: "Επιστροφή στην κορυφή ↑",
     footer: "Υποσέλιδο",
-    country: "ΚΥΠΡΟΣ",
+    country: "Κύπρος",
     layers: "L1 ΔΙΕΠΑΦΗ · L2 ΣΥΣΤΗΜΑΤΑ · L3 ΕΥΦΥΪΑ",
   },
 };
@@ -85,33 +86,41 @@ export function CtaBlock({ lang, line1, line2 }: { lang: Lang; line1: string; li
   );
 }
 
-export function Footer({ lang, padTop = false }: { lang: Lang; padTop?: boolean }) {
+export function Footer({ lang }: { lang: Lang; padTop?: boolean }) {
   const tx = TX[lang];
+  const c = site.contact;
   return (
-    <footer className={`${wrap} flex flex-col gap-10 pb-10 ${padTop ? "pt-[72px]" : ""}`}>
-      <div className="flex flex-wrap justify-between gap-8 border-t border-line pt-10 text-[15px]">
+    <footer
+      data-nav="dark"
+      className="relative z-[3] overflow-hidden border-t border-[rgba(148,163,184,0.16)] bg-midnight px-[clamp(18px,3vw,40px)] pt-[clamp(40px,5vw,70px)] pb-[30px]"
+    >
+      <div className="flex flex-wrap justify-between gap-8 text-[15px]">
         <nav aria-label={tx.footer} className="flex flex-wrap gap-x-8 gap-y-3">
           {tx.nav.map(([href, label]) => (
-            <Link key={href} href={lhref(lang, href)} className="text-fg2 hover:text-ice">
+            <Link key={href} href={lhref(lang, href)} className="tl text-fg2 no-underline hover:text-ice">
               {label}
             </Link>
           ))}
         </nav>
         <div className="flex flex-wrap gap-x-8 gap-y-3">
-          <Link href={lhref(lang, "/privacy")} className="text-mute hover:text-ice">{tx.privacy}</Link>
-          <Link href={lhref(lang, "/terms")} className="text-mute hover:text-ice">{tx.terms}</Link>
-          <a href="#top" className="text-mute hover:text-ice">{tx.top}</a>
+          <Link href={lhref(lang, "/privacy")} className="tl text-mute no-underline hover:text-ice">{tx.privacy}</Link>
+          <Link href={lhref(lang, "/terms")} className="tl text-mute no-underline hover:text-ice">{tx.terms}</Link>
+          <a href="#top" className="tl text-mute no-underline hover:text-ice">{tx.top}</a>
         </div>
       </div>
       <p
         aria-hidden="true"
-        className="display m-0 text-[clamp(64px,10.5vw,150px)] leading-[0.82] text-ice"
+        className="foot29-mark display mt-[clamp(28px,4vw,48px)] mb-0 leading-[0.8] tracking-[-0.05em] whitespace-nowrap text-transparent [-webkit-text-stroke:1px_rgba(148,163,184,0.35)]"
       >
-        ELIT Solutions
+        ElIT Solutions
       </p>
-      <div className="mono flex flex-wrap justify-between gap-3 text-[11.5px] tracking-[0.08em] text-mute">
-        <span>© 2026 ELIT SOLUTIONS · {tx.country}</span>
-        <span>{tx.layers}</span>
+      <div className="mt-[30px] flex flex-wrap justify-between gap-3.5 text-[15px] font-medium text-[#AEB7C7]">
+        <span>
+          {c.phone}, {c.email}, {c.city || (lang === "el" ? "[Πόλη]" : "[City]")}, {tx.country}
+        </span>
+        <span>
+          © 2026 {site.legal.name || (lang === "el" ? "[Νομική επωνυμία]" : "[Legal name]")}, {lang === "el" ? "[Αρ. εγγραφής ΗΕ]" : "[HE number]"}
+        </span>
       </div>
     </footer>
   );
