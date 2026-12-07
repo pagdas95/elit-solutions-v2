@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { Collapse } from "./Collapse";
-import { Eyebrow, wrap } from "./ui";
+import { Eyebrow } from "./ui";
 import type { Faq } from "@/lib/site";
 import type { Lang } from "@/lib/i18n";
 
@@ -22,7 +22,7 @@ export function FaqSection({
   return (
     <section
       aria-labelledby="faq-h"
-      className={`${wrap} flex flex-wrap gap-x-16 gap-y-10 pb-[clamp(64px,7vw,96px)]`}
+      className={`box-border px-[clamp(18px,3vw,40px)] flex flex-wrap gap-x-16 gap-y-10 pb-[clamp(64px,7vw,96px)]`}
     >
       <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5">
         <Eyebrow>{lang === "el" ? "Συχνές ερωτήσεις" : "Questions"}</Eyebrow>

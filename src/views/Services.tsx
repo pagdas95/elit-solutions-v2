@@ -5,7 +5,6 @@ import { Footer } from "@/components/SiteFooter";
 import { Sub29 } from "@/components/v29/Sub29";
 import { lhref } from "@/lib/i18n";
 import { Arrow, Check } from "@/components/icons";
-import { wrap } from "@/components/ui";
 import { PageHero } from "@/components/v29/PageHero";
 import type { Faq } from "@/lib/site";
 import type { Lang, T } from "@/lib/i18n";
@@ -197,7 +196,7 @@ export function ServicesView({ lang }: { lang: Lang }) {
           <a
             key={s.id}
             href={`#${s.id}`}
-            className="el-jump group box-border flex min-h-[150px] flex-col gap-3.5 rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[rgba(10,14,24,0.55)] p-5 text-ice no-underline backdrop-blur-[10px]"
+            className="el-jump group box-border flex min-h-[104px] flex-col md:min-h-[150px] gap-3.5 rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[rgba(10,14,24,0.55)] p-5 text-ice no-underline backdrop-blur-[10px]"
           >
             <span className="flex items-center justify-between text-[13px] font-medium text-[#AEB7C7]">
               <span className="inline-flex items-center gap-2">
@@ -219,16 +218,16 @@ export function ServicesView({ lang }: { lang: Lang }) {
             key={s.id}
             id={s.id}
             aria-labelledby={`${s.id}-h`}
-            className={`${wrap} scroll-mt-20 ${i === sections.length - 1 ? "pb-[clamp(64px,7vw,96px)]" : "pb-[clamp(56px,6vw,88px)]"}`}
+            className={`box-border px-[clamp(18px,3vw,40px)] scroll-mt-20 ${i === sections.length - 1 ? "pb-[clamp(64px,7vw,96px)]" : "pb-[clamp(56px,6vw,88px)]"}`}
           >
             <div className="flex flex-wrap gap-x-16 gap-y-10 border-t border-[rgba(148,163,184,0.16)] pt-[clamp(40px,5vw,64px)]">
-              <div className="min-w-0 flex-[1_1_380px]">
+              <div className="min-w-0 flex-[1_1_440px]">
                 <div className="flex flex-col gap-[22px] md:sticky md:top-28">
                   <p className="m-0 inline-flex items-center gap-2.5 text-[15px] font-medium text-[#8A93A6]">
                     <span className="size-2.5 rounded-full" style={{ background: s.dot }} />
                     {s.key}
                   </p>
-                  <h2 id={`${s.id}-h`} className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.4vw,92px)] leading-[0.95] font-semibold tracking-[-0.042em] text-ice [text-wrap:balance]">
+                  <h2 id={`${s.id}-h`} className="m-0 font-[family-name:var(--font-display)] text-[clamp(38px,4.4vw,72px)] leading-[0.98] font-semibold tracking-[-0.04em] text-ice [text-wrap:balance] [overflow-wrap:anywhere] [hyphens:auto]">
                     {s.title.replace(/\.$/, "")}
                     <span style={{ color: s.dot }}>.</span>
                   </h2>
@@ -254,7 +253,7 @@ export function ServicesView({ lang }: { lang: Lang }) {
 
         <ProcessStepper lang={lang} />
 
-        <section aria-labelledby="incl-h" className={`${wrap} flex flex-col gap-10 pb-[clamp(64px,7vw,96px)]`}>
+        <section aria-labelledby="incl-h" className={`box-border px-[clamp(18px,3vw,40px)] flex flex-col gap-10 pb-[clamp(64px,7vw,96px)]`}>
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
             <h2 id="incl-h" className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.6vw,96px)] leading-[0.95] font-semibold tracking-[-0.042em] text-ice">{tx.inclH}</h2>
             <p className="m-0 max-w-[400px] text-base leading-6 font-medium text-[#AEB7C7]">{tx.inclLead}</p>

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Collapse } from "../Collapse";
-import { wrapWide } from "../ui";
 import { scrollToEl } from "../SmoothScroll";
 import type { Lang, T } from "@/lib/i18n";
 
@@ -82,7 +81,7 @@ export function ProcessStepper({ lang }: { lang: Lang }) {
   const [step, setStep] = useState(0);
   const cur = STEPS[step];
   return (
-    <section id="process" aria-labelledby="process-h" className={`${wrapWide} pb-[clamp(64px,7vw,96px)]`}>
+    <section id="process" aria-labelledby="process-h" className={`box-border px-[clamp(18px,3vw,40px)] pb-[clamp(64px,7vw,96px)]`}>
       <div data-nav="dark" className="box-border flex flex-col gap-12 border-t border-[rgba(148,163,184,0.16)] pt-[clamp(40px,5vw,64px)] text-ice">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-[18px]">
@@ -148,7 +147,7 @@ export function ProcessStepper({ lang }: { lang: Lang }) {
           >
             <div key={cur.n} className="el-fade flex flex-col gap-6">
               <p className="m-0 text-[13px] font-medium text-accent">
-                {tx.step} {cur.n} · <span className="uppercase">{cur.name}</span>
+                {tx.step} {cur.n} · {cur.name}
               </p>
               <p className="m-0 max-w-[560px] text-[clamp(22px,2.2vw,28px)] leading-[1.3] font-medium tracking-[-0.015em] text-ice">{cur.desc}</p>
               <div className="grid grid-cols-2 gap-4">

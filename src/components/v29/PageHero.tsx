@@ -35,7 +35,7 @@ export function PageHero({
       id="hero"
       data-nav="dark"
       aria-labelledby={id}
-      className="ph29 relative z-[2] flex h-[min(100svh,1000px)] min-h-[640px] flex-col justify-end gap-7 px-[clamp(18px,3vw,40px)] pt-[120px] pb-[clamp(28px,4vw,48px)]"
+      className="ph29 relative z-[2] flex h-[min(100svh,1000px)] min-h-[640px] flex-col justify-end gap-7 px-[clamp(18px,3vw,40px)] pt-[120px] pb-[clamp(28px,4vw,48px)] max-md:pb-[112px]"
     >
       <div className="rv9 relative flex flex-col gap-[clamp(16px,2vw,26px)]">
         <p className="ph-rise m-0 text-[15px] font-medium text-accent">{label}</p>
