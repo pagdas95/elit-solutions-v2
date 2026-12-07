@@ -225,7 +225,7 @@ export function SiteHeader() {
           style={{ color: ink }}
         >
           <LogoMark />
-          ElIT Solutions
+          <span className={isProject ? "max-[380px]:hidden" : undefined}>ElIT Solutions</span>
         </Link>
 
         {isProject ? (

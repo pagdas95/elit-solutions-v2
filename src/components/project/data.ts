@@ -48,7 +48,6 @@ export const PROJECTS: ProjectPage[] = [
         linkLabel: "Visit live site",
         frames: [
           { kind: "video", src: "/work/prop.mp4", poster: "/work/prop-poster.jpg", alt: "Scrolling through the live homepage: Livadia Apartments, the company introduction and available apartments" },
-          { kind: "image", src: "/work/prop-1.jpg", alt: "The top of the homepage: Livadia Apartments" },
           { kind: "image", src: "/work/prop-2.jpg", alt: "The company introduction and available apartments" },
           { kind: "image", src: "/work/prop-3.jpg", alt: "Projects and contact section at the end of the homepage" },
         ],
@@ -65,7 +64,6 @@ export const PROJECTS: ProjectPage[] = [
         linkLabel: "Επισκεφθείτε τη σελίδα",
         frames: [
           { kind: "video", src: "/work/prop.mp4", poster: "/work/prop-poster.jpg", alt: "Κύλιση στη ζωντανή αρχική σελίδα: Livadia Apartments, η παρουσίαση της εταιρείας και διαθέσιμα διαμερίσματα" },
-          { kind: "image", src: "/work/prop-1.jpg", alt: "Η κορυφή της αρχικής σελίδας: Livadia Apartments" },
           { kind: "image", src: "/work/prop-2.jpg", alt: "Η παρουσίαση της εταιρείας και διαθέσιμα διαμερίσματα" },
           { kind: "image", src: "/work/prop-3.jpg", alt: "Έργα και επικοινωνία στο τέλος της αρχικής σελίδας" },
         ],
@@ -93,7 +91,6 @@ export const PROJECTS: ProjectPage[] = [
         linkLabel: "Visit live site",
         frames: [
           { kind: "video", src: "/work/dairy.mp4", poster: "/work/dairy-poster.jpg", alt: "Scrolling through the live homepage in Greek: PDO halloumi, the family story since 1974 and the product range" },
-          { kind: "image", src: "/work/dairy-1.jpg", alt: "The top of the homepage: PDO halloumi" },
           { kind: "image", src: "/work/dairy-2.jpg", alt: "The family story and the product range" },
           { kind: "image", src: "/work/dairy-3.jpg", alt: "Certifications and contact at the end of the homepage" },
         ],
@@ -110,7 +107,6 @@ export const PROJECTS: ProjectPage[] = [
         linkLabel: "Επισκεφθείτε τη σελίδα",
         frames: [
           { kind: "video", src: "/work/dairy.mp4", poster: "/work/dairy-poster.jpg", alt: "Κύλιση στη ζωντανή αρχική σελίδα: χαλλούμι ΠΟΠ, η οικογενειακή ιστορία από το 1974 και τα προϊόντα" },
-          { kind: "image", src: "/work/dairy-1.jpg", alt: "Η κορυφή της αρχικής σελίδας: χαλλούμι ΠΟΠ" },
           { kind: "image", src: "/work/dairy-2.jpg", alt: "Η ιστορία της οικογένειας και τα προϊόντα" },
           { kind: "image", src: "/work/dairy-3.jpg", alt: "Πιστοποιήσεις και επικοινωνία στο τέλος της αρχικής σελίδας" },
         ],

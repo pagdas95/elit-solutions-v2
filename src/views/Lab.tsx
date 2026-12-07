@@ -77,9 +77,7 @@ export function LabView({ lang }: { lang: Lang }) {
           </h2>
           <p className="m-0 max-w-[420px] text-[17px] leading-[1.55] text-[#4A5162]">{tx.moreLead}</p>
         </section>
-        <div className="-mx-[clamp(18px,3vw,40px)]">
-          <LabExplorer lang={lang} />
-        </div>
+        <LabExplorer lang={lang} />
 
         <section aria-labelledby="labels-h" className="flex flex-wrap gap-x-16 gap-y-10 pb-[clamp(110px,10vw,160px)]">
           <div className="flex min-w-0 flex-[1_1_clamp(320px,32vw,600px)] flex-col gap-5">
@@ -89,7 +87,7 @@ export function LabView({ lang }: { lang: Lang }) {
             </h2>
             <p className="m-0 max-w-[400px] text-[17px] leading-[1.55] text-ink2">{tx.every}</p>
           </div>
-          <dl className="m-0 min-w-0 flex-[999_1_560px] rounded-[28px] border border-[#D3D7E0] bg-white px-[clamp(20px,3vw,36px)] py-2">
+          <dl className="m-0 min-w-0 flex-[999_1_560px] rounded-[28px] border border-[#D3D7E0] bg-card px-[clamp(20px,3vw,36px)] py-2">
             {tx.labels.map(([s, d], i) => (
               <div
                 key={s}

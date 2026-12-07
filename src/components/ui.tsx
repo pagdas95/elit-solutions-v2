@@ -82,15 +82,22 @@ const statusBg: Record<Status, string> = {
   LIVE: "bg-live",
   CLIENT: "bg-stone",
 };
+const STATUS_EN: Record<Status, string> = {
+  CONCEPT: "Concept",
+  "IN DEVELOPMENT": "In development",
+  PILOT: "Pilot",
+  LIVE: "Live",
+  CLIENT: "Client",
+};
 const STATUS_EL: Record<Status, string> = {
-  CONCEPT: "ΙΔΕΑ",
-  "IN DEVELOPMENT": "ΣΕ ΑΝΑΠΤΥΞΗ",
-  PILOT: "ΠΙΛΟΤΙΚΟ",
-  LIVE: "ΣΕ ΛΕΙΤΟΥΡΓΙΑ",
-  CLIENT: "ΠΕΛΑΤΗΣ",
+  CONCEPT: "Ιδέα",
+  "IN DEVELOPMENT": "Σε ανάπτυξη",
+  PILOT: "Πιλοτικό",
+  LIVE: "Σε λειτουργία",
+  CLIENT: "Πελάτης",
 };
 /** Status label in the page language. */
-export const statusLabel = (status: Status, lang: Lang) => (lang === "el" ? STATUS_EL[status] : status);
+export const statusLabel = (status: Status, lang: Lang) => (lang === "el" ? STATUS_EL : STATUS_EN)[status];
 
 export function StatusTag({
   status,
@@ -103,7 +110,7 @@ export function StatusTag({
 }) {
   return (
     <span
-      className={`mono rounded-full px-3 py-[5px] text-[11px] text-midnight ${statusBg[status]} ${className}`}
+      className={`rounded-full px-3 py-[5px] text-[13px] font-medium whitespace-nowrap text-midnight ${statusBg[status]} ${className}`}
     >
       {statusLabel(status, lang)}
     </span>

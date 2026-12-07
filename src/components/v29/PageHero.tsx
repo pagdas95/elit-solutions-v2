@@ -41,7 +41,7 @@ export function PageHero({
         <p className="ph-rise m-0 text-[15px] font-medium text-accent">{label}</p>
         <h1
           id={id}
-          className="m-0 max-w-[12ch] font-[family-name:var(--font-display)] text-[clamp(50px,7.3vw,138px)] leading-[0.92] font-bold tracking-[-0.045em] text-ice [text-wrap:balance]"
+          className="m-0 max-w-[12ch] font-[family-name:var(--font-display)] text-[clamp(50px,7.3vw,138px)] max-[360px]:text-[36px] leading-[0.92] font-bold tracking-[-0.045em] text-ice [text-wrap:balance]"
         >
           {words(title[0])}
           {title[1] && (

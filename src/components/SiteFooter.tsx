@@ -107,15 +107,15 @@ export function Footer({ lang }: { lang: Lang; padTop?: boolean }) {
       <div className="flex flex-wrap justify-between gap-8 text-[15px]">
         <nav aria-label={tx.footer} className="flex flex-wrap gap-x-8 gap-y-3">
           {tx.nav.map(([href, label]) => (
-            <Link key={href} href={lhref(lang, href)} className="tl text-fg2 no-underline hover:text-ice">
+            <Link key={href} href={lhref(lang, href)} className="tl inline-flex min-h-8 items-center text-fg2 no-underline hover:text-ice">
               {label}
             </Link>
           ))}
         </nav>
         <div className="flex flex-wrap gap-x-8 gap-y-3">
-          <Link href={lhref(lang, "/privacy")} className="tl text-mute no-underline hover:text-ice">{tx.privacy}</Link>
-          <Link href={lhref(lang, "/terms")} className="tl text-mute no-underline hover:text-ice">{tx.terms}</Link>
-          <a href="#top" className="tl text-mute no-underline hover:text-ice">{tx.top}</a>
+          <Link href={lhref(lang, "/privacy")} className="tl inline-flex min-h-8 items-center text-mute no-underline hover:text-ice">{tx.privacy}</Link>
+          <Link href={lhref(lang, "/terms")} className="tl inline-flex min-h-8 items-center text-mute no-underline hover:text-ice">{tx.terms}</Link>
+          <a href="#top" className="tl inline-flex min-h-8 items-center text-mute no-underline hover:text-ice">{tx.top}</a>
         </div>
       </div>
       <p

@@ -62,7 +62,7 @@ export function WorkGrid({ lang }: { lang: Lang }) {
                         <video className="fwimg fwv" src={v.src} poster={v.poster} muted loop playsInline preload="metadata" aria-label={v.alt} />
                       )}
                     </div>
-                    <span className="fwpill absolute top-4 left-4 z-[1] inline-flex items-center gap-[7px] rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-medium text-[#0B0E15]">
+                    <span className="fwpill absolute top-4 left-4 z-[1] inline-flex items-center gap-[7px] rounded-full bg-[rgba(255,255,255,0.92)] px-3 py-1.5 text-[13px] font-medium text-[#0B0E15]">
                       <span className="size-1.5 rounded-full bg-[#12B76A]" />
                       {tx.live}
                     </span>
@@ -80,10 +80,10 @@ export function WorkGrid({ lang }: { lang: Lang }) {
               </article>
             );
           })}
-          <article className="fwi relative">
+          <article className="fwi fwwide relative">
             <div className="fwk">
               <div className="fwm relative flex aspect-[16/10.4] items-end overflow-hidden rounded-2xl fwnext p-[clamp(20px,3vw,40px)] text-[#F2F5FA]">
-                <p className="ynext m-0 font-[family-name:var(--font-display)] text-[clamp(26px,4.6vw,80px)] leading-[0.92] font-semibold tracking-[-0.045em]">
+                <p className="ynext m-0 font-[family-name:var(--font-display)] text-[clamp(34px,5vw,96px)] leading-[0.92] font-semibold tracking-[-0.045em]">
                   {tx.nextT[0]}
                   <br />
                   {tx.nextT[1]}

@@ -184,3 +184,13 @@
     radial-gradient(ellipse 70% 60% at 20% 90%, rgba(139, 92, 246, 0.25), transparent 60%),
     #070b14;
 }
+
+/* Work page: the closing "Your business, next." tile runs the full width as a banner */
+@media (min-width: 761px) {
+  .fwwide {
+    grid-column: 1 / -1;
+  }
+  .fwwide .fwm {
+    aspect-ratio: 16 / 5;
+  }
+}
