@@ -82,9 +82,9 @@ export function LabView({ lang }: { lang: Lang }) {
         </div>
 
         <section aria-labelledby="labels-h" className="flex flex-wrap gap-x-16 gap-y-10 pb-[clamp(110px,10vw,160px)]">
-          <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5">
+          <div className="flex min-w-0 flex-[1_1_clamp(320px,32vw,600px)] flex-col gap-5">
             <p className="m-0 text-[15px] font-medium text-[#0B6F80]">{tx.honest}</p>
-            <h2 id="labels-h" className="m-0 font-[family-name:var(--font-display)] text-[clamp(44px,5.6vw,96px)] leading-[0.95] font-semibold tracking-[-0.04em] text-midnight">
+            <h2 id="labels-h" className="m-0 font-[family-name:var(--font-display)] text-[clamp(44px,4.8vw,88px)] leading-[0.95] font-semibold tracking-[-0.04em] text-midnight">
               {tx.noFake[0]} <span className="text-ink3">{tx.noFake[1]}</span>
             </h2>
             <p className="m-0 max-w-[400px] text-[17px] leading-[1.55] text-ink2">{tx.every}</p>

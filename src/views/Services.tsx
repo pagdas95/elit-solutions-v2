@@ -221,7 +221,7 @@ export function ServicesView({ lang }: { lang: Lang }) {
             className={`box-border px-[clamp(18px,3vw,40px)] scroll-mt-20 ${i === sections.length - 1 ? "pb-[clamp(64px,7vw,96px)]" : "pb-[clamp(56px,6vw,88px)]"}`}
           >
             <div className="flex flex-wrap gap-x-16 gap-y-10 border-t border-[rgba(148,163,184,0.16)] pt-[clamp(40px,5vw,64px)]">
-              <div className="min-w-0 flex-[1_1_440px]">
+              <div className="min-w-0 flex-[1_1_clamp(380px,32vw,600px)]">
                 <div className="flex flex-col gap-[22px] md:sticky md:top-28">
                   <p className="m-0 inline-flex items-center gap-2.5 text-[15px] font-medium text-[#8A93A6]">
                     <span className="size-2.5 rounded-full" style={{ background: s.dot }} />

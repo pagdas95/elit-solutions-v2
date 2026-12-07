@@ -24,11 +24,11 @@ export function FaqSection({
       aria-labelledby="faq-h"
       className={`box-border px-[clamp(18px,3vw,40px)] flex flex-wrap gap-x-16 gap-y-10 pb-[clamp(64px,7vw,96px)]`}
     >
-      <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5">
+      <div className="flex min-w-0 flex-[1_1_clamp(320px,30vw,560px)] flex-col gap-5">
         <Eyebrow>{lang === "el" ? "Συχνές ερωτήσεις" : "Questions"}</Eyebrow>
         <h2
           id="faq-h"
-          className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.6vw,96px)] leading-[0.95] font-semibold tracking-[-0.042em] text-ice"
+          className="m-0 font-[family-name:var(--font-display)] text-[clamp(44px,4.6vw,84px)] leading-[0.95] font-semibold tracking-[-0.042em] text-ice [overflow-wrap:anywhere]"
         >
           {line1}
           <br />

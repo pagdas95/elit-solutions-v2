@@ -758,7 +758,7 @@ function startGL(root: HTMLElement, S: GLState, o: { reduce: boolean; fine: bool
     }
     // Inner pages: the E only appears beside the hero and behind the closing call to action.
     if (o.sub && heroEl) {
-      const ctaIn = !!ctaEl && ctaEl.getBoundingClientRect().top < vh * 0.98;
+      const ctaIn = !!ctaEl && ctaEl.getBoundingClientRect().top < vh * 0.55;
       if (heroEl.getBoundingClientRect().bottom < vh * 0.4 && !ctaIn) dimT = 0;
     }
     const k = reduce ? 1 : 0.075;
