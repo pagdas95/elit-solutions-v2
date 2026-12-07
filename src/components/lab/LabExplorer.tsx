@@ -5,16 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import { Arrow } from "../icons";
 import { scrollToEl } from "../SmoothScroll";
 import { StatusTag, statusLabel } from "../ui";
-import { FILTERS, getProjects, type Kind } from "./projects";
+import { getProjects } from "./projects";
 import { PROJECTS as PAGES, projectPath } from "../project/data";
 import { lhref, type Lang, type T } from "@/lib/i18n";
 
 const TX: T<Record<string, string>> = {
   en: {
     projects: "Projects",
-    filter: "Filter projects",
-    showing: "Showing",
-    of: "of",
     open: "Open case file",
     openA: "Open case file:",
     isOpen: "Case file open below",
@@ -32,9 +29,6 @@ const TX: T<Record<string, string>> = {
   },
   el: {
     projects: "Έργα",
-    filter: "Φιλτράρισμα έργων",
-    showing: "Εμφανίζονται",
-    of: "από",
     open: "Άνοιγμα φακέλου",
     openA: "Άνοιγμα φακέλου:",
     isOpen: "Ο φάκελος είναι ανοιχτός παρακάτω",
@@ -55,9 +49,8 @@ const TX: T<Record<string, string>> = {
 /** Filter chips + project tiles + the case file of the selected project. */
 export function LabExplorer({ lang }: { lang: Lang }) {
   const tx = TX[lang];
-  // Client work has its own pages (WorkGrid); here: our products and concepts.
-  const PROJECTS = getProjects(lang).filter((p) => !p.url);
-  const [filter, setFilter] = useState<Kind | "all">("all");
+  // Client work has its own pages (WorkGrid); here: our own products in development (no concepts).
+  const PROJECTS = getProjects(lang).filter((p) => !p.url && p.status !== "CONCEPT");
   const [sel, setSel] = useState("book");
   const caseRef = useRef<HTMLElement>(null);
 
@@ -75,7 +68,7 @@ export function LabExplorer({ lang }: { lang: Lang }) {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  const list = PROJECTS.filter((p) => filter === "all" || p.kind === filter);
+  const list = PROJECTS;
   const idx = Math.max(0, PROJECTS.findIndex((p) => p.id === sel));
   const c = PROJECTS[idx];
   const step = (d: number) => setSel(PROJECTS[(idx + d + PROJECTS.length) % PROJECTS.length].id);
@@ -84,32 +77,7 @@ export function LabExplorer({ lang }: { lang: Lang }) {
     <>
       <section aria-labelledby="work-h" className={`box-border flex flex-col gap-8 pt-[clamp(64px,7vw,96px)] pb-[clamp(56px,6vw,80px)]`}>
         <h2 id="work-h" className="sr-only-h">{tx.projects}</h2>
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div role="group" aria-label={tx.filter} className="flex flex-wrap gap-2">
-            {FILTERS[lang].map(([k, label]) => {
-              const on = filter === k;
-              const n = k === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.kind === k).length;
-              return (
-                <button
-                  key={k}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setFilter(k)}
-                  className={`el-chip el-chip-light inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border px-[18px] text-[15px] font-medium ${
-                    on ? "border-midnight bg-midnight text-ice" : "border-hair bg-transparent text-midnight"
-                  }`}
-                >
-                  {label}
-                  <span className="text-[13px] opacity-60">{n}</span>
-                </button>
-              );
-            })}
-          </div>
-          <p aria-live="polite" className="m-0 text-sm text-ink3">
-            {tx.showing} {list.length} {tx.of} {PROJECTS.length}
-          </p>
-        </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {list.map((p) => {
             const on = p.id === sel;
             return (
@@ -153,7 +121,7 @@ export function LabExplorer({ lang }: { lang: Lang }) {
         ref={caseRef}
         id="casefile"
         aria-labelledby="case-h"
-        className="box-border scroll-mt-20 pb-[clamp(64px,7vw,96px)]"
+        className="box-border scroll-mt-20 pb-[clamp(110px,10vw,160px)]"
       >
         <div data-nav="dark" className="box-border flex flex-col gap-12 rounded-[36px] bg-midnight p-[clamp(32px,5vw,72px)] text-ice">
           <div key={c.id} className="el-fade flex flex-wrap items-end justify-between gap-6">
