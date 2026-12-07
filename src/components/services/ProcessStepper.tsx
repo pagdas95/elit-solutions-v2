@@ -83,7 +83,7 @@ export function ProcessStepper({ lang }: { lang: Lang }) {
   const cur = STEPS[step];
   return (
     <section id="process" aria-labelledby="process-h" className={`${wrapWide} pb-[clamp(64px,7vw,96px)]`}>
-      <div data-nav="dark" className="box-border flex flex-col gap-12 rounded-[28px] bg-[radial-gradient(ellipse_70%_60%_at_85%_0%,rgba(139,92,246,0.18),transparent_60%),#070B14] p-[clamp(32px,5vw,72px)] text-ice">
+      <div data-nav="dark" className="box-border flex flex-col gap-12 border-t border-[rgba(148,163,184,0.16)] pt-[clamp(40px,5vw,64px)] text-ice">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-[18px]">
             <p className="m-0 text-[15px] font-medium text-accent">{tx.eyebrow}</p>
@@ -144,7 +144,7 @@ export function ProcessStepper({ lang }: { lang: Lang }) {
             role="region"
             aria-label={cur.name}
             aria-live="polite"
-            className="box-border hidden min-w-0 flex-[999_1_520px] flex-col gap-6 rounded-3xl border border-line bg-panel p-[clamp(24px,3vw,40px)] md:flex"
+            className="box-border hidden min-w-0 flex-[999_1_520px] flex-col gap-6 glass29 rounded-3xl p-[clamp(24px,3vw,40px)] md:flex"
           >
             <div key={cur.n} className="el-fade flex flex-col gap-6">
               <p className="m-0 text-[13px] font-medium text-accent">

@@ -14,7 +14,7 @@ export function motionOn(): boolean {
   return document.documentElement.getAttribute("data-motion") !== "off";
 }
 
-export function startHome(root: HTMLElement): () => void {
+export function startHome(root: HTMLElement, opts: { quick?: boolean; sub?: boolean } = {}): () => void {
   const cleanups: (() => void)[] = [];
   const on = <K extends keyof WindowEventMap>(t: Window, ev: K, fn: (e: WindowEventMap[K]) => void, opts?: AddEventListenerOptions) => {
     t.addEventListener(ev, fn as EventListener, opts);
@@ -71,8 +71,9 @@ export function startHome(root: HTMLElement): () => void {
     const lc = document.getElementById("lc");
     const lb = document.getElementById("lbar");
     const t0 = performance.now();
-    const dur = seen ? 1 : 900;
-    if (seen) root.setAttribute("data-quick", "1");
+    const quick = seen || !!opts.quick;
+    const dur = quick ? 1 : 900;
+    if (quick) root.setAttribute("data-quick", "1");
     const tick = (now: number) => {
       const k = Math.min(1, (now - t0) / dur);
       const e = 1 - Math.pow(1 - k, 3);
@@ -80,7 +81,7 @@ export function startHome(root: HTMLElement): () => void {
       if (lb) lb.style.width = e * 100 + "%";
       if (k < 1) raf(tick);
       else {
-        const t = setTimeout(finishLoad, seen ? 0 : 180);
+        const t = setTimeout(finishLoad, quick ? 0 : 180);
         cleanups.push(() => clearTimeout(t));
       }
     };
@@ -317,7 +318,7 @@ export function startHome(root: HTMLElement): () => void {
 
   // ---------- WebGL layered E ----------
   try {
-    const stop = startGL(root, state, { reduce, fine, still });
+    const stop = startGL(root, state, { reduce, fine, still, sub: !!opts.sub });
     if (stop) cleanups.push(stop);
   } catch {
     root.setAttribute("data-gl", "off");
@@ -340,7 +341,7 @@ type GLState = {
 
 type Prog = WebGLProgram & { u: Record<string, WebGLUniformLocation | null>; a: Record<string, number> };
 
-function startGL(root: HTMLElement, S: GLState, o: { reduce: boolean; fine: boolean; still: () => boolean }): (() => void) | null {
+function startGL(root: HTMLElement, S: GLState, o: { reduce: boolean; fine: boolean; still: () => boolean; sub?: boolean }): (() => void) | null {
   const { reduce, fine } = o;
   const cv = document.getElementById("gl") as HTMLCanvasElement | null;
   let gl: WebGLRenderingContext | null = null;
@@ -754,6 +755,11 @@ function startGL(root: HTMLElement, S: GLState, o: { reduce: boolean; fine: bool
     if (heroEl) {
       const rh = heroEl.getBoundingClientRect();
       if (rh.bottom > vh * 0.5 && rh.top > -vh * 0.5) t.sep = Math.max(t.sep, cl(-rh.top / vh, 0, 1) * 0.35);
+    }
+    // Inner pages: the E only appears beside the hero and behind the closing call to action.
+    if (o.sub && heroEl) {
+      const ctaIn = !!ctaEl && ctaEl.getBoundingClientRect().top < vh * 0.98;
+      if (heroEl.getBoundingClientRect().bottom < vh * 0.4 && !ctaIn) dimT = 0;
     }
     const k = reduce ? 1 : 0.075;
     dim = lerp(dim, dimT, k);

@@ -25,24 +25,24 @@ export function FaqSection({
       className={`${wrap} flex flex-wrap gap-x-16 gap-y-10 pb-[clamp(64px,7vw,96px)]`}
     >
       <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5">
-        <Eyebrow className="text-[#0B6F80]">{lang === "el" ? "Συχνές ερωτήσεις" : "Questions"}</Eyebrow>
+        <Eyebrow>{lang === "el" ? "Συχνές ερωτήσεις" : "Questions"}</Eyebrow>
         <h2
           id="faq-h"
-          className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.6vw,96px)] leading-[0.95] font-semibold tracking-[-0.042em] text-midnight"
+          className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.6vw,96px)] leading-[0.95] font-semibold tracking-[-0.042em] text-ice"
         >
           {line1}
           <br />
-          <span className="text-ink3">{line2}</span>
+          <span className="text-[#AEB7C7]">{line2}</span>
         </h2>
       </div>
-      <div className="min-w-0 flex-[999_1_560px] rounded-[28px] border border-[#D3D7E0] bg-white px-[clamp(20px,3vw,36px)] py-2">
+      <div className="min-w-0 flex-[999_1_560px] glass29 rounded-[28px] px-[clamp(20px,3vw,36px)] py-2">
         {items.map(([q, a], i) => {
           const on = open === i;
           const pid = `${uid}-faq-${i}`;
           return (
             <div
               key={q}
-              className={i === items.length - 1 ? "" : "border-b border-canvas"}
+              className={i === items.length - 1 ? "" : "border-b border-[rgba(148,163,184,0.12)]"}
             >
               <h3 className="m-0">
                 <button
@@ -50,13 +50,13 @@ export function FaqSection({
                   aria-expanded={on}
                   aria-controls={pid}
                   onClick={() => setOpen(on ? -1 : i)}
-                  className="el-faqq flex min-h-[76px] w-full cursor-pointer items-center justify-between gap-6 border-0 bg-transparent py-[18px] text-left text-[clamp(18px,1.8vw,22px)] leading-[1.25] font-medium tracking-[-0.01em] text-midnight"
+                  className="el-faqq flex min-h-[76px] w-full cursor-pointer items-center justify-between gap-6 border-0 bg-transparent py-[18px] text-left text-[clamp(18px,1.8vw,22px)] leading-[1.25] font-medium tracking-[-0.01em] text-ice"
                 >
                   <span>{q}</span>
                   <span
                     aria-hidden="true"
                     className={`mono inline-flex size-8 flex-none items-center justify-center rounded-full text-base transition-colors duration-200 ${
-                      on ? "bg-midnight text-ice" : "bg-mist text-midnight"
+                      on ? "bg-accent text-[#04060C]" : "bg-[rgba(148,163,184,0.14)] text-ice"
                     }`}
                   >
                     {on ? "−" : "+"}
@@ -64,7 +64,7 @@ export function FaqSection({
                 </button>
               </h3>
               <Collapse open={on} id={pid}>
-                <p className="m-0 pr-14 pb-[26px] text-base leading-[26px] text-ink2">{a}</p>
+                <p className="m-0 pr-14 pb-[26px] text-base leading-[26px] text-[#AEB7C7]">{a}</p>
               </Collapse>
             </div>
           );

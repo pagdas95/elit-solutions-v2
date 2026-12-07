@@ -1,7 +1,8 @@
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { FaqSection } from "@/components/FaqSection";
-import { DarkSheet, Footer } from "@/components/SiteFooter";
-import { wrap } from "@/components/ui";
+import { Footer } from "@/components/SiteFooter";
+import { PageHero } from "@/components/v29/PageHero";
+import { Sub29 } from "@/components/v29/Sub29";
 import { ContactChannels } from "@/components/ContactChannels";
 import type { Faq } from "@/lib/site";
 import type { Lang, T } from "@/lib/i18n";
@@ -15,6 +16,8 @@ const TX: T<{
   eyebrow: string;
   h: [string, string];
   lead: string;
+  formLabel: string;
+  formH: string;
   nextH: [string, string];
   nextLead: string;
   next: [string, string, string][];
@@ -22,9 +25,11 @@ const TX: T<{
   faq: Faq[];
 }> = {
   en: {
-    eyebrow: "Contact · we reply within one working day",
+    eyebrow: "Contact",
     h: ["Tell us what's", "slowing you down."],
     lead: "A few lines are enough. We'll reply with honest advice, even if the answer is that you don't need us yet.",
+    formLabel: "Enquiry form and contact details",
+    formH: "Write, call or message.",
     nextH: ["What happens", "next."],
     nextLead: "No sales sequence and no newsletter you didn't ask for.",
     next: [
@@ -41,9 +46,11 @@ const TX: T<{
     ],
   },
   el: {
-    eyebrow: "Επικοινωνία · απαντάμε μέσα σε μία εργάσιμη μέρα",
+    eyebrow: "Επικοινωνία",
     h: ["Πείτε μας τι", "σας καθυστερεί."],
     lead: "Λίγες γραμμές αρκούν. Θα σας απαντήσουμε με ειλικρινή συμβουλή, ακόμα κι αν η απάντηση είναι ότι δεν μας χρειάζεστε ακόμα.",
+    formLabel: "Φόρμα επικοινωνίας και στοιχεία",
+    formH: "Γράψτε, καλέστε ή στείλτε μήνυμα.",
     nextH: ["Τι γίνεται", "μετά."],
     nextLead: "Χωρίς διαδικασίες πωλήσεων και χωρίς newsletter που δεν ζητήσατε.",
     next: [
@@ -63,71 +70,52 @@ const TX: T<{
 
 export function ContactView({ lang }: { lang: Lang }) {
   const tx = TX[lang];
-  let i = 0;
-  const words = (t: string) =>
-    t.split(" ").map((w, k) => (
-      <span key={k}>
-        {k > 0 && " "}
-        <span className="w">
-          <span className="wi ph-wi" style={{ ["--i" as string]: String(i++) }}>
-            {w}
-          </span>
-        </span>
-      </span>
-    ));
   return (
     <>
-      <section
-        data-nav="dark"
-        aria-labelledby="page-h"
-        className="ph29 relative z-[2] flex flex-wrap items-start gap-x-14 gap-y-12 px-[clamp(18px,3vw,40px)] pt-[clamp(130px,14vw,180px)] pb-[clamp(110px,11vw,170px)]"
-      >
-        <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-8">
-          <p className="ph-rise m-0 text-[15px] font-medium text-accent">{tx.eyebrow}</p>
-          <h1
-            id="page-h"
-            className="m-0 font-[family-name:var(--font-display)] text-[clamp(50px,6.6vw,120px)] leading-[0.95] font-bold tracking-[-0.045em] text-ice [text-wrap:balance]"
-          >
-            {words(tx.h[0])} <span className="text-[#AEB7C7]">{words(tx.h[1])}</span>
-          </h1>
-          <p className="ph-rise m-0 max-w-[460px] text-[clamp(17px,1.35vw,20px)] leading-[1.55] text-[#C7CFDB] [animation-delay:380ms]">
-            {tx.lead}
-          </p>
-          <ContactChannels lang={lang} full className="ph-rise [animation-delay:460ms]" />
-        </div>
-        <div
-          id="enquiry"
-          className="ph-rise box-border min-w-0 flex-[1_1_460px] scroll-mt-24 rounded-[28px] border border-[rgba(148,163,184,0.16)] bg-[rgba(10,14,24,0.6)] p-[clamp(24px,3vw,40px)] backdrop-blur-[14px] [animation-delay:300ms]"
-        >
-          <EnquiryForm lang={lang} />
-        </div>
-      </section>
+      <Sub29 lang={lang} book="#enquiry">
+        <PageHero label={tx.eyebrow} title={[tx.h[0], tx.h[1]]} lead={tx.lead} />
 
-      <div data-nav="light" className="sheet29 -mt-14">
-        <section aria-labelledby="next-h" className={`${wrap} flex flex-col gap-10 pt-[clamp(80px,9vw,130px)] pb-[clamp(64px,7vw,96px)]`}>
-          <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-            <h2 id="next-h" className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.6vw,96px)] leading-[0.95] font-semibold tracking-[-0.042em] text-midnight">
-              {tx.nextH[0]} <span className="text-ink3">{tx.nextH[1]}</span>
+        <section
+          data-nav="dark"
+          aria-label={tx.formLabel}
+          className="relative z-[2] flex flex-wrap items-start gap-x-14 gap-y-12 border-t border-[rgba(148,163,184,0.16)] mx-[clamp(18px,3vw,40px)] pt-[clamp(48px,6vw,88px)] pb-[clamp(90px,9vw,140px)]"
+        >
+          <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-8">
+            <h2 className="m-0 font-[family-name:var(--font-display)] text-[clamp(40px,4.4vw,72px)] leading-[0.95] font-semibold tracking-[-0.042em] text-ice">
+              {tx.formH}
             </h2>
-            <p className="m-0 max-w-[380px] text-[17px] leading-[1.55] text-ink2">{tx.nextLead}</p>
+            <ContactChannels lang={lang} full />
+          </div>
+          <div
+            id="enquiry"
+            className="glass29 box-border min-w-0 flex-[1_1_480px] scroll-mt-24 rounded-[28px] p-[clamp(24px,3vw,40px)]"
+          >
+            <EnquiryForm lang={lang} />
+          </div>
+        </section>
+
+        <section aria-labelledby="next-h" data-nav="dark" className="relative z-[2] mx-[clamp(18px,3vw,40px)] flex flex-col gap-10 border-t border-[rgba(148,163,184,0.16)] pt-[clamp(48px,6vw,88px)] pb-[clamp(64px,7vw,96px)]">
+          <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+            <h2 id="next-h" className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.6vw,96px)] leading-[0.95] font-semibold tracking-[-0.042em] text-ice">
+              {tx.nextH[0]} <span className="text-[#AEB7C7]">{tx.nextH[1]}</span>
+            </h2>
+            <p className="m-0 max-w-[380px] text-[17px] leading-[1.55] text-[#AEB7C7]">{tx.nextLead}</p>
           </div>
           <ol className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {tx.next.map(([n, h, p]) => (
-              <li key={n} className="box-border flex min-h-[260px] flex-col gap-[18px] rounded-[28px] border border-[#D3D7E0] bg-white p-7">
-                <span className="text-[15px] font-medium text-[#0B6F80]">{n}</span>
-                <h3 className="mt-auto mb-0 font-[family-name:var(--font-display)] text-[clamp(36px,3.4vw,52px)] leading-[0.95] font-semibold tracking-[-0.04em] text-midnight">{h}</h3>
-                <p className="m-0 text-base leading-[25px] text-ink2">{p}</p>
+              <li key={n} className="glass29 box-border flex min-h-[260px] flex-col gap-[18px] rounded-[28px] p-7">
+                <span className="text-[15px] font-medium text-accent">{n}</span>
+                <h3 className="mt-auto mb-0 font-[family-name:var(--font-display)] text-[clamp(36px,3.4vw,52px)] leading-[0.95] font-semibold tracking-[-0.04em] text-ice">{h}</h3>
+                <p className="m-0 text-base leading-[25px] text-[#AEB7C7]">{p}</p>
               </li>
             ))}
           </ol>
         </section>
-        <FaqSection lang={lang} line1={tx.faqH[0]} line2={tx.faqH[1]} items={tx.faq} />
-        <div className="h-14" />
-      </div>
-
-      <DarkSheet>
-        <Footer lang={lang} padTop />
-      </DarkSheet>
+        <div data-nav="dark">
+          <FaqSection lang={lang} line1={tx.faqH[0]} line2={tx.faqH[1]} items={tx.faq} />
+        </div>
+      </Sub29>
+      <Footer lang={lang} />
     </>
   );
 }

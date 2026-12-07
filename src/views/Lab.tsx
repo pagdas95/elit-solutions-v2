@@ -1,6 +1,7 @@
-import type { Lang, T } from "@/lib/i18n";
+import { lhref, type Lang, T } from "@/lib/i18n";
 import { LabExplorer } from "@/components/lab/LabExplorer";
-import { CtaBlock, DarkSheet, Footer } from "@/components/SiteFooter";
+import { Footer } from "@/components/SiteFooter";
+import { Sub29 } from "@/components/v29/Sub29";
 import { StatusTag, type Status } from "@/components/ui";
 import { PageHero } from "@/components/v29/PageHero";
 import { WorkGrid } from "@/components/work/WorkGrid";
@@ -64,9 +65,10 @@ export function LabView({ lang }: { lang: Lang }) {
   const tx = TX[lang];
   return (
     <>
+      <Sub29 lang={lang} book={lhref(lang, "/contact")}>
       <PageHero label={tx.eyebrow} title={[tx.h[0], tx.h[1]]} lead={tx.lead} />
 
-      <div data-nav="light" className="sheet29 px-[clamp(18px,3vw,40px)] pt-[clamp(70px,9vw,150px)]">
+      <div data-nav="light" className="sheet29 rounded-b-[clamp(28px,4vw,56px)] px-[clamp(18px,3vw,40px)] pt-[clamp(70px,9vw,150px)]">
         <WorkGrid lang={lang} />
 
         <section aria-labelledby="more-h" className="mt-[clamp(110px,12vw,190px)] flex flex-wrap items-end justify-between gap-8">
@@ -103,10 +105,8 @@ export function LabView({ lang }: { lang: Lang }) {
         </section>
       </div>
 
-      <DarkSheet>
-        <CtaBlock lang={lang} line1={tx.cta[0]} line2={tx.cta[1]} />
-        <Footer lang={lang} />
-      </DarkSheet>
+      </Sub29>
+      <Footer lang={lang} />
     </>
   );
 }

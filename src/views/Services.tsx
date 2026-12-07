@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { ProcessStepper } from "@/components/services/ProcessStepper";
 import { FaqSection } from "@/components/FaqSection";
-import { CtaBlock, DarkSheet, Footer } from "@/components/SiteFooter";
+import { Footer } from "@/components/SiteFooter";
+import { Sub29 } from "@/components/v29/Sub29";
+import { lhref } from "@/lib/i18n";
 import { Arrow, Check } from "@/components/icons";
 import { wrap } from "@/components/ui";
 import { PageHero } from "@/components/v29/PageHero";
@@ -184,11 +186,12 @@ export function ServicesView({ lang }: { lang: Lang }) {
   const mocks = [<WebsiteMock key="w" lang={lang} />, <BookingMock key="b" lang={lang} />, <FlowMock key="f" lang={lang} />, <StatusMock key="s" lang={lang} />];
   return (
     <>
+      <Sub29 lang={lang} book={lhref(lang, "/contact")}>
       <PageHero label={tx.eyebrow} title={[tx.h[0], tx.h[1]]} lead={tx.lead} />
       <nav
         aria-label={tx.jumpsLabel}
         data-nav="dark"
-        className="ph-rise relative z-[2] grid grid-cols-1 gap-3 px-[clamp(18px,3vw,40px)] pb-[clamp(110px,10vw,150px)] [animation-delay:500ms] sm:grid-cols-2 lg:grid-cols-4"
+        className="relative z-[2] grid grid-cols-1 gap-3 px-[clamp(18px,3vw,40px)] pb-[clamp(90px,9vw,140px)] pt-[clamp(28px,3vw,40px)] sm:grid-cols-2 lg:grid-cols-4"
       >
         {sections.map((s, i) => (
           <a
@@ -210,8 +213,7 @@ export function ServicesView({ lang }: { lang: Lang }) {
         ))}
       </nav>
 
-      <div data-nav="light" className="sheet29 -mt-14">
-        <div className="h-[clamp(48px,6vw,80px)]" />
+      <div data-nav="dark">
         {sections.map((s, i) => (
           <section
             key={s.id}
@@ -219,26 +221,26 @@ export function ServicesView({ lang }: { lang: Lang }) {
             aria-labelledby={`${s.id}-h`}
             className={`${wrap} scroll-mt-20 ${i === sections.length - 1 ? "pb-[clamp(64px,7vw,96px)]" : "pb-[clamp(56px,6vw,88px)]"}`}
           >
-            <div className="flex flex-wrap gap-x-16 gap-y-10 border-t border-[#D3D7E0] pt-[clamp(40px,5vw,64px)]">
+            <div className="flex flex-wrap gap-x-16 gap-y-10 border-t border-[rgba(148,163,184,0.16)] pt-[clamp(40px,5vw,64px)]">
               <div className="min-w-0 flex-[1_1_380px]">
                 <div className="flex flex-col gap-[22px] md:sticky md:top-28">
-                  <p className="m-0 inline-flex items-center gap-2.5 text-[15px] font-medium text-ink3">
+                  <p className="m-0 inline-flex items-center gap-2.5 text-[15px] font-medium text-[#8A93A6]">
                     <span className="size-2.5 rounded-full" style={{ background: s.dot }} />
                     {s.key}
                   </p>
-                  <h2 id={`${s.id}-h`} className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.4vw,92px)] leading-[0.95] font-semibold tracking-[-0.042em] text-midnight [text-wrap:balance]">
+                  <h2 id={`${s.id}-h`} className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.4vw,92px)] leading-[0.95] font-semibold tracking-[-0.042em] text-ice [text-wrap:balance]">
                     {s.title.replace(/\.$/, "")}
                     <span style={{ color: s.dot }}>.</span>
                   </h2>
-                  <p className="m-0 max-w-[440px] text-lg leading-7 text-ink2">{s.lead}</p>
-                  <p className="m-0 inline-flex items-center gap-2 self-start rounded-full border border-[#D3D7E0] bg-white px-3.5 py-2 text-[13px] font-medium text-midnight">
+                  <p className="m-0 max-w-[440px] text-lg leading-7 text-[#AEB7C7]">{s.lead}</p>
+                  <p className="m-0 inline-flex items-center gap-2 self-start glass29 rounded-full px-3.5 py-2 text-[13px] font-medium text-ice">
                     <span className="size-1.5 rounded-full" style={{ background: s.dot }} />
                     {s.status}
                   </p>
                 </div>
               </div>
               <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-4">
-                <div aria-hidden="true" className="box-border rounded-[28px] bg-[radial-gradient(ellipse_80%_70%_at_80%_10%,rgba(56,232,255,0.14),transparent_60%),#070B14] p-[clamp(24px,4vw,48px)]">
+                <div aria-hidden="true" className="box-border glass29 rounded-[28px] p-[clamp(24px,4vw,48px)]">
                   <div className="mx-auto max-w-[460px]">{mocks[i]}</div>
                 </div>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -254,17 +256,17 @@ export function ServicesView({ lang }: { lang: Lang }) {
 
         <section aria-labelledby="incl-h" className={`${wrap} flex flex-col gap-10 pb-[clamp(64px,7vw,96px)]`}>
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
-            <h2 id="incl-h" className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.6vw,96px)] leading-[0.95] font-semibold tracking-[-0.042em] text-midnight">{tx.inclH}</h2>
-            <p className="m-0 max-w-[400px] text-base leading-6 font-medium text-ink2">{tx.inclLead}</p>
+            <h2 id="incl-h" className="m-0 font-[family-name:var(--font-display)] text-[clamp(48px,5.6vw,96px)] leading-[0.95] font-semibold tracking-[-0.042em] text-ice">{tx.inclH}</h2>
+            <p className="m-0 max-w-[400px] text-base leading-6 font-medium text-[#AEB7C7]">{tx.inclLead}</p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tx.standards.map(([t, d], i) => (
-              <div key={t} className="box-border flex min-h-[196px] flex-col gap-3.5 rounded-[28px] border border-[#D3D7E0] bg-white p-[26px]">
-                <span className="inline-flex size-11 items-center justify-center rounded-xl bg-midnight text-accent">
+              <div key={t} className="box-border flex min-h-[196px] flex-col gap-3.5 glass29 rounded-[28px] p-[26px]">
+                <span className="inline-flex size-11 items-center justify-center rounded-xl bg-[rgba(56,232,255,0.1)] text-accent">
                   <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" {...ic}>{ICONS[i]}</svg>
                 </span>
-                <h3 className="mt-2 mb-0 text-xl leading-[1.2] font-semibold tracking-[-0.01em] text-midnight">{t}</h3>
-                <p className="m-0 text-[15px] leading-[23px] text-ink2">{d}</p>
+                <h3 className="mt-2 mb-0 text-xl leading-[1.2] font-semibold tracking-[-0.01em] text-ice">{t}</h3>
+                <p className="m-0 text-[15px] leading-[23px] text-[#AEB7C7]">{d}</p>
               </div>
             ))}
           </div>
@@ -274,21 +276,19 @@ export function ServicesView({ lang }: { lang: Lang }) {
         <div className="h-14" />
       </div>
 
-      <DarkSheet>
-        <CtaBlock lang={lang} line1={tx.cta[0]} line2={tx.cta[1]} />
-        <Footer lang={lang} />
-      </DarkSheet>
+      </Sub29>
+      <Footer lang={lang} />
     </>
   );
 }
 
 function CheckCard({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className="rounded-[28px] border border-[#D3D7E0] bg-white px-[26px] pt-6 pb-3.5">
-      <h3 className="m-0 mb-3 text-[15px] font-medium text-[#0B6F80]">{title}</h3>
+    <div className="glass29 rounded-[28px] px-[26px] pt-6 pb-3.5">
+      <h3 className="m-0 mb-3 text-[15px] font-medium text-accent">{title}</h3>
       <ul className="m-0 list-none p-0">
         {items.map((it) => (
-          <li key={it} className="flex gap-2.5 border-t border-canvas py-3 text-base leading-6 text-midnight">
+          <li key={it} className="flex gap-2.5 border-t border-[rgba(148,163,184,0.12)] py-3 text-base leading-6 text-ice">
             <Check className="mt-1 flex-none" />
             <span>{it}</span>
           </li>

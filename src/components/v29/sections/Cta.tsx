@@ -2,7 +2,7 @@ import type { SectionProps } from "../types";
 import { Words } from "../Words";
 
 // Generated from the approved v29 prototype, then edited by hand.
-export function Cta({ v, tx, flags }: SectionProps) {
+export function Cta({ v, tx, flags, book = "#contact" }: SectionProps & { book?: string }) {
   void v;
   void flags;
   return (
@@ -15,7 +15,7 @@ export function Cta({ v, tx, flags }: SectionProps) {
         </h2>
         {" "}
         <div className="fade" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "12px 20px", alignItems: "center" }}>
-          <a className="mag pl bcy" href="#contact" data-cursor="Book" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "60px", padding: "0 30px", borderRadius: "999px", background: "#38E8FF", color: "#04060C", fontWeight: "600", fontSize: "17px", textDecoration: "none" }}>
+          <a className="mag pl bcy" href={book} data-cursor="Book" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "60px", padding: "0 30px", borderRadius: "999px", background: "#38E8FF", color: "#04060C", fontWeight: "600", fontSize: "17px", textDecoration: "none" }}>
             {tx("Book a 20-minute call")}{" "}
             <svg className="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />

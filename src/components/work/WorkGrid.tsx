@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useRef } from "react";
+import { Fragment } from "react";
 import { lhref, type Lang } from "@/lib/i18n";
 import { PROJECTS, projectPath } from "../project/data";
-import { useFeaturedWork } from "../v29/useFeaturedWork";
 import "../v29/fw.css";
 
 const TX = {
@@ -31,10 +30,8 @@ const TX = {
 /** The client tiles, in the same Lusion-style grid as the homepage. */
 export function WorkGrid({ lang }: { lang: Lang }) {
   const tx = TX[lang];
-  const root = useRef<HTMLDivElement>(null);
-  useFeaturedWork(root);
   return (
-    <div ref={root}>
+    <div>
       <section className="fw relative z-[3] text-[#0B0E15]" aria-labelledby="client-h">
         <div className="fwhead grid grid-cols-[minmax(0,1fr)_minmax(240px,330px)] items-end gap-8">
           <h2
