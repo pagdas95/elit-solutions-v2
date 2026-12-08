@@ -57,7 +57,7 @@ export function startHome(root: HTMLElement, opts: { quick?: boolean; sub?: bool
   const finishLoad = () => {
     state.introT0 = performance.now();
     root.setAttribute("data-loaded", "1");
-    document.getElementById("hero")?.querySelectorAll(".rv9").forEach((el) => el.setAttribute("data-in", "1"));
+    root.querySelector("#hero")?.querySelectorAll(".rv9").forEach((el) => el.setAttribute("data-in", "1"));
   };
   let io: IntersectionObserver | null = null;
   // The loader only plays on the first visit in a session.
@@ -68,8 +68,8 @@ export function startHome(root: HTMLElement, opts: { quick?: boolean; sub?: bool
   } catch {}
   if (!reduce) {
     root.setAttribute("data-js", "1");
-    const lc = document.getElementById("lc");
-    const lb = document.getElementById("lbar");
+    const lc = root.querySelector<HTMLElement>("#lc") ?? document.getElementById("lc");
+    const lb = root.querySelector<HTMLElement>("#lbar") ?? document.getElementById("lbar");
     const t0 = performance.now();
     const quick = seen || !!opts.quick;
     const dur = quick ? 1 : 900;
@@ -130,7 +130,7 @@ export function startHome(root: HTMLElement, opts: { quick?: boolean; sub?: bool
   );
 
   // ---------- three layers pin ----------
-  const layersEl = document.getElementById("layers");
+  const layersEl = root.querySelector<HTMLElement>("#layers");
   const lbar = root.querySelector<HTMLElement>(".lbar");
   const onLayers = () => {
     if (!layersEl) return;
@@ -343,10 +343,20 @@ type Prog = WebGLProgram & { u: Record<string, WebGLUniformLocation | null>; a: 
 
 function startGL(root: HTMLElement, S: GLState, o: { reduce: boolean; fine: boolean; still: () => boolean; sub?: boolean }): (() => void) | null {
   const { reduce, fine } = o;
-  const cv = document.getElementById("gl") as HTMLCanvasElement | null;
+  // Next keeps visited pages in the DOM (hidden), so look only inside this page's root:
+  // document.getElementById would find another page's canvas, hero or CTA.
+  let cv = root.querySelector<HTMLCanvasElement>("canvas#gl");
+  const ctxOpts = { antialias: true, alpha: true, premultipliedAlpha: false };
   let gl: WebGLRenderingContext | null = null;
   try {
-    gl = cv ? (cv.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: false }) as WebGLRenderingContext | null) : null;
+    gl = cv ? (cv.getContext("webgl", ctxOpts) as WebGLRenderingContext | null) : null;
+    // Coming back to a page whose context we released: start on a fresh canvas.
+    if (gl && cv && gl.isContextLost()) {
+      const fresh = cv.cloneNode(false) as HTMLCanvasElement;
+      cv.replaceWith(fresh);
+      cv = fresh;
+      gl = fresh.getContext("webgl", ctxOpts) as WebGLRenderingContext | null;
+    }
   } catch {
     gl = null;
   }
@@ -636,7 +646,7 @@ function startGL(root: HTMLElement, S: GLState, o: { reduce: boolean; fine: bool
   const st = { x: 1.3, y: 0, sc: 1, sep: 0, ry: 0.6, rx: -0.3 };
   let clock = 0, last = performance.now();
   let msx = 0, msy = 0, rep = 0, pRot = 0, dim = 1;
-  const ctaEl = document.getElementById("cta"), heroEl = document.getElementById("hero"), layersEl = document.getElementById("layers");
+  const ctaEl = root.querySelector<HTMLElement>("#cta"), heroEl = root.querySelector<HTMLElement>("#hero"), layersEl = root.querySelector<HTMLElement>("#layers");
 
   const drawE = (base: M4, M_off: (i: number) => M4, bloom: boolean, alpha: number, act: number) => {
     const lp = A(PE, "p"), ln = A(PE, "n"), le = A(PE, "e");
@@ -682,7 +692,7 @@ function startGL(root: HTMLElement, S: GLState, o: { reduce: boolean; fine: bool
     { threshold: 0 },
   );
   // The canvas is fixed; stop drawing when the page is hidden or the E has no section to sit in.
-  vis.observe(document.getElementById("top9") || root);
+  vis.observe(root);
   const onVis = () => {
     if (!document.hidden && !rafId) rafId = requestAnimationFrame(loop);
   };
