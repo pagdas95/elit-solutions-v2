@@ -141,32 +141,32 @@ export function Work({ v, tx, flags }: SectionProps) {
                           <span style={{ fontWeight: "600", fontSize: "15px" }}>
                             {tx("Viewings · this week")}
                           </span>
-                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#5B6780" }}>
+                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#8A93A6" }}>
                             {tx("7 BOOKED · 13 FREE")}
                           </span>
                         </div>
                         {" "}
                         <div style={{ flex: "1", display: "grid", gridTemplateColumns: "40px repeat(5, 1fr)", gridAutoRows: "1fr", gap: "6px" }}>
                           <span />
-                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#5B6780", textAlign: "center" }}>
+                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#8A93A6", textAlign: "center" }}>
                             {tx("MON")}
                           </span>
-                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#5B6780", textAlign: "center" }}>
+                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#8A93A6", textAlign: "center" }}>
                             {tx("TUE")}
                           </span>
-                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#5B6780", textAlign: "center" }}>
+                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#8A93A6", textAlign: "center" }}>
                             {tx("WED")}
                           </span>
-                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#5B6780", textAlign: "center" }}>
+                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#8A93A6", textAlign: "center" }}>
                             {tx("THU")}
                           </span>
-                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#5B6780", textAlign: "center" }}>
+                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#8A93A6", textAlign: "center" }}>
                             {tx("FRI")}
                           </span>
-                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#5B6780", alignSelf: "center" }}>
+                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#8A93A6", alignSelf: "center" }}>
                             {"10:00"}
                           </span>
-                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#3B4763", fontSize: "10px", display: "grid", placeItems: "center" }}>
+                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#8A93A6", fontSize: "10px", display: "grid", placeItems: "center" }}>
                             {tx("free")}
                           </span>
                           <span style={{ borderRadius: "8px", padding: "6px 8px", background: "rgba(59,130,246,0.22)", border: "1px solid rgba(59,130,246,0.5)", color: "#CFE0FF", fontSize: "13px", lineHeight: "1.2" }}>
@@ -176,10 +176,10 @@ export function Work({ v, tx, flags }: SectionProps) {
                               {tx("2-bed · Unit 22")}
                             </span>
                           </span>
-                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#3B4763", fontSize: "10px", display: "grid", placeItems: "center" }}>
+                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#8A93A6", fontSize: "10px", display: "grid", placeItems: "center" }}>
                             {tx("free")}
                           </span>
-                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#3B4763", fontSize: "10px", display: "grid", placeItems: "center" }}>
+                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#8A93A6", fontSize: "10px", display: "grid", placeItems: "center" }}>
                             {tx("free")}
                           </span>
                           <span style={{ borderRadius: "8px", padding: "6px 8px", background: "rgba(59,130,246,0.22)", border: "1px solid rgba(59,130,246,0.5)", color: "#CFE0FF", fontSize: "13px", lineHeight: "1.2" }}>
@@ -189,7 +189,7 @@ export function Work({ v, tx, flags }: SectionProps) {
                               {tx("2-bed · Unit 52")}
                             </span>
                           </span>
-                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#5B6780", alignSelf: "center" }}>
+                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#8A93A6", alignSelf: "center" }}>
                             {"12:30"}
                           </span>
                           <span style={{ borderRadius: "8px", padding: "6px 8px", background: "rgba(59,130,246,0.22)", border: "1px solid rgba(59,130,246,0.5)", color: "#CFE0FF", fontSize: "13px", lineHeight: "1.2" }}>
@@ -199,10 +199,10 @@ export function Work({ v, tx, flags }: SectionProps) {
                               {tx("2-bed · Unit 13")}
                             </span>
                           </span>
-                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#3B4763", fontSize: "10px", display: "grid", placeItems: "center" }}>
+                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#8A93A6", fontSize: "10px", display: "grid", placeItems: "center" }}>
                             {tx("free")}
                           </span>
-                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#3B4763", fontSize: "10px", display: "grid", placeItems: "center" }}>
+                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#8A93A6", fontSize: "10px", display: "grid", placeItems: "center" }}>
                             {tx("free")}
                           </span>
                           <span style={{ borderRadius: "8px", padding: "6px 8px", background: "rgba(59,130,246,0.22)", border: "1px solid rgba(59,130,246,0.5)", color: "#CFE0FF", fontSize: "13px", lineHeight: "1.2" }}>
@@ -212,13 +212,13 @@ export function Work({ v, tx, flags }: SectionProps) {
                               {tx("2-bed · Unit 43")}
                             </span>
                           </span>
-                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#3B4763", fontSize: "10px", display: "grid", placeItems: "center" }}>
+                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#8A93A6", fontSize: "10px", display: "grid", placeItems: "center" }}>
                             {tx("free")}
                           </span>
-                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#5B6780", alignSelf: "center" }}>
+                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#8A93A6", alignSelf: "center" }}>
                             {"16:00"}
                           </span>
-                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#3B4763", fontSize: "10px", display: "grid", placeItems: "center" }}>
+                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#8A93A6", fontSize: "10px", display: "grid", placeItems: "center" }}>
                             {tx("free")}
                           </span>
                           <span style={{ borderRadius: "8px", padding: "6px 8px", background: "rgba(59,130,246,0.22)", border: "1px solid rgba(59,130,246,0.5)", color: "#CFE0FF", fontSize: "13px", lineHeight: "1.2" }}>
@@ -228,7 +228,7 @@ export function Work({ v, tx, flags }: SectionProps) {
                               {tx("2-bed · Unit 24")}
                             </span>
                           </span>
-                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#3B4763", fontSize: "10px", display: "grid", placeItems: "center" }}>
+                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#8A93A6", fontSize: "10px", display: "grid", placeItems: "center" }}>
                             {tx("free")}
                           </span>
                           <span style={{ borderRadius: "8px", padding: "6px 8px", background: "rgba(59,130,246,0.22)", border: "1px solid rgba(59,130,246,0.5)", color: "#CFE0FF", fontSize: "13px", lineHeight: "1.2" }}>
@@ -238,16 +238,16 @@ export function Work({ v, tx, flags }: SectionProps) {
                               {tx("2-bed · Unit 44")}
                             </span>
                           </span>
-                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#3B4763", fontSize: "10px", display: "grid", placeItems: "center" }}>
+                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#8A93A6", fontSize: "10px", display: "grid", placeItems: "center" }}>
                             {tx("free")}
                           </span>
-                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#5B6780", alignSelf: "center" }}>
+                          <span className="mono" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "#8A93A6", alignSelf: "center" }}>
                             {"18:00"}
                           </span>
-                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#3B4763", fontSize: "10px", display: "grid", placeItems: "center" }}>
+                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#8A93A6", fontSize: "10px", display: "grid", placeItems: "center" }}>
                             {tx("free")}
                           </span>
-                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#3B4763", fontSize: "10px", display: "grid", placeItems: "center" }}>
+                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#8A93A6", fontSize: "10px", display: "grid", placeItems: "center" }}>
                             {tx("free")}
                           </span>
                           <span style={{ borderRadius: "8px", padding: "6px 8px", background: "rgba(59,130,246,0.22)", border: "1px solid rgba(59,130,246,0.5)", color: "#CFE0FF", fontSize: "13px", lineHeight: "1.2" }}>
@@ -257,10 +257,10 @@ export function Work({ v, tx, flags }: SectionProps) {
                               {tx("2-bed · Unit 35")}
                             </span>
                           </span>
-                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#3B4763", fontSize: "10px", display: "grid", placeItems: "center" }}>
+                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#8A93A6", fontSize: "10px", display: "grid", placeItems: "center" }}>
                             {tx("free")}
                           </span>
-                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#3B4763", fontSize: "10px", display: "grid", placeItems: "center" }}>
+                          <span style={{ borderRadius: "8px", border: "1px dashed #24304A", color: "#8A93A6", fontSize: "10px", display: "grid", placeItems: "center" }}>
                             {tx("free")}
                           </span>
                         </div>

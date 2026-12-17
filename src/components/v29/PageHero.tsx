@@ -37,6 +37,21 @@ export function PageHero({
       aria-labelledby={id}
       className="ph29 relative z-[2] flex h-[min(100svh,1000px)] min-h-[640px] flex-col justify-end gap-7 px-[clamp(18px,3vw,40px)] pt-[120px] pb-[clamp(28px,4vw,48px)] max-md:pb-[112px]"
     >
+      {/* Static E, shown only when the 3D E can't run (no graphics chip, very slow device). */}
+      <svg className="fallbackE" viewBox="-30 -20 175 175" aria-hidden="true" style={{ position: "absolute", right: "4%", top: "50%", transform: "translateY(-50%)", width: "min(44vw, 560px)", height: "auto" }}>
+        <defs>
+          <filter id={`${id}-fg`} x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3.5" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <polygon points="15,110.5 41.75,95 49.25,99.5 71.75,86.25 100,103 50.5,131.75" fill="#8B5CF6" filter={`url(#${id}-fg)`} />
+        <polygon points="0.5,83 65,45.5 93.5,61.75 13,109 0.5,101.75" fill="#3B82F6" filter={`url(#${id}-fg)`} />
+        <polygon points="0,38 63.5,0 100,21 72.5,37 63,31.5 0,68" fill="#38E8FF" filter={`url(#${id}-fg)`} />
+      </svg>
       <div className="rv9 relative flex flex-col gap-[clamp(16px,2vw,26px)]">
         <p className="ph-rise m-0 text-[15px] font-medium text-accent">{label}</p>
         <h1

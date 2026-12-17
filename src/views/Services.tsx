@@ -186,7 +186,7 @@ export function ServicesView({ lang }: { lang: Lang }) {
   return (
     <>
       <Sub29 lang={lang} book={lhref(lang, "/contact")}>
-      <PageHero label={tx.eyebrow} title={[tx.h[0], tx.h[1]]} lead={tx.lead} />
+      <PageHero id="services-page-h" label={tx.eyebrow} title={[tx.h[0], tx.h[1]]} lead={tx.lead} />
       <nav
         aria-label={tx.jumpsLabel}
         data-nav="dark"
@@ -337,7 +337,7 @@ function BookingMock({ lang }: { lang: Lang }) {
         <span className="text-ink3">{el ? "Πεμ 20 – Κυρ 23" : "Thu 20 – Sun 23"}</span>
       </div>
       <div className="grid grid-cols-4 gap-1.5 text-center text-[11px]">
-        {[[days[0], "20", "bg-mist"], [days[1], "21", "bg-midnight text-ice"], [days[2], "22", "bg-mist"], [days[3], "23", "bg-mist text-ghost"]].map(([d, n, c]) => (
+        {[[days[0], "20", "bg-mist"], [days[1], "21", "bg-midnight text-ice"], [days[2], "22", "bg-mist"], [days[3], "23", "bg-mist text-[#5F6673]"]].map(([d, n, c]) => (
           <span key={n} className={`rounded-lg py-2 ${c}`}>{d}<br /><b>{n}</b></span>
         ))}
       </div>

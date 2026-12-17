@@ -77,6 +77,9 @@
 [data-gl="on"] .fallbackE2 {
   display: none;
 }
+[data-gl="off"] #gl {
+  display: none;
+}
 
 /* ---------- loader (first visit in a session only) ---------- */
 #loader {
@@ -366,7 +369,7 @@
   width: 100%;
 }
 .mw {
-  color: rgba(242, 245, 250, 0.3);
+  color: rgba(242, 245, 250, 0.42);
   transition: color 400ms ease;
 }
 .mw[data-lit] {

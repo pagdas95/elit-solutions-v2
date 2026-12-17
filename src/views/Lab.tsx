@@ -41,7 +41,7 @@ export function LabView({ lang }: { lang: Lang }) {
   return (
     <>
       <Sub29 lang={lang} book={lhref(lang, "/contact")}>
-      <PageHero label={tx.eyebrow} title={[tx.h[0], tx.h[1]]} lead={tx.lead} />
+      <PageHero id="work-page-h" label={tx.eyebrow} title={[tx.h[0], tx.h[1]]} lead={tx.lead} />
 
       <div data-nav="light" className="sheet29 rounded-b-[clamp(28px,4vw,56px)] px-[clamp(18px,3vw,40px)] pt-[clamp(70px,9vw,150px)]">
         <WorkGrid lang={lang} />

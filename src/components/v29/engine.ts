@@ -317,12 +317,28 @@ export function startHome(root: HTMLElement, opts: { quick?: boolean; sub?: bool
   }
 
   // ---------- WebGL layered E ----------
-  try {
-    const stop = startGL(root, state, { reduce, fine, still, sub: !!opts.sub });
-    if (stop) cleanups.push(stop);
-  } catch {
-    root.setAttribute("data-gl", "off");
-  }
+  // Started once the browser is idle (at most ~400ms in), so the text paints and the page
+  // becomes usable before the 3D work begins.
+  let stopGL: (() => void) | null = null;
+  let booted = false;
+  const bootGL = () => {
+    if (booted) return;
+    booted = true;
+    try {
+      stopGL = startGL(root, state, { reduce, fine, still, sub: !!opts.sub });
+    } catch {
+      root.setAttribute("data-gl", "off");
+    }
+  };
+  if (typeof WebGLRenderingContext !== "undefined") root.setAttribute("data-gl", "on");
+  const hasIdle = "requestIdleCallback" in window;
+  const bootId = hasIdle ? window.requestIdleCallback(bootGL, { timeout: 400 }) : window.setTimeout(bootGL, 120);
+  cleanups.push(() => {
+    booted = true;
+    if (hasIdle) window.cancelIdleCallback(bootId);
+    else clearTimeout(bootId);
+    stopGL?.();
+  });
 
   return () => {
     cleanups.forEach((f) => f());
@@ -353,15 +369,29 @@ function startGL(root: HTMLElement, S: GLState, o: { reduce: boolean; fine: bool
     // Coming back to a page whose context we released: start on a fresh canvas.
     if (gl && cv && gl.isContextLost()) {
       const fresh = cv.cloneNode(false) as HTMLCanvasElement;
+      fresh.style.display = "";
       cv.replaceWith(fresh);
       cv = fresh;
       gl = fresh.getContext("webgl", ctxOpts) as WebGLRenderingContext | null;
     }
+    if (cv) cv.style.display = "";
   } catch {
     gl = null;
   }
+  // No graphics chip (software rendering: hardware acceleration off, some VMs and old PCs):
+  // the 3D would draw on the CPU and make the whole page sluggish, so keep the static E instead.
+  if (gl) {
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)) {
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      gl = null;
+    }
+  }
   if (!gl || !cv) {
     root.setAttribute("data-gl", "off");
+    // A canvas without a live context can paint white in Chrome when shown again: hide it.
+    if (cv) cv.style.display = "none";
     return null;
   }
   const g = gl;
@@ -683,6 +713,9 @@ function startGL(root: HTMLElement, S: GLState, o: { reduce: boolean; fine: bool
   };
 
   let rafId = 0;
+  // Adaptive quality: measure real frame times; slow devices drop to a lighter E (no glow,
+  // lower resolution, fewer particles), and very slow ones stop the 3D and keep the page still.
+  let tier = 0, fSum = 0, fN = 0, warm = 45;
   let visible = true;
   const vis = new IntersectionObserver(
     (es) => {
@@ -700,11 +733,39 @@ function startGL(root: HTMLElement, S: GLState, o: { reduce: boolean; fine: bool
 
   function loop(now: number) {
     rafId = document.hidden || !visible ? 0 : requestAnimationFrame(loop);
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const raw = now - last;
+    const dt = Math.min(0.05, raw / 1000);
     last = now;
+    if (warm > 0) warm--;
+    else if (raw < 250) {
+      fSum += raw;
+      fN++;
+      if (fN >= 90) {
+        const avg = fSum / fN;
+        fSum = 0;
+        fN = 0;
+        // tier 1 below ~28 fps (phones in low-power mode run at 30 and stay full); tier 2 below ~22 fps
+        if ((tier === 0 && avg > 36) || (tier === 1 && avg > 45)) {
+          tier++;
+          root.setAttribute("data-gl-tier", String(tier));
+          if (tier === 2) {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = 0;
+            visible = false;
+            g.clearColor(0, 0, 0, 0);
+            g.clear(g.COLOR_BUFFER_BIT);
+            root.setAttribute("data-gl", "off");
+            cv!.style.display = "none";
+            vis.disconnect();
+            return;
+          }
+          warm = 20;
+        }
+      }
+    }
     const moving = !o.still();
     if (moving) clock += dt;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75), W = cv!.clientWidth, H = cv!.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, tier ? 1 : 1.75), W = cv!.clientWidth, H = cv!.clientHeight;
     if (cv!.width !== Math.round(W * dpr) || cv!.height !== Math.round(H * dpr) || !bA) {
       cv!.width = Math.round(W * dpr);
       cv!.height = Math.round(H * dpr);
@@ -823,7 +884,7 @@ function startGL(root: HTMLElement, S: GLState, o: { reduce: boolean; fine: bool
       g.enableVertexAttribArray(l);
       g.vertexAttribPointer(l, b[2], g.FLOAT, false, 0, 0);
     });
-    g.drawArrays(g.POINTS, 0, Math.max(NT, Math.min(NP, Math.round((innerWidth < 800 ? 0.4 : 1) * PFX.count))));
+    g.drawArrays(g.POINTS, 0, Math.max(NT, Math.min(NP, Math.round((innerWidth < 800 ? 0.4 : 1) * (tier ? 0.4 : 1) * PFX.count))));
     pbufs.forEach((b) => g.disableVertexAttribArray(A(PP, b[1])));
     if (alphaE > 0.01) {
       g.useProgram(PE);
@@ -839,7 +900,7 @@ function startGL(root: HTMLElement, S: GLState, o: { reduce: boolean; fine: bool
       g.uniform1f(U(PE, "uT"), clock);
       drawE(base, offF, false, alphaE, t.act);
       // ---- bloom ----
-      if (bloomOn && bA && bB) {
+      if (bloomOn && !tier && bA && bB) {
         g.bindFramebuffer(g.FRAMEBUFFER, bA.f);
         g.viewport(0, 0, bA.w, bA.h);
         g.clearColor(0, 0, 0, 0);
@@ -883,6 +944,9 @@ function startGL(root: HTMLElement, S: GLState, o: { reduce: boolean; fine: bool
     document.removeEventListener("visibilitychange", onVis);
     kill(bA);
     kill(bB);
+    // Hidden first: a canvas whose context was released paints white if it is shown again
+    // (Next keeps visited pages in the DOM and reveals them on Back).
+    cv!.style.display = "none";
     g.getExtension("WEBGL_lose_context")?.loseContext();
   };
 }

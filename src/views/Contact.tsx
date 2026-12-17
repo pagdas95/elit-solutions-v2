@@ -73,7 +73,7 @@ export function ContactView({ lang }: { lang: Lang }) {
   return (
     <>
       <Sub29 lang={lang} book="#enquiry">
-        <PageHero label={tx.eyebrow} title={[tx.h[0], tx.h[1]]} lead={tx.lead} />
+        <PageHero id="contact-page-h" label={tx.eyebrow} title={[tx.h[0], tx.h[1]]} lead={tx.lead} />
 
         <section
           data-nav="dark"
