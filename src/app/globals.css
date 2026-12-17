@@ -363,11 +363,11 @@ button:hover > svg.el-arr {
   margin: 6px 0;
 }
 .legal-prose strong {
-  color: var(--color-midnight);
+  color: var(--color-ice);
   font-weight: 600;
 }
 .legal-prose a {
-  color: var(--color-accent-ink);
+  color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

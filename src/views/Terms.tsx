@@ -35,10 +35,10 @@ const EN: LegalSection[] = [
   },
   {
     id: "lab",
-    h: "Lab work and demo content",
+    h: "Our work and demo content",
     body: (
       <p>
-        Projects in the Lab carry a label (Concept, In development, Pilot, Live or Client) so you know what you are
+        Projects on our Work page carry a label (In development, Pilot, Live or Client) so you know what you are
         looking at. Concepts and demos use invented names and demo data. They are examples of our approach, not
         claims about real clients or results.
       </p>
@@ -133,10 +133,10 @@ const EL: LegalSection[] = [
   },
   {
     id: "lab",
-    h: "Έργα του Lab και περιεχόμενο επίδειξης",
+    h: "Τα έργα μας και περιεχόμενο επίδειξης",
     body: (
       <p>
-        Τα έργα στο Lab έχουν ετικέτα (Ιδέα, Σε ανάπτυξη, Πιλοτικό, Σε λειτουργία ή Πελάτης), ώστε να ξέρετε τι
+        Τα έργα στη σελίδα «Έργα» έχουν ετικέτα (Σε ανάπτυξη, Πιλοτικό, Σε λειτουργία ή Πελάτης), ώστε να ξέρετε τι
         βλέπετε. Οι ιδέες και οι επιδείξεις χρησιμοποιούν επινοημένα ονόματα και δεδομένα επίδειξης. Είναι
         παραδείγματα της προσέγγισής μας, όχι ισχυρισμοί για πραγματικούς πελάτες ή αποτελέσματα.
       </p>
